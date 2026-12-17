@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЛК7 · Интернет как новая коммуникативная эпоха</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/ui.css">
+<style>
+  .chips{margin-top:20px}
+  .sub{font:600 20px/1.45 var(--font-t);color:var(--ink-2);max-width:940px}
+  .statrow{grid-template-columns:repeat(6,1fr)}
+  .stat{font-size:44px}
+  .ic{font:700 30px/1 var(--font-m);display:block;margin-bottom:10px}
+  .term .d{display:block;margin-top:6px}
+  .vstab td.k{white-space:nowrap}
+  .vstab tr td.bad{background:#FBE9E6!important}
+  .vstab tr td.win{background:#E7F0E4!important}
+  .flip{min-height:238px}
+  .flip-in{min-height:238px}
+  .face.back{overflow:auto}
+  .face.back .a{font:400 13px/1.35 var(--font-t)}
+  .face .q{font-size:18px}
+  .formula{border:3px solid var(--ink);background:var(--yellow);box-shadow:var(--shadow);padding:20px 26px;font:700 26px/1.3 var(--font-m);text-align:center}
+  .formula small{display:block;font:600 15px/1.4 var(--font-m);color:var(--muted);margin-top:8px}
+
+/* === вёрстка и читаемость === */
+.content{display:flex;flex-direction:column;}
+.dg{position:relative;width:100%;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;margin:6px 0;}
+.dg svg{width:100%;height:100%;max-height:100%;display:block;}
+.dg text{font-family:'Manrope',sans-serif;}
+.imgframe img{height:auto!important;max-height:340px!important;width:100%;object-fit:contain;background:var(--paper-2);}
+.imgframe figcaption{font-size:12.5px;line-height:1.35}
+.imgframe.tall img{max-height:400px!important;}
+.cols.c4,.cards.g4{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
+.cols.c4 .card,.cards.g4 .card{padding:15px;}
+.cols.c4 .card h4,.cards.g4 .card h4{font-size:16px;}
+.cols.c5{grid-template-columns:repeat(5,minmax(0,1fr));}
+.cols.c5 .card{padding:14px;}
+.cols.c5 .card h4{font-size:15px;}
+.cols.c5 .card p{font-size:15px;line-height:1.38;}
+.chips .chip{color:var(--ink);}
+.chips .chip.red,.chips .chip.blue{color:#FFFDF5;}
+.frame .dots,.frame .num{display:none!important;}
+.card.blue p,.card.red p,.card.blue li,.card.red li,.card.blue .src,.card.red .src{color:#FFFDF5;}
+.card p{font-size:17px;line-height:1.42;}
+.card h4{font-size:18px;margin-bottom:8px;}
+.srcnote{font:600 15px/1.4 'JetBrains Mono',monospace;color:#5C574B;margin-top:10px}
+.biglist.tight li{padding:9px 0 9px 66px;font-size:19px;line-height:1.32;}
+.biglist.tight li::before{font-size:30px;top:8px;}
+.biglist.mini li{padding:7px 0 7px 54px;font-size:16.5px;line-height:1.34;}
+.biglist.mini li::before{font-size:24px;top:7px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;}
+.two.w6040{grid-template-columns:1.15fr .85fr;}
+.two.w4060{grid-template-columns:.85fr 1.15fr;}
+.callout{border:3px solid var(--ink);border-left:12px solid var(--red-deep);background:var(--card-solid);padding:12px 16px;font:600 15.5px/1.4 var(--font-t);color:var(--ink-2);margin-top:10px;}
+.callout b{color:var(--ink)}
+.stampbox{border:3px dashed var(--red-deep);color:var(--red-deep);font:700 13px/1.45 var(--font-m);letter-spacing:.06em;text-transform:uppercase;padding:10px 14px;transform:rotate(-1deg);background:var(--card-solid);}
+
+/* === панель управления === */
+#deckctl{position:fixed;right:24px;bottom:18px;z-index:46;display:flex;align-items:center;gap:8px;
+  background:var(--card-solid);border:3px solid var(--ink);box-shadow:var(--shadow);padding:8px 10px;}
+#deckctl button{width:34px;height:34px;border:2px solid var(--ink);background:var(--card-solid);color:var(--ink);
+  font:700 16px/1 var(--font-m);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}
+#deckctl button:hover{background:var(--yellow);}
+#deckctl .track{width:110px;height:10px;border:2px solid var(--ink);background:var(--paper-2);position:relative;display:inline-block;}
+#deckctl .fill{position:absolute;left:0;top:0;bottom:0;background:var(--red);width:0;}
+#deckctl .cnt{font:700 13px/1 var(--font-m);color:var(--ink);min-width:64px;text-align:center;}
+#deckctl .sep{width:2px;height:26px;background:var(--ink);opacity:.25;}
+#deckhelp{position:fixed;right:24px;bottom:74px;z-index:47;display:none;background:var(--card-solid);
+  border:3px solid var(--ink);box-shadow:var(--shadow);padding:14px 16px;font:600 13px/1.7 var(--font-m);color:var(--ink);max-width:300px;}
+#deckhelp b{color:var(--red-deep);}
+html.mobile-flow #deckctl,html.mobile-flow #deckhelp{display:none;}
+
+/* ===== vertical-fit: compact slides ===== */
+section.slide.compact h2{font-size:36px;margin:6px 0 12px;}
+section.slide.compact .kicker{font-size:14px;}
+section.slide.compact .bigq{font-size:24px!important;line-height:1.22;margin:6px 0 0;}
+section.slide.compact .content p{font-size:16px;margin:0 0 8px;}
+section.slide.compact .biglist li{padding:7px 0 7px 60px;font-size:16.5px;line-height:1.4;}
+section.slide.compact .biglist li::before{top:6px;font-size:20px;}
+section.slide.compact .imgframe img{max-height:270px!important;}
+section.slide.compact .imgframe figcaption{font-size:12px;}
+section.slide.compact .card p{font-size:15.5px;}
+section.slide.compact .card h4{font-size:17px;}
+section.slide.compact .biglist.refs{column-count:2;column-gap:40px;}
+section.slide.compact .biglist.refs li{padding:6px 0 6px 50px;font-size:15px;line-height:1.38;break-inside:avoid;}
+section.slide.compact .biglist.refs li::before{top:5px;font-size:17px;}
+section.slide.compact .flip{min-height:222px}
+section.slide.compact .flip-in{min-height:222px}
+@media (max-width:900px),(orientation:portrait){
+  html.mobile-flow section.slide h2{font-size:20px;line-height:1.14;overflow-wrap:normal;}
+  html.mobile-flow section.s-title h2{font-size:21px;line-height:1.12;overflow-wrap:normal;}
+  html.mobile-flow section.s-section h2{font-size:24px;line-height:1.12;overflow-wrap:normal;}
+  html.mobile-flow .statrow{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  html.mobile-flow .cols.c2,html.mobile-flow .cols.c3,html.mobile-flow .cols.c4,html.mobile-flow .cols.c5{grid-template-columns:1fr!important;}
+  html.mobile-flow .two,html.mobile-flow .two.w6040,html.mobile-flow .two.w4060,html.mobile-flow .two.w3565,html.mobile-flow .two.w6535{grid-template-columns:1fr!important;}
+  html.mobile-flow .vstab{font-size:14px;table-layout:fixed;width:100%;}
+  html.mobile-flow .vstab th,html.mobile-flow .vstab td{padding:7px 8px;word-break:break-word;}
+  html.mobile-flow .vstab td.k{white-space:normal;}
+  html.mobile-flow .compact .biglist.refs{column-count:1!important;}
+  html.mobile-flow .biglist li{font-size:17px;padding-left:52px;}
+  html.mobile-flow .biglist li::before{font-size:24px;}
+  html.mobile-flow .card p{font-size:16px;}
+}
+
+
+
+/* === связный текст после редактуры Qwen === */
+.prose{display:block;}
+.content>.prose:only-child p{font-size:23px;line-height:1.48;}
+section.slide.compact .content>.prose:only-child p{font-size:24px;line-height:1.48;}
+.prose p{font:500 20.5px/1.44 var(--font-t);color:var(--ink-2);margin:0 0 10px;}
+.prose p:last-child{margin-bottom:0;}
+.two .prose p{font-size:15.8px;line-height:1.4;}
+section.slide.compact .prose p{font-size:19px;line-height:1.42;}
+section.slide.compact .two .prose p{font-size:15.3px;line-height:1.38;}
+
+/* === интерактив: анимация схем, кликабельные фото, расшифровки === */
+@keyframes l7fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes l7pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes l7flow{to{stroke-dashoffset:-40}}
+@keyframes l7draw{to{stroke-dashoffset:0}}
+@keyframes l7bar{from{transform:scaleY(.04)}to{transform:scaleY(1)}}
+#stage section.slide.is-active .dg svg>*{animation:l7fadeIn .5s ease both}
+#stage section.slide.is-active .dg svg>*:nth-child(2n){animation-delay:.06s}
+#stage section.slide.is-active .dg svg>*:nth-child(3n){animation-delay:.12s}
+#stage section.slide.is-active .dg svg .l7-pulse{animation:l7pulse 2.4s ease-in-out infinite}
+#stage section.slide.is-active .dg svg .l7-flow{stroke-dasharray:10 8;animation:l7flow 1.1s linear infinite}
+#stage section.slide.is-active .dg svg .l7-draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:l7draw 2.2s ease-out forwards}
+#stage section.slide.is-active .dg svg .l7-bars rect{animation:l7bar .9s ease both;transform-box:fill-box;transform-origin:bottom}
+#stage .dg svg .hot{cursor:pointer;fill:rgba(255,229,0,0);pointer-events:all;transition:fill .15s}
+#stage .dg svg .hot:hover{fill:rgba(255,229,0,.16)}
+.imgframe img{cursor:zoom-in}
+#l7-lb{position:fixed;inset:0;z-index:300;background:rgba(12,11,8,.93);display:none;align-items:center;justify-content:center;padding:30px;}
+#l7-lb.on{display:flex;}
+#l7-lb figure{max-width:94vw;max-height:92vh;margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;}
+#l7-lb img{max-width:94vw;max-height:78vh;object-fit:contain;border:3px solid #FFE500;background:#FBF8EF;}
+#l7-lb figcaption{max-width:900px;color:#FFFDF5;font:600 15px/1.45 'Manrope',sans-serif;text-align:center;}
+#l7-lb .lbx{position:fixed;top:18px;right:24px;border:3px solid #FFE500;background:#16140F;color:#FFFDF5;font:800 22px/1 'JetBrains Mono',monospace;padding:8px 14px;cursor:pointer;}
+#l7-info{position:fixed;inset:0;z-index:310;background:rgba(12,11,8,.55);display:none;align-items:center;justify-content:center;padding:30px;}
+#l7-info.on{display:flex;}
+#l7-info .info-card{width:min(680px,86vw);background:var(--card-solid,#FFFDF5);border:4px solid #16140F;box-shadow:10px 10px 0 #16140F;padding:24px 28px;font:500 17px/1.5 'Manrope',sans-serif;color:#16140F;max-height:80vh;overflow:auto;transform:rotateY(-90deg) translateY(8px);opacity:0;transition:transform .28s ease,opacity .2s ease;}
+#l7-info.on .info-card{transform:none;opacity:1;}
+#l7-info h3{font:900 22px/1.1 'Unbounded',sans-serif;margin:0 0 10px;padding-right:40px;}
+#l7-info .info-x{float:right;border:2px solid #16140F;background:#FFE500;font:800 18px/1 'JetBrains Mono',monospace;width:32px;height:32px;cursor:pointer;}
+#l7-info .info-hint{display:block;margin-top:14px;font:600 12px/1.4 'JetBrains Mono',monospace;color:#6B6455;}
+@media (prefers-reduced-motion:reduce){#stage section.slide.is-active .dg svg>*,#stage section.slide.is-active .dg svg .l7-pulse,#stage section.slide.is-active .dg svg .l7-flow,#stage section.slide.is-active .dg svg .l7-draw,#stage section.slide.is-active .dg svg .l7-bars rect{animation:none!important}}
+
+</style>
+</head>
+<body>
+
+<div id="viewport"><div id="stage" class="notebook">
+
+<!-- ═══════════ ВВЕДЕНИЕ ═══════════ -->
+
+<section class="slide s-title" data-title="Титул">
+  <div class="kicker">Лекция 07 · Общая теория коммуникации · 1 курс магистратуры</div>
+  <h2>Интернет как новая<br>коммуникативная эпоха</h2>
+  <div class="content">
+    <p class="sub">От спутника и коммутации пакетов до алгоритмических лент и нейросетей: как сеть перестроила коммуникацию и почему единого интернета становится всё меньше.</p>
+    <div class="chips">
+      <span class="chip red">180 минут</span>
+      <span class="chip">74 слайда</span>
+      <span class="chip">54 карточки к экзамену</span>
+      <span class="chip">заметки — S</span>
+      <span class="chip">обзор — O</span>
+      <span class="chip">фото — крупнее</span>
+      <span class="chip">схема — расшифровка</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Сквозной вопрос">
+  <div class="kicker">Сквозной вопрос лекции</div>
+  <div class="content">
+    <div class="bigq">«Интернет дал каждому возможность говорить — но кто решает, кого слышно?»</div>
+    <p class="sub">У распределённой сети нет главного узла: если один выходит из строя, связь идёт в обход. Из этой архитектуры выросла надежда, что и в коммуникации не будет главного — говорить сможет каждый. Экономика платформ, алгоритмы и национальные законы вернули управляющих. Разберём, как это произошло и что осталось от исходной идеи.</p>
+  </div>
+  <aside class="notes">Держите вопрос на доске всю лекцию. Он связывает три линии: техническую (распределённая сеть, пакеты), экономическую (платформы, внимание, данные) и правовую (сегментация интернета). Ответ собираем в финале.</aside>
+</section>
+
+<section class="slide" data-title="Лекция в числах">
+  <div class="kicker">Ориентиры</div>
+  <h2>Лекция в числах</h2>
+  <div class="content">
+    <div class="statrow">
+      <div class="statbox"><div class="stat" data-count="1957" style="color:var(--red-deep)">0</div><span class="lbl">Спутник-1: старт космической гонки</span></div>
+      <div class="statbox"><div class="stat" data-count="1969">0</div><span class="lbl">первое сообщение ARPANET</span></div>
+      <div class="statbox"><div class="stat" data-count="1983" style="color:var(--blue)">0</div><span class="lbl">TCP/IP: единый язык сети</span></div>
+      <div class="statbox"><div class="stat" data-count="1990" style="color:#2F5D3A">0</div><span class="lbl">РЕЛКОМ и домен .su</span></div>
+      <div class="statbox"><div class="stat" data-count="2004">0</div><span class="lbl">термин Web 2.0</span></div>
+      <div class="statbox"><div class="stat" data-count="68" data-suffix="%">0</div><span class="lbl">населения планеты онлайн (МСЭ, 2024)</span></div>
+    </div>
+    <p class="srcnote">68% — это 5,5 млрд человек; ещё около трети населения Земли остаётся офлайн. Источник: ITU (МСЭ, Международный союз электросвязи), Facts and Figures 2024.</p>
+  </div>
+  <aside class="notes">Цифры-ориентиры: 1957 — Спутник, 1969 — ARPANET, 1983 — TCP/IP, 1990 — РЕЛКОМ и .su, 2004 — термин Web 2.0, 68% — доля онлайн. Последняя цифра по данным МСЭ на 2024 год: 5,5 млрд человек.</aside>
+</section>
+
+<section class="slide compact" data-title="Карта лекции">
+  <div class="kicker">Маршрут · 8 актов</div>
+  <h2>Карта лекции</h2>
+  <div class="content">
+    <ol class="biglist mini">
+      <li><b>Интернет как новая эпоха.</b> Почему это революция и что здесь действительно ново.</li>
+      <li><b>История: от спутника до сети сетей.</b> ARPA, распределённая сеть, пакеты, ARPANET, TCP/IP, ФИДО, РЕЛКОМ.</li>
+      <li><b>Web 1.0.</b> Односторонний веб, техноромантика, киберпанк и кризис доткомов.</li>
+      <li><b>Web 2.0.</b> Пользовательский контент, LiveJournal, YouTube и гражданская журналистика.</li>
+      <li><b>Web 3.0.</b> Социальные сети и мобильный интернет: история, общество, технология.</li>
+      <li><b>Web 4.0.</b> 5G, интернет вещей, нейросети, экономика будущего.</li>
+      <li><b>Характеристики интернета.</b> Обратная связь, глобальность, интерактивность и перестройка коммуникации.</li>
+      <li><b>Тревожные прогнозы.</b> Исчерпание адресов, хрупкость инфраструктуры, стоимость ИИ и сегментация интернета.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide compact" data-title="Три слова, которые нельзя путать">
+  <div class="kicker">Определения для экзамена</div>
+  <h2>Интернет, веб и платформа</h2>
+  <div class="content">
+    <div class="cols c3">
+      <div class="card yellow"><span class="ic">◎</span><h4>Интернет</h4><p>Интернет — глобальная сеть сетей, соединённых общими протоколами TCP/IP. Она выросла из ARPANET и к середине 1990-х стала коммерческой. Это инфраструктура, на которой работают разные сервисы.</p></div>
+      <div class="card mint"><span class="ic">◈</span><h4>Всемирная паутина</h4><p>Всемирная паутина WWW — один из сервисов интернета: гипертекстовые документы, связанные ссылками, адреса URL и протокол HTTP. Предложил её Тим Бернерс-Ли в 1989 году, а для всех открыли в 1991-м.</p></div>
+      <div class="card blue"><span class="ic">▦</span><h4>Платформа</h4><p>Платформа — коммерческая инфраструктура, где пользователи создают контент, видят друг друга и получают рекомендации. Поэтому платформами считаются соцсеть, видеохостинг, маркетплейс и поисковик.</p></div>
+    </div>
+    <p class="srcnote">Подсказка к экзамену: когда речь идёт о кабелях, адресах и протоколах — это интернет; когда о страницах и ссылках — веб; когда об аудитории, ленте и рекламе — платформа.</p>
+  </div>
+  <aside class="notes">Студенты часто говорят «интернет» про сайт, «веб» про всё сразу. Разводим три уровня: инфраструктура (интернет), сервис (веб), экономический посредник (платформа). Дальше в лекции эти уровни будут постоянно чередоваться.</aside>
+</section>
+
+<!-- ═══════════ АКТ 1 ═══════════ -->
+
+<section class="slide s-section" data-num="01" data-title="Акт 1 · Интернет как новая эпоха">
+  <h2>Интернет как новая<br>коммуникативная эпоха</h2>
+  <div class="content">
+    <p class="sub">Почему появление сети считают поворотом, сопоставимым с изобретением печати.</p>
+  </div>
+</section>
+
+<section class="slide compact" data-title="Сдвиг коммуникационной модели">
+  <div class="kicker">Сравнение с массовой коммуникацией XX века</div>
+  <h2>Что меняется на уровне модели</h2>
+  <div class="content">
+    <table class="vstab">
+      <tr><th>Критерий</th><th>Массовая коммуникация XX века</th><th>Интернет-коммуникация</th></tr>
+      <tr><td class="k">Отправитель</td><td>институт: редакция, студия, заказчик</td><td class="win">любой пользователь, платформа, алгоритм</td></tr>
+      <tr><td class="k">Получатель</td><td>неопределённая массовая аудитория</td><td class="win">пользователь, сегмент, «персональная лента»</td></tr>
+      <tr><td class="k">Направление</td><td>один → многим; обратная связь отложена</td><td class="win">многие ↔ многим; обратная связь встроена</td></tr>
+      <tr><td class="k">Канал</td><td>дефицит: частота, полоса, лицензия</td><td class="win">изобилие; посредник — платформа</td></tr>
+      <tr><td class="k">Контроль</td><td>редактор и цензор на входе</td><td class="win">модерация и алгоритм на выходе</td></tr>
+      <tr><td class="k">Продукт</td><td>сообщение</td><td class="win">сообщение + поведение: клики, репосты, данные</td></tr>
+    </table>
+  </div>
+  <aside class="notes">Обратите внимание: это идеальные типы. Массовая коммуникация тоже знала письма в редакцию и опросы, а интернет-коммуникация не отменила редакции и цензуру. Но по умолчанию, на уровне архитектуры, направление и контроль перевернулись.</aside>
+</section>
+
+<section class="slide compact" data-title="Почему это революция">
+  <div class="kicker">Пять сдвигов</div>
+  <h2>Почему это революция</h2>
+  <div class="content">
+    <div class="prose">
+      <p>Монополия на слово сломана: публикация больше не требует издательства и типографии, поэтому высказаться может любой желающий. Распространение при этом зависит от платформ и алгоритмов, которые решают, кого показать. Двусторонняя коммуникация стала нормой: у получателя появился встроенный канал ответа — комментарий, репост, реакция. Раньше ответ выносили в отдельную рубрику «письма читателей», теперь он остаётся рядом с сообщением.</p>
+      <p>Время сжалось: событие и реакция на него происходят почти одновременно и в глобальном масштабе. Форматы слились: текст, звук, фото, видео и интерактив живут в одном окне и собираются в один поток, поэтому они воспринимаются вместе. Данные стали обратной связью: каждое действие измеримо и превращается в товар — внимание, профиль, рекламный таргет.</p>
+    </div>
+  </div>
+  <aside class="notes">Пятый пункт — ключевой для понимания экономики платформ: в массовой коммуникации аудитория тоже была товаром для рекламодателя, но измерялась грубо (тираж, рейтинг). В интернете измеряется каждый клик и каждая пауза.</aside>
+</section>
+
+<section class="slide" data-title="Один — многим и многие — многим">
+  <div class="kicker">Инфографика · два режима коммуникации</div>
+  <h2>Один — многим и многие — многим</h2>
+  <div class="content">
+    <div class="dg"><svg viewBox="0 0 1100 330" role="img" aria-label="Сравнение моделей один-многим и многие-многим">
+      <defs>
+        <marker id="arrR" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#16140F"/></marker>
+        <marker id="arrB" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#C42B1C"/></marker>
+      </defs>
+      <rect x="8" y="8" width="520" height="314" fill="#FBF8EF" stroke="#16140F" stroke-width="3"/>
+      <rect x="572" y="8" width="520" height="314" fill="#FBF8EF" stroke="#16140F" stroke-width="3"/>
+      <text x="24" y="38" style="font-size:15px;font-weight:800;fill:#C8260F;letter-spacing:1px">МАССОВАЯ КОММУНИКАЦИЯ XX ВЕКА</text>
+      <text x="588" y="38" style="font-size:15px;font-weight:800;fill:#1E3BFF;letter-spacing:1px">ИНТЕРНЕТ: МНОГИЕ — МНОГИМ</text>
+
+      <!-- left -->
+      <rect x="170" y="58" width="190" height="52" fill="#FFE500" stroke="#16140F" stroke-width="3"/>
+      <text x="265" y="90" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#16140F">РЕДАКЦИЯ · КАНАЛ</text>
+      <g stroke="#16140F" stroke-width="2.5" marker-end="url(#arrR)">
+        <line x1="215" y1="110" x2="80" y2="205"/>
+        <line x1="235" y1="110" x2="175" y2="205"/>
+        <line x1="265" y1="110" x2="265" y2="205"/>
+        <line x1="295" y1="110" x2="355" y2="205"/>
+        <line x1="315" y1="110" x2="450" y2="205"/>
+      </g>
+      <g fill="#EDE6D3" stroke="#16140F" stroke-width="3">
+        <circle cx="80" cy="222" r="20"/><circle cx="175" cy="222" r="20"/><circle cx="265" cy="222" r="20"/><circle cx="355" cy="222" r="20"/><circle cx="450" cy="222" r="20"/>
+      </g>
+      <g stroke="#C42B1C" stroke-width="2.5" stroke-dasharray="6 5" fill="none">
+        <path d="M265 242 C265 285, 120 290, 95 262" marker-end="url(#arrB)"/>
+      </g>
+      <text x="270" y="292" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#8A2416">обратная связь отложена: письмо, звонок, опрос</text>
+      <text x="265" y="318" text-anchor="middle" style="font-size:13px;font-weight:600;fill:#5C574B">роли разделены: производитель и потребитель</text>
+
+      <!-- right mesh -->
+      <g stroke="#16140F" stroke-width="2.2" opacity=".85">
+        <line x1="640" y1="100" x2="730" y2="80"/><line x1="640" y1="100" x2="700" y2="175"/><line x1="640" y1="100" x2="590" y2="185"/>
+        <line x1="730" y1="80" x2="840" y2="105"/><line x1="730" y1="80" x2="790" y2="175"/><line x1="730" y1="80" x2="700" y2="175"/>
+        <line x1="840" y1="105" x2="920" y2="160"/><line x1="840" y1="105" x2="790" y2="175"/><line x1="840" y1="105" x2="1010" y2="95"/>
+        <line x1="700" y1="175" x2="790" y2="175"/><line x1="700" y1="175" x2="590" y2="185"/><line x1="700" y1="175" x2="620" y2="265"/>
+        <line x1="790" y1="175" x2="920" y2="160"/><line x1="790" y1="175" x2="820" y2="265"/><line x1="790" y1="175" x2="620" y2="265"/>
+        <line x1="590" y1="185" x2="660" y2="260"/><line x1="920" y1="160" x2="1010" y2="95"/><line x1="920" y1="160" x2="960" y2="255"/>
+        <line x1="1010" y1="95" x2="960" y2="255"/><line x1="660" y1="260" x2="820" y2="265"/>
+      </g>
+      <g class="l7-pulse" stroke="#16140F" stroke-width="3">
+        <circle cx="640" cy="100" r="17" fill="#FFE500"/><circle cx="730" cy="80" r="17" fill="#00D99A"/><circle cx="840" cy="105" r="17" fill="#FFE500"/>
+        <circle cx="920" cy="160" r="17" fill="#00D99A"/><circle cx="1010" cy="95" r="17" fill="#FFE500"/><circle cx="700" cy="175" r="17" fill="#C8260F"/>
+        <circle cx="790" cy="175" r="17" fill="#FFE500"/><circle cx="590" cy="185" r="17" fill="#00D99A"/><circle cx="620" cy="265" r="17" fill="#FFE500"/>
+        <circle cx="820" cy="265" r="17" fill="#C8260F"/><circle cx="960" cy="255" r="17" fill="#00D99A"/><circle cx="660" cy="260" r="17" fill="#FFE500"/>
+      </g>
+      <text x="832" y="300" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#1E3BFF">каждый узел — источник и получатель</text>
+      <text x="832" y="318" text-anchor="middle" style="font-size:13px;font-weight:600;fill:#5C574B">обратная связь равна действию: ответ, репост, лайк</text>
+    
+      <rect class="hot" x="8" y="8" width="520" height="314" data-info-title="Модель «один — многим»" data-info="Массовая коммуникация XX века: редакция или студия — единственный источник, аудитория — получатели. Обратная связь отложена: письмо в редакцию, звонок, опрос. Роли производителя и потребителя разделены: читатель не может встроить свой ответ в тот же канал."/>
+      <rect class="hot" x="572" y="8" width="520" height="314" data-info-title="Модель «многие — многим»" data-info="В сети каждый узел может быть и отправителем, и получателем. Сообщение идёт по нескольким связям, а обратная связь равна действию: ответ, репост, лайк. Это техническая основа массовой коммуникации 2.0: массовая аудитория сохраняется, но получатель может отвечать, а платформа считает реакцию."/>
+    </svg></div>
+  </div>
+  <aside class="notes">Слева — классическая схема транслирующей коммуникации: один центр, много получателей, редкий и медленный канал обратной связи. Справа — сеть, где каждый узел соединён с несколькими и может передавать сообщения в обе стороны. Это архитектурная основа того, что дальше назовём массовой коммуникацией 2.0.</aside>
+</section>
+
+<section class="slide compact" data-title="Анатомия по Лассуэллу">
+  <div class="kicker">Формула Лассуэлла · интернет-версия</div>
+  <h2>Анатомия интернет-коммуникации</h2>
+  <div class="content">
+    <table class="vstab">
+      <tr><th>Элемент</th><th>В массовой коммуникации</th><th>В интернете</th></tr>
+      <tr><td class="k">Кто</td><td>редакция, журналист, заказчик</td><td class="win">пользователь, платформа, алгоритм</td></tr>
+      <tr><td class="k">Что</td><td>готовое сообщение</td><td class="win">пост, комментарий, стрим, сгенерированный текст</td></tr>
+      <tr><td class="k">По какому каналу</td><td>газета, радио, телевидение</td><td class="win">соцсеть, мессенджер, поиск, лента рекомендаций</td></tr>
+      <tr><td class="k">Кому</td><td>массовая аудитория</td><td class="win">сегмент, сообщество, один человек</td></tr>
+      <tr><td class="k">С каким эффектом</td><td>установки, мнения, поведение</td><td class="win">лайк, репост, клик, покупка, вовлечённость</td></tr>
+    </table>
+    <p class="srcnote">Обратная связь переворачивает формулу: получатель сам становится отправителем, а его реакция — частью следующего сообщения. В формуле курса (ЛК1) есть ещё вопросы «Почему?», «С помощью чего?» и «Что мешало?»: в интернете «почему» задают и пользователь, и платформа, «с помощью чего» — уже не газета, а алгоритм и интерфейс, а «что мешало» — шум, перегрузка и модерация.</p>
+  </div>
+  <aside class="notes">Формулу Лассуэлла студенты знают с первой лекции. Здесь важно показать, что меняется не набор элементов, а их устойчивые роли: «кому» перестаёт быть массой, «эффект» измеряется в интерфейсных единицах, а «канал» становится активным участником отбора.</aside>
+</section>
+
+<section class="slide" data-title="Революция и её пределы">
+  <div class="kicker">Аналитический слайд</div>
+  <h2>Что изменилось, а что вернулось</h2>
+  <div class="content">
+    <div class="two w6040" style="align-items:start">
+      <div class="cols c3" style="gap:12px">
+        <div class="card mint"><h4>Изменилось</h4><p>Скорость публикации выросла, появилось изобилие каналов и глобальный охват. Возможность выступить источником есть у каждого.</p></div>
+        <div class="card yellow"><h4>Не изменилось</h4><p>Доступ остался неравным, борьба за внимание сохраняется. Политические и экономические силы по-прежнему стремятся контролировать повестку.</p></div>
+        <div class="card red"><h4>Вернулось</h4><p>Централизация платформ и модерация вернулись, за ними — государственные границы и цензура. Всё это работает в новых технических формах.</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start">
+        <figure class="imgframe"><img src="assets/img/l7-18-castells.jpg" alt="Мануэль Кастельс"><figcaption><b>Мануэль Кастельс</b> (р. 1942) — социолог, автор «Информационной эпохи» (1996). Источник: Commons, CC BY.</figcaption></figure>
+        <figure class="imgframe r"><img src="assets/img/l7-22-netmap.jpg" alt="Карта маршрутизации интернета"><figcaption><b>Карта маршрутизации интернета</b> (Opte Project). Источник: Commons, CC BY 2.5.</figcaption></figure>
+      </div>
+    </div>
+    <p class="srcnote">Кастельс описывает это как «сетевое общество»: сеть становится основной формой организации общества (социальной морфологией), а не просто технологией. Сеть даёт гибкость и масштаб, но не отменяет власти — она меняет её форму.</p>
+  </div>
+  <aside class="notes">Этот слайд — против очарования технологией. Полезно спросить группу: что в интернете действительно ново, а что повторяет историю газет, телефона и телевидения? Ответ: нов масштаб и автоматизация, а не сама идея связи или контроля.</aside>
+</section>
+
+<section class="slide" data-title="Карточки · акт 1">
+  <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+  <h2>Акт 1 · проверь себя</h2>
+  <div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Интернет</div><span class="hint">определение</span></div>
+        <div class="face back"><div class="a">Глобальная сеть сетей, соединённых общими протоколами TCP/IP. Выросла из ARPANET (1969); к 1995 году магистрали стали коммерческими. Интернет — инфраструктура, а не синоним веба: поверх неё работают почта, файлообмен, мессенджеры, потоковое видео.</div><span class="src">RFC 791/793; ITU</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Всемирная паутина</div><span class="hint">WWW · 1989–1991</span></div>
+        <div class="face back"><div class="a">Сервис интернета: гипертекстовые документы, связанные ссылками. Тим Бернерс-Ли предложил проект в марте 1989 года, к августу 1991-го заработал первый сайт info.cern.ch, в 1993 году CERN открыл код для всех. Строится на HTML, HTTP, URL.</div><span class="src">CERN, 1989–1993</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Пакетная коммутация</div><span class="hint">packet switching</span></div>
+        <div class="face back"><div class="a">Сообщение дробится на пакеты с заголовками; каждый пакет идёт своим маршрутом и может прибыть не по порядку; получатель собирает его по номеру. Полоса не резервируется целиком, как при телефонном соединении. Идея: Пол Бэран (RAND, 1964) и Дональд Дэвис (NPL, 1965–1966).</div><span class="src">Baran, 1964; Davies, 1966</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Распределённая сеть</div><span class="hint">distributed network</span></div>
+        <div class="face back"><div class="a">Топология без центрального узла: каждый узел связан с несколькими другими. Выход из строя одного узла или линии не разрушает сеть целиком, связь идёт обходными маршрутами. Обоснована Полом Бэраном в докладах RAND «On Distributed Communications» (1964).</div><span class="src">Baran, RAND, 1964</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Гипертекст</div><span class="hint">нелинейное чтение</span></div>
+        <div class="face back"><div class="a">Текст, в котором ссылки ведут к другим текстам и фрагментам, так что читатель сам выбирает маршрут. Идеи: Ванневар Буш (memex, 1945), Тед Нельсон (термин «гипертекст», 1965), Тим Бернерс-Ли (веб, 1989). В вебе гипертекст стал массовым: страница, ссылка, переход.</div><span class="src">Nelson, 1965; Berners-Lee, 1989</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Просьюмер</div><span class="hint">prosumer</span></div>
+        <div class="face back"><div class="a">Пользователь, который одновременно потребляет и производит контент. Термин Элвина Тоффлера («Третья волна», 1980) о совмещении производителя и потребителя; в интернете — автор постов, видео, отзывов, комментариев, который сам читает и смотрит других.</div><span class="src">Toffler, «The Third Wave», 1980</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ АКТ 2 ═══════════ -->
+
+<section class="slide s-section" data-num="02" data-title="Акт 2 · История: от спутника до сети сетей">
+  <h2>История: от спутника<br>до сети сетей</h2>
+  <div class="content">
+    <p class="sub">Военный заказ, университетская наука, коммерция и альтернативные сети — ФИДО, Minitel, РЕЛКОМ.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Спутник и ARPA">
+  <div class="kicker">1957–1958 · зарождение</div>
+  <h2>Спутник и ARPA</h2>
+  <div class="content">
+    <div class="two w4060" style="align-items:start">
+      <figure class="imgframe tall">
+        <img src="assets/img/l7-01-sputnik.jpg" alt="Макет спутника Спутник-1">
+        <figcaption><b>Спутник-1</b> — первый искусственный спутник Земли, запущен 4 октября 1957 года. Источник: Wikimedia Commons, CC BY-SA 3.0 (A. Butko).</figcaption>
+      </figure>
+      <div>
+        <div class="prose">
+      <p>4 октября 1957 года СССР запустил Спутник-1, и в США этот научный успех прочитали как военно-технический шок. Аппарат пролетал над территорией страны, а его сигнал принимали обычные радиостанции, так что достижения соперника можно было услышать напрямую.</p>
+      <p>Ответом стало создание 7 февраля 1958 года ARPA — Advanced Research Projects Agency при Министерстве обороны США. Агентство задумывалось для прорывных технологий, опережающих время, и потому финансировало проекты «на вырост» — от противоракетной обороны до вычислительной техники.</p>
+      <p>В 1962 году внутри ARPA появился отдел компьютерных исследований IPTO, и работа с вычислительной техникой получила собственное подразделение. Связь и компьютеры закрепились таким образом среди постоянных задач агентства.</p>
+      <p>Называть ARPA «интернет-агентством» было бы упрощением: рядом работали университеты США (UCLA, SRI, MIT, Юта) и британская школа пакетной коммутации (NPL, Дональд Дэвис). В 1973 году к ARPANET подключили Университетский колледж Лондона, и сеть шагнула за пределы американской академической среды.</p>
+    </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Не смешиваем две линии: спутник создал политический климат и бюджет для ARPA, а технология распределённой сети для ВВС разрабатывалась в RAND (Пол Бэран). ARPANET строилась как исследовательский проект ARPA для обмена вычислительными ресурсами. В популярных учебниках эти линии сливаются в миф «интернет придумали, чтобы выжить после ядерной войны». Британская линия — работа Дональда Дэвиса в NPL и подключение Университетского колледжа Лондона к ARPANET в 1973 году.</aside>
+</section>
+
+<section class="slide" data-title="Распределённая сеть Бэрана">
+  <div class="kicker">Пол Бэран · RAND · 1960–1964</div>
+  <h2>Что будет, если разбомбят командный центр</h2>
+  <div class="content">
+    <div class="dg"><svg viewBox="0 0 1100 290" role="img" aria-label="Три топологии сети: централизованная, децентрализованная, распределённая">
+      <defs><marker id="xmark" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M2,2 L8,8 M8,2 L2,8" stroke="#C8260F" stroke-width="2.5"/></marker></defs>
+      <rect x="6" y="6" width="354" height="256" fill="#FBF8EF" stroke="#16140F" stroke-width="2.5"/>
+      <rect x="372" y="6" width="354" height="256" fill="#FBF8EF" stroke="#16140F" stroke-width="2.5"/>
+      <rect x="738" y="6" width="356" height="256" fill="#E7F0E4" stroke="#16140F" stroke-width="3"/>
+      <text x="183" y="34" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#16140F">ЦЕНТРАЛИЗОВАННАЯ</text>
+      <text x="549" y="34" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#16140F">ДЕЦЕНТРАЛИЗОВАННАЯ</text>
+      <text x="916" y="34" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#16140F">РАСПРЕДЕЛЁННАЯ</text>
+
+      <!-- centralized -->
+      <g stroke="#16140F" stroke-width="2.5">
+        <line x1="183" y1="145" x2="95" y2="90"/><line x1="183" y1="145" x2="271" y2="90"/>
+        <line x1="183" y1="145" x2="95" y2="200"/><line x1="183" y1="145" x2="271" y2="200"/>
+        <line x1="183" y1="145" x2="183" y2="80"/><line x1="183" y1="145" x2="183" y2="212"/>
+      </g>
+      <g fill="#EDE6D3" stroke="#16140F" stroke-width="2.5">
+        <circle cx="95" cy="90" r="12"/><circle cx="271" cy="90" r="12"/><circle cx="95" cy="200" r="12"/><circle cx="271" cy="200" r="12"/><circle cx="183" cy="80" r="12"/><circle cx="183" cy="212" r="12"/>
+      </g>
+      <circle cx="183" cy="145" r="18" fill="#FBE9E6" stroke="#C8260F" stroke-width="3"/>
+      <path d="M174 136 L192 154 M192 136 L174 154" stroke="#C8260F" stroke-width="3.5"/>
+      <text x="183" y="250" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#8A2416">один узел выбит — сеть распалась</text>
+
+      <!-- decentralized -->
+      <g stroke="#16140F" stroke-width="2.5">
+        <line x1="470" y1="120" x2="549" y2="150"/><line x1="549" y1="150" x2="630" y2="120"/>
+        <line x1="470" y1="120" x2="440" y2="200"/><line x1="470" y1="120" x2="500" y2="205"/>
+        <line x1="549" y1="150" x2="549" y2="85"/><line x1="630" y1="120" x2="600" y2="200"/><line x1="630" y1="120" x2="665" y2="205"/>
+      </g>
+      <g fill="#EDE6D3" stroke="#16140F" stroke-width="2.5">
+        <circle cx="440" cy="200" r="11"/><circle cx="500" cy="205" r="11"/><circle cx="600" cy="200" r="11"/><circle cx="665" cy="205" r="11"/><circle cx="549" cy="85" r="11"/>
+      </g>
+      <g fill="#FFE500" stroke="#16140F" stroke-width="3"><circle cx="470" cy="120" r="16"/><circle cx="549" cy="150" r="16"/><circle cx="630" cy="120" r="16"/></g>
+      <path d="M622 112 L638 128 M638 112 L622 128" stroke="#C8260F" stroke-width="3"/>
+      <text x="549" y="250" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#6B5A1C">часть сети выживает, часть теряет связь</text>
+
+      <!-- distributed -->
+      <g stroke="#16140F" stroke-width="2.2">
+        <line x1="800" y1="95" x2="875" y2="80"/><line x1="800" y1="95" x2="845" y2="160"/><line x1="800" y1="95" x2="790" y2="180"/>
+        <line x1="875" y1="80" x2="960" y2="100"/><line x1="875" y1="80" x2="915" y2="155"/>
+        <line x1="960" y1="100" x2="1030" y2="150"/><line x1="960" y1="100" x2="915" y2="155"/><line x1="960" y1="100" x2="1020" y2="85"/>
+        <line x1="845" y1="160" x2="915" y2="155"/><line x1="845" y1="160" x2="790" y2="180"/><line x1="845" y1="160" x2="810" y2="216"/>
+        <line x1="915" y1="155" x2="1030" y2="150"/><line x1="915" y1="155" x2="945" y2="214"/><line x1="915" y1="155" x2="810" y2="216"/>
+        <line x1="790" y1="180" x2="830" y2="214"/><line x1="1030" y1="150" x2="1020" y2="85"/><line x1="1030" y1="150" x2="990" y2="214"/>
+        <line x1="1020" y1="85" x2="990" y2="214"/><line x1="830" y1="214" x2="945" y2="214"/>
+      </g>
+      <g stroke="#16140F" stroke-width="2.5">
+        <circle cx="800" cy="95" r="12" fill="#FFE500"/><circle cx="875" cy="80" r="12" fill="#00D99A"/><circle cx="960" cy="100" r="12" fill="#FFE500"/><circle cx="1030" cy="150" r="12" fill="#00D99A"/>
+        <circle cx="1020" cy="85" r="12" fill="#FFE500"/><circle cx="845" cy="160" r="12" fill="#FFE500"/><circle cx="790" cy="180" r="12" fill="#00D99A"/>
+        <circle cx="810" cy="216" r="12" fill="#FFE500"/><circle cx="945" cy="214" r="12" fill="#00D99A"/><circle cx="990" cy="214" r="12" fill="#FFE500"/>
+        <circle cx="915" cy="155" r="16" fill="#FBE9E6" stroke="#C8260F" stroke-width="3"/>
+      </g>
+      <path d="M907 147 L923 163 M923 147 L907 163" stroke="#C8260F" stroke-width="3.2"/>
+      <text x="916" y="250" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#2F5D3A">узел выбит — сеть связна</text>
+      <text x="549" y="282" text-anchor="middle" style="font-size:12px;font-weight:600;fill:#5C574B">Схема по П. Бэрану, «On Distributed Communications» (RAND, 1964)</text>
+    
+      <rect class="hot" x="6" y="6" width="354" height="256" data-info-title="Централизованная сеть" data-info="Один центр, к которому сходятся все линии. Если центр выбит, сеть распадается: узлы, оставшиеся без центра, не могут связаться друг с другом."/>
+      <rect class="hot" x="372" y="6" width="354" height="256" data-info-title="Децентрализованная сеть" data-info="Несколько центров, соединённых между собой. Часть сети сохраняет связь, но выбитый узел может отрезать свою ветку."/>
+      <rect class="hot" x="738" y="6" width="356" height="256" data-info-title="Распределённая сеть" data-info="Каждый узел соединён с несколькими другими. Единого центра нет: если один узел выбит, сообщение идёт обходными маршрутами, сеть остаётся связной. Именно эту топологию Бэран предложил для ВВС США в 1964 году."/>
+    </svg></div>
+    <p class="srcnote">Заказ ВВС США: сеть связи, которая сохранит управление после удара по командным центрам. Вывод Бэрана: нужна топология, где каждый узел соединён с несколькими, а сообщение дробится на «блоки» и идёт обходными путями. Итог — 11 докладов RAND (1964).</p>
+  </div>
+  <aside class="notes">Ключевая мысль: живучесть достигается отказом от центра. Покажите на схеме: в централизованной сети один красный крест убивает всю систему; в распределённой связность сохраняется. Отсюда же вырастает идея пакетов: если линия повреждена, пакет идёт другим маршрутом.</aside>
+</section>
+
+<section class="slide" data-title="Пакетная передача">
+  <div class="kicker">Как работает коммутация пакетов</div>
+  <h2>Сообщение делится на пакеты</h2>
+  <div class="content">
+    <div class="dg"><svg viewBox="0 0 1100 280" role="img" aria-label="Схема пакетной передачи: три пакета идут разными маршрутами и собираются у получателя">
+      <defs><marker id="a1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#16140F"/></marker></defs>
+      <!-- sender -->
+      <rect x="10" y="86" width="150" height="100" fill="#FFE500" stroke="#16140F" stroke-width="3"/>
+      <text x="85" y="112" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#16140F">ОТПРАВИТЕЛЬ</text>
+      <rect x="24" y="124" width="38" height="24" fill="#FF3A22" stroke="#16140F" stroke-width="2"/>
+      <rect x="66" y="124" width="38" height="24" fill="#1E3BFF" stroke="#16140F" stroke-width="2"/>
+      <rect x="108" y="124" width="38" height="24" fill="#00D99A" stroke="#16140F" stroke-width="2"/>
+      <text x="43" y="141" text-anchor="middle" style="font-size:13px;font-weight:800;fill:#fff">1</text>
+      <text x="85" y="141" text-anchor="middle" style="font-size:13px;font-weight:800;fill:#fff">2</text>
+      <text x="127" y="141" text-anchor="middle" style="font-size:13px;font-weight:800;fill:#16140F">3</text>
+      <text x="85" y="168" text-anchor="middle" style="font-size:12px;font-weight:600;fill:#3A362C">заголовок: адрес, №</text>
+
+      <!-- network nodes -->
+      <g fill="#FBF8EF" stroke="#16140F" stroke-width="3">
+        <circle cx="330" cy="50" r="22"/><circle cx="330" cy="140" r="22"/><circle cx="330" cy="230" r="22"/>
+        <circle cx="530" cy="80" r="22"/><circle cx="530" cy="190" r="22"/>
+        <circle cx="720" cy="50" r="22"/><circle cx="720" cy="140" r="22"/><circle cx="720" cy="230" r="22"/>
+      </g>
+      <!-- routes -->
+      <path id="r1" class="l7-flow" d="M160 110 C230 90, 260 50, 308 50 C380 50, 430 70, 508 80 C590 90, 640 55, 698 50 C780 45, 830 95, 880 120" fill="none" stroke="#FF3A22" stroke-width="5" marker-end="url(#a1)"/>
+      <path id="r2" class="l7-flow" d="M160 136 C240 140, 260 140, 308 140 C380 140, 440 185, 508 190 C590 195, 640 150, 698 140 C790 130, 830 140, 880 140" fill="none" stroke="#1E3BFF" stroke-width="5" marker-end="url(#a1)"/>
+      <path id="r3" class="l7-flow" d="M160 164 C230 180, 260 230, 308 230 C390 230, 440 200, 508 190 C590 180, 650 230, 698 230 C790 230, 830 190, 880 160" fill="none" stroke="#00B884" stroke-width="5" stroke-dasharray="12 7" marker-end="url(#a1)"/>
+      <circle r="7" fill="#FF3A22" stroke="#16140F" stroke-width="2"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
+      <circle r="7" fill="#1E3BFF" stroke="#16140F" stroke-width="2"><animateMotion dur="3.8s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle>
+      <circle r="7" fill="#00B884" stroke="#16140F" stroke-width="2"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
+      <g fill="#16140F" style="font-size:13px;font-weight:800" text-anchor="middle">
+        <text x="330" y="55">A</text><text x="330" y="145">B</text><text x="330" y="235">C</text>
+        <text x="530" y="85">D</text><text x="530" y="195">E</text>
+        <text x="720" y="55">F</text><text x="720" y="145">G</text><text x="720" y="235">H</text>
+      </g>
+
+      <!-- receiver -->
+      <rect x="890" y="86" width="200" height="100" fill="#FBF8EF" stroke="#16140F" stroke-width="3"/>
+      <text x="990" y="112" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#16140F">ПОЛУЧАТЕЛЬ</text>
+      <rect x="906" y="124" width="38" height="24" fill="#FF3A22" stroke="#16140F" stroke-width="2"/>
+      <rect x="948" y="124" width="38" height="24" fill="#1E3BFF" stroke="#16140F" stroke-width="2"/>
+      <rect x="990" y="124" width="38" height="24" fill="#00D99A" stroke="#16140F" stroke-width="2"/>
+      <text x="925" y="141" text-anchor="middle" style="font-size:13px;font-weight:800;fill:#fff">1</text>
+      <text x="967" y="141" text-anchor="middle" style="font-size:13px;font-weight:800;fill:#fff">2</text>
+      <text x="1009" y="141" text-anchor="middle" style="font-size:13px;font-weight:800;fill:#16140F">3</text>
+      <text x="990" y="168" text-anchor="middle" style="font-size:12px;font-weight:600;fill:#3A362C">сборка по номерам</text>
+
+      <text x="550" y="272" text-anchor="middle" style="font-size:13px;font-weight:600;fill:#5C574B">Пакет 3 (зелёный, пунктир) идёт обходным маршрутом и приходит с опозданием — это нормально</text>
+    
+      <rect class="hot" x="10" y="86" width="150" height="100" data-info-title="Отправитель" data-info="Сообщение делится на пакеты. У каждого пакета есть заголовок: адрес получателя и порядковый номер. Номера нужны, чтобы собрать сообщение, даже если пакеты придут в разном порядке."/>
+      <rect class="hot" x="160" y="30" width="730" height="240" data-info-title="Сеть и маршруты" data-info="Узлы A–H — маршрутизаторы. Красный, синий и зелёный пакеты идут разными путями; зелёный (пунктир) задерживается — это штатная ситуация. Если участок сети повреждён, пакет идёт в обход, а потерянный пакет запрашивают повторно."/>
+      <rect class="hot" x="890" y="86" width="200" height="100" data-info-title="Получатель" data-info="Получатель принимает пакеты, которые могут идти разными маршрутами и приходить с разной задержкой. Он расставляет их по номерам и восстанавливает исходное сообщение."/>
+    </svg></div>
+    <div class="two" style="gap:14px">
+      <div class="callout"><b>Коммутация каналов (телефон):</b> линия занята целиком на всё время соединения, даже если собеседники молчат.</div>
+      <div class="callout"><b>Пакетная коммутация:</b> полоса делится между многими потоками, повреждённый участок обходится, потерянный пакет запрашивается повторно.</div>
+    </div>
+  </div>
+  <aside class="notes">Терминология: Бэран называл единицы «message blocks», Дэвис предложил слово packet. На схеме специально один пакет идёт пунктиром и опаздывает: это не сбой, а штатный режим — поэтому в интернете возможны задержки, повторная сборка и разные маршруты одного сообщения.</aside>
+</section>
+
+<section class="slide compact" data-title="Почему это было прорывом">
+  <div class="kicker">Три причины</div>
+  <h2>Почему коммутация пакетов была прорывом</h2>
+  <div class="content">
+    <div class="cols c3">
+      <div class="card mint"><span class="ic">◎</span><h4>Живучесть</h4><p>Единого центра у сети нет, поэтому разрушение одного узла не обрывает связь между остальными. Избыточность связей позволяет сети самой находить обходные маршруты, и в этом состоит её живучесть.</p></div>
+      <div class="card yellow"><span class="ic">◈</span><h4>Экономия</h4><p>Экономия возникает потому, что полоса используется совместно многими потоками данных. Держать выделенную линию под одно соединение не требуется, поэтому связь дешевеет и масштабируется.</p></div>
+      <div class="card blue"><span class="ic">▦</span><h4>Открытость</h4><p>Вместо жёсткой иерархии сеть опирается на простые правила — протоколы: подключить можно любую машину, если она соблюдает формат пакетов и адресации. Эта открытость закрепилась в TCP/IP (1974–1983) и позволила сети выйти за пределы ARPANET.</p></div>
+    </div>
+    <p class="srcnote">Эти три свойства — технический фундамент всего дальнейшего: свободы подключения, глобальности и устойчивости интернета. Они же станут уязвимыми, когда сеть коммерциализируется и централизуется.</p>
+  </div>
+  <aside class="notes">Три причины удобно показывать как ответ на военную задачу: живучесть, экономия полосы и открытость протокола. Живучесть и экономия родились в военном заказе; открытость закрепилась позже, в TCP/IP, и позволила сети вырасти за пределы ARPANET.</aside>
+</section>
+<section class="slide" data-title="ARPANET: первое сообщение">
+  <div class="kicker">29 октября 1969 · 22:30</div>
+  <h2>ARPANET: первое сообщение</h2>
+  <div class="content">
+    <div class="two" style="align-items:start">
+      <figure class="imgframe">
+        <img src="assets/img/l7-03-arpanet-1969.jpg" alt="Рукописная схема ARPANET, декабрь 1969">
+        <figcaption><b>«The ARPA Network, Dec 1969, 4 nodes»</b> — рукописная схема первых четырёх узлов: UCLA, SRI, UCSB, Университет Юты. Источник: DARPA, public domain.</figcaption>
+      </figure>
+      <div>
+        <div class="prose">
+      <p>В 1966 году Ларри Робертс пришёл в ARPA и запустил проект сети, задав ему организационную основу. В 1968 году подрядчиком стала компания BBN, которой поручили техническое воплощение замысла.</p>
+      <p>В 1969 году BBN поставила IMP (Interface Message Processor) — первый маршрутизатор, пересылающий пакеты между компьютерами. Это устройство взяло на себя передачу данных, поэтому машины смогли обмениваться сообщениями через общую сеть.</p>
+      <p>29 октября 1969 года в 22:30 из UCLA в SRI ушло первое сообщение. Оператор набирал команду LOGIN, и по сети ушли первые две буквы, «LO», после чего принимающая машина зависла. Леонард Клейнрок вспоминал эту попытку как первый сеанс связи.</p>
+      <p>В декабре 1969 года сеть объединяла четыре узла: UCLA, SRI, UCSB и Университет Юты. К 1971 году их стало 15, а в 1972 году работу сети публично показали на конференции ICC.</p>
+    </div>
+        <div class="callout"><b>Что такое «LO».</b> Оператор вводил команду входа LOGIN. Первые две буквы ушли по сети, после чего связь оборвалась. «LO» — не приветствие и не слово, а обрывок команды.</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Полезная деталь для семинара: первое сообщение было технической попыткой входа в удалённую систему. Сеть начиналась как инженерный эксперимент, медиа выросло из неё позже. IMP — прообраз современного маршрутизатора: специализированный компьютер, который принимает пакеты и передаёт дальше.</aside>
+</section>
+
+<section class="slide compact" data-title="Ликлайдер: компьютер как средство связи">
+  <div class="kicker">1962–1968 · идея сети</div>
+  <h2>Компьютер как средство коммуникации</h2>
+  <div class="content">
+    <div class="two w4060" style="align-items:start">
+      <div class="two" style="gap:10px;align-items:start">
+        <figure class="imgframe">
+          <img src="assets/img/l7-05-licklider.jpg" alt="Дж. К. Р. Ликлайдер" style="max-height:230px!important">
+          <figcaption><b>Дж. Ликлайдер</b>: компьютер ради общения. Public domain.</figcaption>
+        </figure>
+        <figure class="imgframe r">
+          <img src="assets/img/l7-02-baran.jpg" alt="Пол Бэран" style="max-height:230px!important">
+          <figcaption><b>Пол Бэран</b>: сеть ради живучести. CC BY-SA 3.0.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <div class="prose">
+      <p>В 1962 году Ликлайдер написал меморандум «Galactic Network», где описал сеть из глобально соединённых компьютеров: из любой точки можно обратиться к данным и программам. Поскольку машины тогда стояли по отдельности в залах, эта идея была рассчитана на будущее.</p>
+      <p>Технической предпосылкой стало разделение времени: в 1950–1960-е годы одна большая машина обслуживала многих пользователей, и режим time-sharing позволял нескольким терминалам работать с ней одновременно. Отсюда выросли удалённый доступ и компьютерные сети. В статье 1968 года «The Computer as a Communication Device» Ликлайдер и Роберт Тейлор доказывали, что компьютер выходит за пределы расчётов и становится средством общения и совместной работы людей.</p>
+      <p>К экзамену нужно различать два вклада. Бэран (RAND, 1960–1964) придумал для ВВС распределённую топологию и «блоки» сообщений, то есть решил, как передавать данные по сети. Ликлайдер и Тейлор (1962–1968) предложили идею сети как средства человеческого общения. ARPANET 1969 года соединила обе линии.</p>
+    </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Ликлайдер — концептуальный отец сети. Бэран решал военную задачу живучести, Ликлайдер и Тейлор видели в сети средство общения и общей работы. В «Galactic Network» уже есть глобальность и доступность, а «разделение времени» объясняет, как один компьютер стал обслуживать многих пользователей по сети.</aside>
+</section>
+
+<section class="slide" data-title="От ARPANET к интернету">
+  <div class="kicker">1974–1995 · единый язык сети</div>
+  <h2>От ARPANET к интернету</h2>
+  <div class="content">
+    <div class="two w4060" style="align-items:start">
+      <figure class="imgframe">
+        <img src="assets/img/l7-04-arpanet-1977.png" alt="Логическая карта ARPANET, март 1977">
+        <figcaption><b>Логическая карта ARPANET</b>, март 1977. Источник: ARPANET/ARPA, public domain.</figcaption>
+      </figure>
+      <div>
+        <div class="prose">
+      <p>В 1974 году Винт Серф и Боб Кан в статье «A Protocol for Packet Network Intercommunication» предложили протокол TCP, позже разделённый на TCP и IP. Разделение развело адресацию и передачу данных, упростив стыковку разных сетей.</p>
+      <p>1 января 1983 года в «flag day» ARPANET перевели на TCP/IP. Разрозненные сети получили общий язык и общее адресное пространство, из чего сложилась единая сеть.</p>
+      <p>В 1984–1985 годах появились DNS и первые домены: symbolics.com зарегистрирован 15 марта 1985 года. DNS связала числовые адреса с именами.</p>
+      <p>В 1985–1986 годах NSFNET стала магистралью для университетов: сначала 56 кбит/с, затем T1 и T3. В 1995 году её выключили, трафик ушёл коммерческим провайдерам, и сеть стала бизнесом.</p>
+    </div>
+        <div class="callout">В 1971 году в ARPANET 15 узлов, в 1977-м — десятки; карта слева показывает, как за десять лет исследовательская сеть разрослась до национальной.</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">TCP/IP — главный «клей» интернета: сеть сетей возможна потому, что все её части договорились о едином протоколе обмена пакетами и единой системе адресов. Обратите внимание на 1983 год: это институциональный, а не технический праздник — протокол уже существовал, но именно переход ARPANET сделал его всеобщим.</aside>
+</section>
+
+<section class="slide compact" data-title="Военная конверсия">
+  <div class="kicker">Как заказ стал гражданской инфраструктурой</div>
+  <h2>Военная конверсия и коммерция</h2>
+  <div class="content">
+    <div class="prose">
+      <p>В 1969–1983 годах сеть ARPANET связывала оборонные и исследовательские центры США, а доступ к ней получали университеты и государственные лаборатории. Оборонный заказ оплатил инфраструктуру, и её отдали в общее пользование исследователям.</p>
+      <p>В 1985–1986 годах Национальный научный фонд построил магистраль NSFNET для суперкомпьютерных центров, и к ней подключились университеты и региональные сети. В 1991–1992 годах ограничения на коммерческий трафик сняли: провайдеры получили право продавать доступ, появились коммерческие сети и первые веб-сайты.</p>
+      <p>В 1993–1995 годах браузеры Mosaic и Netscape вместе с выходом Windows 95 сделали веб массовым. Государственную магистраль NSFNET отключили, и интернет превратился в частный рынок, где доступ продают компании.</p>
+    </div>
+    <div class="cols c3" style="margin-top:12px">
+      <div class="card yellow"><h4>Государство</h4><p>Государство ставит задачу и финансирует исследования. Оно строит магистраль и задаёт стандарты, общие для всех.</p></div>
+      <div class="card mint"><h4>Университеты</h4><p>Университеты дают кадры и эксперименты. Их площадки и пользователи стали основой первых сетей.</p></div>
+      <div class="card blue"><h4>Бизнес</h4><p>Бизнес превращает сеть в инфраструктуру и сервисы. Так появляются провайдеры, магазины, порталы и реклама.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Слово «конверсия» здесь точное: сначала технология обслуживает заказчика (Минобороны, затем науку), а потом переходит в гражданский оборот. Но не по прямой: университеты были в проекте с самого начала, а коммерция появилась только в 1990-е, когда сеть уже доказала работоспособность.</aside>
+</section>
+
+<section class="slide" data-title="Сети до интернета: Minitel и ФИДО">
+  <div class="kicker">Альтернативные сети · 1980–1990-е</div>
+  <h2>Сети до интернета: Minitel и ФИДО</h2>
+  <div class="content">
+    <div class="two" style="align-items:start">
+      <div>
+        <div class="two" style="gap:12px;align-items:start">
+          <figure class="imgframe">
+            <img src="assets/img/l7-07-minitel.jpg" alt="Терминал Minitel">
+            <figcaption><b>Minitel</b> (Франция, 1980). Источник: Commons, CC BY-SA 3.0 (Tieum).</figcaption>
+          </figure>
+          <figure class="imgframe r">
+            <img src="assets/img/l7-08-fido.png" alt="Логотип FidoNet">
+            <figcaption><b>FidoNet</b> (1984). Логотип-собака. Источник: Commons, CC BY 4.0 (J. Madill).</figcaption>
+          </figure>
+        </div>
+        <p class="srcnote">Обе сети жили по своим правилам: у них была своя адресация, своя аудитория и своя экономика, но не было единого открытого стандарта, к которому мог бы подключиться кто угодно.</p>
+      </div>
+      <div>
+        <div class="prose">
+      <p>Во Франции в 1980 году запустили Minitel — государственную видеотекс-сеть: терминал с экраном и клавиатурой давал доступ к справочнику, заказу товаров и биржевым котировкам. Сеть выросла до миллионов терминалов и закрылась лишь в 2012 году. Роль «интернета» ей оказалась недоступна из-за закрытой платформы, монополии телекома и отсутствия открытого подключения сторонних сервисов.</p>
+      <p>В 1984 году Том Дженнингс создал FidoNet — сеть BBS, где узлы по расписанию звонили друг другу по обычным телефонным линиям и обменивались почтой и конференциями по принципу store-and-forward. Такая схема была дешёвой, децентрализованной и живёт до сих пор. В конце 1980-х и в 1990-е в СССР и России работала зона 502 с форумами, файлами и перепиской. В 1990-е ФИДО была дешевле и доступнее РЕЛКОМа: РЕЛКОМ стал коммерческим провайдером, тогда как ФИДО осталась сетью энтузиастов.</p>
+      <p>Рядом существовали BBS (1978), CompuServe, AOL, BITNET и Usenet. Их подвели закрытость, дорогая связь, отсутствие общей адресации и единого открытого стандарта. Каждая система оставалась замкнутым миром, и связать их в единую сеть было невозможно.</p>
+    </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Хороший вопрос к группе: почему победил не самый удобный, а самый открытый? Минител был удобнее для обывателя, ФИДО — дешевле для энтузиаста, но интернет дал подключаться кому угодно без разрешения владельца сети. Это тезис о сетевых эффектах и открытом стандарте.</aside>
+</section>
+
+<section class="slide" data-title="Интернет в России">
+  <div class="kicker">1990–1998 · РЕЛКОМ, .su, .ru</div>
+  <h2>Интернет в России</h2>
+  <div class="content">
+    <div class="two w3565" style="align-items:start">
+      <div>
+        <figure class="imgframe">
+          <img src="assets/img/l7-19-soldatov.jpg" alt="Алексей Солдатов, соучредитель РЕЛКОМ">
+          <figcaption><b>Алексей Солдатов</b>, один из создателей РЕЛКОМ. Источник: Commons, CC BY-SA 3.0 (Д. Рожков).</figcaption>
+        </figure>
+        <p class="srcnote">РЕЛКОМ — «Reliable Communications», «надёжные коммуникации»: кооператив «Демос» и Институт атомной энергии им. Курчатова.</p>
+      </div>
+      <div>
+        <div class="prose">
+      <p>В 1989–1990 годах кооператив «Демос» и программисты Курчатовского института строят сеть на базе Института атомной энергии, так что связь возникает внутри научной среды. Датой основания РЕЛКОМ считается 1 августа 1990 года, а 28 августа 1990 года прошло первое зарубежное соединение с Хельсинкским университетом.</p>
+      <p>19 сентября 1990 года от имени Ассоциации пользователей UNIX (SUUG) зарегистрирован домен .su (Soviet Union), закрепивший за сетью имя страны; в 1993 году администрирование передано РосНИИРОС. В 1991 году РЕЛКОМ используется для оповещения о событиях августовского путча, и сеть работает как канал новостей.</p>
+      <p>Домен .ru появляется в 1994 году: соглашение о его администрировании подписано в декабре 1993 года, а делегирование состоялось в апреле 1994-го. Так у сети появляется собственное адресное имя.</p>
+      <p>В 1995–1997 годах возникают коммерческие сервисы: «Россия-Онлайн» (1995), Rambler (1996), Яндекс (1997). Доступ и поиск становятся услугой, которую продают пользователям.</p>
+    </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Для России характерны две параллельные линии: РЕЛКОМ/Usenet и ФИДО/зона 502. Первая шла через Академию наук и UNIX-сообщество, вторая — через энтузиастов и BBS. Домен .su появился раньше .ru и живёт до сих пор. Даты 1 и 28 августа 1990 года в разных источниках путают: 1 августа — дата основания сети, 28 августа — первое международное соединение.</aside>
+</section>
+
+<section class="slide" data-title="Карточки · акт 2 (1)">
+  <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+  <h2>Акт 2 · история (часть 1)</h2>
+  <div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">ARPANET</div><span class="hint">1969</span></div>
+        <div class="face back"><div class="a">Первая сеть пакетной коммутации, запущенная ARPA. 29 октября 1969 года UCLA и SRI обменялись первым сообщением: оператор вводил команду LOGIN, после двух букв «LO» связь оборвалась. К декабрю 1969 года четыре узла: UCLA, SRI, UCSB, Университет Юты. К 1971 году — 15 узлов.</div><span class="src">DARPA; Kleinrock, UCLA</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">ARPA / DARPA</div><span class="hint">1958</span></div>
+        <div class="face back"><div class="a">Advanced Research Projects Agency создано 7 февраля 1958 года при Министерстве обороны США как ответ на технологический шок от советского Спутника. Финансировало исследования, из которых выросла ARPANET; с 1972 года в названии появилась буква D (Defense).</div><span class="src">DARPA history</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Пол Бэран</div><span class="hint">RAND · 1960–1964</span></div>
+        <div class="face back"><div class="a">Инженер RAND Corporation. Для ВВС США разработал концепцию распределённой сети и «блоков сообщений» (message blocks), из которых выросла пакетная коммутация. Главный труд — 11 докладов «On Distributed Communications» (1964).</div><span class="src">Baran, RAND, 1964</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">IMP</div><span class="hint">Interface Message Processor</span></div>
+        <div class="face back"><div class="a">Специализированный мини-компьютер, который BBN построила по заказу ARPA в 1969 году. Принимал и пересылал пакеты между хостами — прообраз современного маршрутизатора. Первый IMP установлен в UCLA, второй — в SRI.</div><span class="src">BBN Report 4799, 1981</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">TCP/IP</div><span class="hint">1974 · 1983</span></div>
+        <div class="face back"><div class="a">Протокол, предложенный Винтом Серфом и Бобом Каном в 1974 году (TCP, позже разделён на TCP и IP). 1 января 1983 года ARPANET целиком перешла на TCP/IP — «flag day». Единый язык сети сетей: IP доставляет пакеты, TCP следит за их порядком и целостностью.</div><span class="src">Cerf, Kahn, 1974; Internet Society</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">NSFNET</div><span class="hint">1985–1995</span></div>
+        <div class="face back"><div class="a">Магистральная сеть Национального научного фонда США для университетов и суперкомпьютерных центров. С 1986 года 56 кбит/с, затем T1 и T3. 30 апреля 1995 года выключена: трафик перешёл коммерческим провайдерам.</div><span class="src">NSF; Merit, 1996</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Карточки · акт 2 (2)">
+  <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+  <h2>Акт 2 · история (часть 2)</h2>
+  <div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Дж. К. Р. Ликлайдер</div><span class="hint">Galactic Network · 1962</span></div>
+        <div class="face back"><div class="a">Первый директор IPTO в ARPA. В меморандуме «Galactic Network» (1962) описал глобальную сеть компьютеров; в статье с Робертом Тейлором «The Computer as a Communication Device» (1968) обосновал, что компьютер — прежде всего средство общения людей, а вычисления — лишь одна из его функций.</div><span class="src">Licklider & Taylor, 1968</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Разделение времени</div><span class="hint">time-sharing · 1960-е</span></div>
+        <div class="face back"><div class="a">Режим, при котором один большой компьютер обслуживает несколько удалённых терминалов одновременно: машина по очереди выделяет каждому процессорное время. Из разделения времени выросли удалённый доступ, электронная почта и идея сети Ликлайдера.</div><span class="src">Licklider, 1962–1968</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">FidoNet</div><span class="hint">1984 · Том Дженнингс</span></div>
+        <div class="face back"><div class="a">Децентрализованная сеть BBS для обмена почтой и конференциями. Сообщения передавались по ночам через коммутируемые линии по принципу store-and-forward. В СССР и России — зона 502; в 1990-е ФИДО была массовым и дешёвым каналом по сравнению с ранним доступом в интернет.</div><span class="src">Jennings, 1984; FidoNet</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Minitel</div><span class="hint">Франция · 1980–2012</span></div>
+        <div class="face back"><div class="a">Государственная видеотекс-сеть: терминал с экраном и клавиатурой, телефонная линия, сервисы от справочника до покупок. Миллионы терминалов. Закрыта в 2012 году. Не стала интернетом из-за закрытости: сторонние сервисы не могли свободно подключаться.</div><span class="src">France Télécom</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">РЕЛКОМ</div><span class="hint">1990</span></div>
+        <div class="face back"><div class="a">Одна из первых массовых сетей СССР и России; создана кооперативом «Демос» и специалистами Института атомной энергии им. Курчатова. 1 августа 1990 года — дата основания, 28 августа 1990 года — первое соединение с Хельсинкским университетом. Название — от Reliable Communications.</div><span class="src">Релком; РИА; ТАСС</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">.su и .ru</div><span class="hint">1990 · 1994</span></div>
+        <div class="face back"><div class="a">Домен .su зарегистрирован 19 сентября 1990 года (SUUG, Курчатовский институт) — раньше .ru. Соглашение о порядке администрирования зоны .ru подписано 4 декабря 1993 года, сам домен .ru появился в апреле 1994 года. Администрирование — РосНИИРОС.</div><span class="src">РосНИИРОС; IANA</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<!-- ═══════════ АКТ 3 ═══════════ -->
+
+<section class="slide s-section" data-num="03" data-title="Акт 3 · Web 1.0 и техноромантика">
+  <h2>Web 1.0<br>и техноромантика</h2>
+  <div class="content">
+    <p class="sub">Односторонний веб, доступ по талону, киберпространство и пузырь доткомов.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Четыре веба">
+  <div class="kicker">Периодизация курса</div>
+  <h2>Четыре веба: как делить историю</h2>
+  <div class="content">
+    <div class="dg"><svg viewBox="0 0 1100 270" role="img" aria-label="Периодизация веба: Web 1.0, 2.0, 3.0, 4.0">
+      <g stroke="#16140F" stroke-width="3">
+        <rect x="8" y="30" width="258" height="220" fill="#FBF8EF"/>
+        <rect x="284" y="30" width="258" height="220" fill="#FBF8EF"/>
+        <rect x="560" y="30" width="258" height="220" fill="#FBF8EF"/>
+        <rect x="836" y="30" width="256" height="220" fill="#FBF8EF"/>
+      </g>
+      <g stroke="#16140F" stroke-width="3">
+        <rect x="8" y="30" width="258" height="38" fill="#FFE500"/>
+        <rect x="284" y="30" width="258" height="38" fill="#00D99A"/>
+        <rect x="560" y="30" width="258" height="38" fill="#1E3BFF"/>
+        <rect x="836" y="30" width="256" height="38" fill="#C8260F"/>
+      </g>
+      <g style="font-size:15px;font-weight:800" text-anchor="middle">
+        <text x="137" y="56" style="fill:#16140F">1991–2003</text>
+        <text x="413" y="56" style="fill:#16140F">2004–2011</text>
+        <text x="689" y="56" style="fill:#FFFDF5">2012–2020</text>
+        <text x="964" y="56" style="fill:#FFFDF5">2020-е</text>
+      </g>
+      <g text-anchor="middle" style="font-size:23px;font-weight:900;fill:#16140F">
+        <text x="137" y="106">WEB 1.0</text>
+        <text x="413" y="106">WEB 2.0</text>
+        <text x="689" y="106">WEB 3.0</text>
+        <text x="964" y="106">WEB 4.0</text>
+      </g>
+      <g text-anchor="middle" style="font-size:14.5px;font-weight:700;fill:#8A2416">
+        <text x="137" y="134">только чтение</text>
+        <text x="413" y="134">чтение и запись</text>
+        <text x="689" y="134">соцсети и мобильный</text>
+        <text x="964" y="134">ИИ и вещи</text>
+      </g>
+      <g text-anchor="middle" style="font-size:13.5px;font-weight:600;fill:#3A362C">
+        <text x="137" y="168">Сайт-витрина,</text>
+        <text x="137" y="188">контент от владельца,</text>
+        <text x="137" y="208">читатель пассивен</text>
+        <text x="413" y="168">Пользователь</text>
+        <text x="413" y="188">создаёт контент,</text>
+        <text x="413" y="208">платформа связывает</text>
+        <text x="689" y="168">Профиль, лента,</text>
+        <text x="689" y="188">алгоритм, смартфон</text>
+        <text x="689" y="208">всегда с собой</text>
+        <text x="964" y="168">Устройства, датчики,</text>
+        <text x="964" y="188">нейросети,</text>
+        <text x="964" y="208">автономные агенты</text>
+      </g>
+      <text x="550" y="264" text-anchor="middle" style="font-size:12px;font-weight:600;fill:#5C574B">Границы условны: поколения наслаиваются, а не сменяют друг друга полностью</text>
+    
+      <rect class="hot" x="8" y="30" width="258" height="220" data-info-title="Web 1.0 (1991–2003)" data-info="Сайт-витрина: контент делает владелец, читатель только переходит по ссылкам. Обратная связь вынесена за пределы страницы (e-mail, гостевая книга). Термин появился задним числом после 2004 года."/>
+      <rect class="hot" x="284" y="30" width="258" height="220" data-info-title="Web 2.0 (2004–2011)" data-info="Пользователь создаёт контент и связи: блоги, Википедия, видео, фото, социальные сети. Платформа предоставляет инфраструктуру, собирает аудиторию и продаёт рекламу."/>
+      <rect class="hot" x="560" y="30" width="258" height="220" data-info-title="Web 3.0 (2012–2020)" data-info="Социальные сети и мобильный интернет: профиль, лента, алгоритм рекомендаций, смартфон всегда с собой. Платформенная экономика строится на внимании и данных."/>
+      <rect class="hot" x="836" y="30" width="256" height="220" data-info-title="Web 4.0 (2020-е)" data-info="Проектное название следующего этапа: интернет вещей, 5G/6G, нейросети, автономные агенты и цифровые двойники. Машины всё чаще сами генерируют контент и принимают решения."/>
+    </svg></div>
+  </div>
+  <aside class="notes">Периодизация нужна для ориентации, но она условна: Web 1.0-сайты никуда не исчезли, а Web 2.0-платформы работают рядом с нейросетями. Термины Web 2.0, Web 3.0 и Web 4.0 появились задним числом или как маркетинговые ярлыки; на экзамене важно уметь объяснить, что за каждым стоит.</aside>
+</section>
+
+<section class="slide" data-title="Web 1.0: витрина">
+  <div class="kicker">1991–2003 · веб только для чтения</div>
+  <h2>Web 1.0: односторонний веб</h2>
+  <div class="content">
+    <div class="two" style="align-items:start">
+      <figure class="imgframe">
+        <img src="assets/img/l7-10-mosaic.png" alt="Скриншот браузера NCSA Mosaic">
+        <figcaption><b>NCSA Mosaic</b> (1993) — браузер, который сделал веб массовым: картинки и текст в одном окне. Источник: Commons, CC0 (C. Severance).</figcaption>
+      </figure>
+      <div>
+        <div class="prose">
+      <p>Сайт в Web 1.0 работает как документ: HTML-страницу пишут для чтения. Контент готовит владелец, посетитель же остаётся читателем, и его роль ограничена переходом по ссылке. Поэтому производитель и потребитель разделены: отклик уходит в e-mail, гостевую книгу или опрос, а в интерфейсе страницы его нет.</p>
+      <p>Читать такие документы позволяли браузеры Mosaic (1993) и Netscape (1994), а искать их — каталоги Yahoo! (1994) и AltaVista (1995). Вокруг них выросли порталы, домашние страницы и сайты-визитки, которые показывали готовое содержимое.</p>
+      <p>Экономика держалась на рекламе-баннере, подписке и интернет-магазинах: Amazon работает с 1995 года. Доход зависел от числа пришедших, поэтому ставку делали на трафик и «захват территории».</p>
+    </div>
+        <div class="callout">Термин Web 1.0 появился задним числом — после 2004 года, когда понадобилось назвать предыдущий этап.</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Просите студентов вспомнить, как выглядел веб до 2000-х: страницы на HTML, счётчики посещений, гостевые книги, баннеры 468×60. Это не «плохой» веб, а этап, на котором браузер и поиск только учились работать с массовой аудиторией.</aside>
+</section>
+
+<section class="slide" data-title="Доступ не у всех">
+  <div class="kicker">Цифровой разрыв · 2000–2024</div>
+  <h2>Доступ не у всех</h2>
+  <div class="content">
+    <div class="dg" style="max-height:270px"><svg viewBox="0 0 1100 260" role="img" aria-label="Рост числа пользователей интернета, 2000–2024">
+      <line x1="70" y1="220" x2="1070" y2="220" stroke="#16140F" stroke-width="3"/>
+      <line x1="70" y1="30" x2="70" y2="220" stroke="#16140F" stroke-width="3"/>
+      <g stroke="#16140F" stroke-width="1.5" opacity=".25">
+        <line x1="70" y1="156" x2="1070" y2="156"/><line x1="70" y1="92" x2="1070" y2="92"/><line x1="70" y1="28" x2="1070" y2="28"/>
+      </g>
+      <g style="font-size:13px;font-weight:700;fill:#5C574B" text-anchor="end">
+        <text x="58" y="224">0</text><text x="58" y="160">2</text><text x="58" y="96">4</text><text x="58" y="32">6 млрд</text>
+      </g>
+      <g class="l7-bars" stroke="#16140F" stroke-width="2.5">
+        <rect x="100" y="207" width="96" height="13" fill="#FFE500"/>
+        <rect x="260" y="188" width="96" height="32" fill="#00D99A"/>
+        <rect x="420" y="156" width="96" height="64" fill="#1E3BFF"/>
+        <rect x="580" y="118" width="96" height="102" fill="#FFE500"/>
+        <rect x="740" y="73" width="96" height="147" fill="#00D99A"/>
+        <rect x="900" y="44" width="96" height="176" fill="#C8260F"/>
+      </g>
+      <g text-anchor="middle" style="font-size:15px;font-weight:800;fill:#16140F">
+        <text x="148" y="199">0,4</text><text x="308" y="180">1,0</text><text x="468" y="148">2,0</text><text x="628" y="110">3,2</text><text x="788" y="65">4,6</text><text x="948" y="36">5,5</text>
+      </g>
+      <g text-anchor="middle" style="font-size:14px;font-weight:700;fill:#3A362C">
+        <text x="148" y="244">2000</text><text x="308" y="244">2005</text><text x="468" y="244">2010</text><text x="628" y="244">2015</text><text x="788" y="244">2020</text><text x="948" y="244">2024</text>
+      </g>
+      <text x="70" y="20" style="font-size:13px;font-weight:600;fill:#5C574B">Пользователи интернета в мире, млрд человек (ITU)</text>
+    
+      <rect class="hot" x="70" y="20" width="1000" height="230" data-info-title="Рост пользователей интернета" data-info="Число пользователей выросло с 0,4 млрд в 2000 году до 5,5 млрд в 2024-м (68% населения Земли, ITU). Доступ рос неравномерно: цифровой разрыв сохраняется по доходу, географии, возрасту и языку; около трети людей всё ещё офлайн."/>
+    </svg></div>
+    <div class="cols c3" style="margin-top:8px">
+      <div class="card yellow"><h4>Доступ</h4><p>Доступ сдерживали модем и занятая телефонная линия, дорогой компьютер и стоимость часа. В 2000 году сеть охватила около 400 млн пользователей — меньше 7% населения Земли.</p></div>
+      <div class="card mint"><h4>Навыки</h4><p>Навыки — это умение искать, читать гипертекст и пользоваться браузером. Они образуют второй барьер после цены: даже при наличии сети нужна грамотность.</p></div>
+      <div class="card blue"><h4>Контент</h4><p>Контент оценивался по языку, релевантности и наличию локальных сервисов. Англоязычный веб доминировал, а национальные сегменты только формировались.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Цифровой разрыв — не только «бедные и богатые». Это ещё и поколенческий, территориальный и языковой разрыв. В России 1990-х — начала 2000-х интернет был преимущественно городским и профессиональным; массовым он стал с распространением домовых сетей, ADSL и затем мобильного доступа.</aside>
+</section>
+
+<section class="slide" data-title="Техноромантика и киберпространство">
+  <div class="kicker">1990-е · культура сети</div>
+  <h2>Техноромантика и киберпространство</h2>
+  <div class="content">
+    <div class="two w3565" style="align-items:start">
+      <div>
+        <figure class="imgframe">
+          <img src="assets/img/l7-17-gibson.jpg" alt="Уильям Гибсон">
+          <figcaption><b>Уильям Гибсон</b> (р. 1948), автор «Нейроманта» (1984), в котором появилось слово «киберпространство». Источник: Commons, CC BY-SA 2.0.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <div class="prose">
+      <p>Гибсон описал сеть как место, куда уходит сознание, и закрепил понятие киберпространства. Метафора «пространства» надолго определила язык интернета: связь стали описывать как перемещение.</p>
+      <p>Киберпанк придал этой метафоре оттенок недоверия: «Бегущий по лезвию» (1982), «Нейромант» (1984) и «Матрица» (1999) показывают технологию, корпорации и человека на грани. Так сложилась эстетика недоверия к корпоративной власти.</p>
+      <p>В 1996 году Джон Перри Барлоу ответил на попытку государства регулировать Интернет «Декларацией независимости киберпространства». Слова «Правительства мира, у вас нет суверенитета над нашим киберпространством...» превращали метафору места в политическое притязание.</p>
+      <p>Такое представление о сети питало техноромантику — веру в то, что сеть сама по себе демократизирует общество и отменит бюрократию. Эта вера определила и инвестиционный бум 1990-х: ожидание перемен стало основанием для вложений.</p>
+    </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Киберпанк — важный культурный контекст: он одновременно воспевал сеть и предупреждал о власти корпораций. Барлоу выразил и надежду эпохи, и её слабое место: он говорил о свободе, но не видел, что инфраструктура (кабели, домены, платформы) остаётся под контролем организаций и государств.</aside>
+</section>
+
+<section class="slide" data-title="Крах техноромантики: доткомы">
+  <div class="kicker">1995–2002 · пузырь и обвал</div>
+  <h2>Крах техноромантики: доткомы</h2>
+  <div class="content">
+    <div class="dg" style="max-height:250px"><svg viewBox="0 0 1100 250" role="img" aria-label="График индекса NASDAQ 1994–2004">
+      <line x1="70" y1="220" x2="1070" y2="220" stroke="#16140F" stroke-width="3"/>
+      <line x1="70" y1="20" x2="70" y2="220" stroke="#16140F" stroke-width="3"/>
+      <g stroke="#16140F" stroke-width="1.2" opacity=".22">
+        <line x1="70" y1="184" x2="1070" y2="184"/><line x1="70" y1="148" x2="1070" y2="148"/><line x1="70" y1="112" x2="1070" y2="112"/><line x1="70" y1="76" x2="1070" y2="76"/><line x1="70" y1="40" x2="1070" y2="40"/>
+      </g>
+      <g style="font-size:12px;font-weight:700;fill:#5C574B" text-anchor="end">
+        <text x="62" y="224">0</text><text x="62" y="188">1000</text><text x="62" y="152">2000</text><text x="62" y="116">3000</text><text x="62" y="80">4000</text><text x="62" y="44">5000</text>
+      </g>
+      <polygon points="80,220 80,203 169,192 258,183 347,172 436,151 525,83 631,48 694,141 774,160 858,189 951,158 1040,152 1040,220" fill="#FFE500" opacity=".35"/>
+      <polyline class="l7-draw" points="80,203 169,192 258,183 347,172 436,151 525,83 631,48 694,141 774,160 858,189 951,158 1040,152" fill="none" stroke="#16140F" stroke-width="4"/>
+      <circle cx="631" cy="48" r="7" fill="#C8260F" stroke="#16140F" stroke-width="2"/>
+      <text x="640" y="36" style="font-size:14px;font-weight:800;fill:#C8260F">10.03.2000 — 5048,62</text>
+      <circle cx="858" cy="189" r="7" fill="#1E3BFF" stroke="#16140F" stroke-width="2"/>
+      <text x="700" y="212" style="font-size:14px;font-weight:800;fill:#1E3BFF">04.10.2002 — 1139,90 (−77%)</text>
+      <g text-anchor="middle" style="font-size:13px;font-weight:700;fill:#3A362C">
+        <text x="80" y="242">1994</text><text x="258" y="242">1996</text><text x="436" y="242">1998</text><text x="631" y="242">2000</text><text x="858" y="242">2002</text><text x="1040" y="242">2004</text>
+      </g>
+    
+      <rect class="hot" x="70" y="20" width="1000" height="230" data-info-title="Пузырь доткомов" data-info="NASDAQ Composite вырос примерно с 750 пунктов в 1994 году до 5048,62 10 марта 2000 года, затем упал до 1139,90 к 4 октября 2002 года (−77%). Причина: компании без выручки и бизнес-модели, инвестиции в «захват территории», рекламный пузырь. После обвала остались оптоволокно, дата-центры и кадры."/>
+    </svg></div>
+    <div class="two" style="gap:14px;margin-top:4px">
+      <div class="prose">
+      <p>В 1995–2000 годах венчурные деньги и IPO питали веру в «новую экономику». Эта вера подняла NASDAQ почти в семь раз с 1994 по 2000 год.</p>
+      <p>10 марта 2000 года индекс достиг пика 5048,62. 4 октября 2002 года индекс опустился до 1139,90, потеряв 77% с пика.</p>
+      <p>Пузырь лопнул из-за компаний без выручки и бизнес-модели, которые росли по правилу «get big fast» любой ценой. Их разгонял и рекламный пузырь.</p>
+    </div>
+      <div class="callout"><b>Что осталось:</b> оптоволокно, дата-центры, кадры и навыки. Выжили те, кто продавал реальную услугу: Amazon (1995), eBay (1995), Google (1998). Обвал расчистил место для Web 2.0.</div>
+    </div>
+  </div>
+  <aside class="notes">NASDAQ Composite: 5048,62 на закрытии 10 марта 2000 года, минимум 1139,90 — 4 октября 2002 года. Среди погибших Pets.com, Webvan, Boo.com, eToys. Важно не сводить всё к «глупым инвесторам»: пузырь дал инфраструктуру, которая потом подешевела и досталась следующему поколению сервисов.</aside>
+</section>
+
+<section class="slide" data-title="Карточки · акт 3">
+  <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+  <h2>Акт 3 · проверь себя</h2>
+  <div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Web 1.0</div><span class="hint">1991–2003</span></div>
+        <div class="face back"><div class="a">Односторонний, «читательский» веб: сайт-документ, контент делает владелец, обратная связь вынесена за пределы интерфейса (e-mail, гостевая книга). Термин закрепился задним числом после 2004 года.</div><span class="src">O'Reilly, 2004</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Браузер</div><span class="hint">Mosaic · 1993</span></div>
+        <div class="face back"><div class="a">Mosaic (NCSA, 1993) первым соединил текст и изображения в одном окне и стал массовым; Netscape Navigator (1994) превратил его в коммерческий продукт. Браузер сделал веб доступным не только программистам.</div><span class="src">NCSA; Netscape</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Киберпространство</div><span class="hint">Гибсон · 1984</span></div>
+        <div class="face back"><div class="a">Термин Уильяма Гибсона из романа «Нейромант» (1984): сеть как особая реальность, куда входят сознанием. В 1996 году Джон Перри Барлоу в «Декларации независимости киберпространства» превратил метафору в политический манифест против регулирования сети.</div><span class="src">Gibson, 1984; Barlow, 1996</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Киберпанк</div><span class="hint">1980–1990-е</span></div>
+        <div class="face back"><div class="a">Жанр и эстетика: высокие технологии, мегакорпорации, маргинальные герои, неоновый город. «Бегущий по лезвию» (1982), «Нейромант» (1984), «Матрица» (1999). Ценность для курса: киберпанк сформировал культурный образ сети и недоверие к корпоративной власти.</div><span class="src">Gibson, 1984; Scott, 1982</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Пузырь доткомов</div><span class="hint">1995–2002</span></div>
+        <div class="face back"><div class="a">Инвестиционный бум интернет-компаний. Пик NASDAQ 10 марта 2000 года — 5048,62; минимум 4 октября 2002-го — 1139,90 (−77%). Погибли Pets.com, Webvan, Boo.com. Выжили Amazon, eBay, Google; остались инфраструктура и кадры.</div><span class="src">NASDAQ Composite, 1994–2004</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Цифровой разрыв</div><span class="hint">digital divide</span></div>
+        <div class="face back"><div class="a">Неравный доступ к интернету и цифровым навыкам: по доходу, образованию, географии, возрасту, языку. В 2000 году пользователей было около 400 млн — меньше 7% населения Земли; к 2024 году — 5,5 млрд (68%), но треть планеты по-прежнему офлайн.</div><span class="src">ITU, 2011; ITU, 2024</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ АКТ 4 ═══════════ -->
+
+<section class="slide s-section" data-num="04" data-title="Акт 4 · Web 2.0 и гражданские медиа">
+  <h2>Web 2.0<br>и гражданские медиа</h2>
+  <div class="content">
+    <p class="sub">Интернет начинает наполнять себя сам: дневники, видео, фото, энциклопедии — и обещание гражданской журналистики.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Web 2.0: как интернет наполняет себя">
+  <div class="kicker">2004 · Тим О’Рейли</div>
+  <h2>Web 2.0: интернет наполняет себя сам</h2>
+  <div class="content">
+    <div class="two w3565" style="align-items:start">
+      <div>
+        <figure class="imgframe">
+          <img src="assets/img/l7-11-oreilly.jpg" alt="Тим О’Рейли">
+          <figcaption><b>Тим О’Рейли</b> (р. 1954), издатель и публицист, в 2004 году сформулировал понятие Web 2.0. Источник: Commons, CC BY 2.0 (C. Michel).</figcaption>
+        </figure>
+      </div>
+      <div>
+        <div class="prose">
+      <p>Термин Web 2.0 закрепился на конференции Web 2.0 (2004) и в статье «What Is Web 2.0» (октябрь 2004). Интернет в них описан как платформа, тогда как прежде он выглядел набором отдельных сайтов.</p>
+      <p>Пользователь создаёт контент (UGC), связи и репутацию, поэтому он одновременно потребитель и производитель. Э. Тоффлер описал такое совмещение ролей ещё в 1980 году, назвав участника просьюмером.</p>
+      <p>Так возникает сетевой эффект: чем больше пользователей, тем ценнее сервис для каждого — лента, отзывы, видео, поиск. К. Андерсон (2004) описал длинный хвост: множество редких фильмов, песен и книг вместе даёт большой рынок. Нишевое благодаря этому становится массовым.</p>
+      <p>Поэтому платформа приходит на смену сайту: контент производят пользователи, а владелец платформы продаёт рекламу и данные. Производство и заработок здесь разделены.</p>
+    </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Термин «Web 2.0» — маркетинговый и спорный: критики (например, Тим Бернерс-Ли) говорили, что это не новая версия веба, а просто набор сервисов с пользовательским контентом. Для курса важна модель: контент производит не редакция, а пользователь, а платформа собирает аудиторию и продаёт рекламу.</aside>
+</section>
+
+<section class="slide compact" data-title="Карта Web 2.0">
+  <div class="kicker">Инфографика · сервисы и связи</div>
+  <h2>Карта Web 2.0</h2>
+  <div class="content">
+    <div class="two w6040" style="align-items:start">
+      <figure class="imgframe">
+        <img src="assets/img/l7-23-web20map.png" alt="Карта Web 2.0 Маркуса Ангермайера">
+        <figcaption><b>«Web 2.0 Map»</b>, Маркус Ангермайер (2005; векторная версия Луки Кремонини). Источник: Commons, CC BY-SA 2.5.</figcaption>
+      </figure>
+      <div>
+        <div class="cols" style="grid-template-columns:1fr;gap:12px">
+          <div class="card yellow"><h4>Контент</h4><p>Блоги, Википедия, видео, фото и подкасты создают сами пользователи. Производство контента децентрализовано.</p></div>
+          <div class="card mint"><h4>Связи</h4><p>Друзья, подписки, теги, комментарии и рейтинги — это связи между пользователями. Аудитория сама сортирует и рекомендует.</p></div>
+          <div class="card blue"><h4>Платформа</h4><p>Сервис предоставляет инфраструктуру и монетизирует внимание. Ценность платформы растёт от участия пользователей.</p></div>
+        </div>
+        <p class="srcnote">На карте 2005 года уже видны почти все типы сервисов современного веба: блоги, Википедия, видео, фото, социальные сети, рекомендации.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Карта 2005 года — исторический документ: на ней ещё нет многих современных сервисов, но уже есть идея, что пользователь сам производит контент и связи. Не пытайтесь прочитать мелкие теги — важна структура.</aside>
+</section>
+
+<section class="slide" data-title="Сам себе издатель">
+  <div class="kicker">LiveJournal · YouTube · Flickr</div>
+  <h2>Сам себе издатель</h2>
+  <div class="content">
+    <div class="dg" style="max-height:215px"><svg viewBox="0 0 1100 210" role="img" aria-label="Схема работы платформы: авторы, платформа, аудитория, данные">
+      <defs><marker id="a2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#16140F"/></marker></defs>
+      <!-- authors -->
+      <text x="90" y="34" text-anchor="middle" style="font-size:14px;font-weight:800;fill:#16140F">АВТОРЫ</text>
+      <g stroke="#16140F" stroke-width="2.5">
+        <circle cx="50" cy="75" r="14" fill="#FFE500"/><circle cx="95" cy="60" r="14" fill="#00D99A"/><circle cx="135" cy="85" r="14" fill="#FFE500"/>
+        <circle cx="60" cy="125" r="14" fill="#00D99A"/><circle cx="110" cy="120" r="14" fill="#FFE500"/><circle cx="150" cy="140" r="14" fill="#00D99A"/>
+      </g>
+      <text x="95" y="172" text-anchor="middle" style="font-size:12px;font-weight:600;fill:#5C574B">посты · видео · фото</text>
+
+      <path d="M180 100 H420" stroke="#16140F" stroke-width="4" marker-end="url(#a2)"/>
+      <text x="300" y="88" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#3A362C">UGC</text>
+
+      <!-- platform -->
+      <rect x="430" y="46" width="260" height="112" fill="#1E3BFF" stroke="#16140F" stroke-width="3"/>
+      <text x="560" y="82" text-anchor="middle" style="font-size:20px;font-weight:900;fill:#FFFDF5">ПЛАТФОРМА</text>
+      <text x="560" y="108" text-anchor="middle" style="font-size:13.5px;font-weight:700;fill:#FFFDF5">лента · рекомендации · профиль</text>
+      <text x="560" y="132" text-anchor="middle" style="font-size:13.5px;font-weight:700;fill:#FFFDF5">реклама · модерация</text>
+
+      <path d="M690 100 H930" stroke="#16140F" stroke-width="4" marker-end="url(#a2)"/>
+      <text x="810" y="88" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#3A362C">показ и отбор</text>
+
+      <!-- audience -->
+      <text x="1010" y="34" text-anchor="middle" style="font-size:14px;font-weight:800;fill:#16140F">АУДИТОРИЯ</text>
+      <g stroke="#16140F" stroke-width="2.5">
+        <circle cx="960" cy="75" r="14" fill="#00D99A"/><circle cx="1005" cy="60" r="14" fill="#FFE500"/><circle cx="1045" cy="85" r="14" fill="#00D99A"/>
+        <circle cx="970" cy="125" r="14" fill="#FFE500"/><circle cx="1020" cy="120" r="14" fill="#00D99A"/><circle cx="1060" cy="140" r="14" fill="#FFE500"/>
+      </g>
+      <text x="1010" y="172" text-anchor="middle" style="font-size:12px;font-weight:600;fill:#5C574B">просмотр · реакции</text>
+
+      <!-- bottom data box -->
+      <rect x="360" y="176" width="380" height="28" fill="#FFE500" stroke="#16140F" stroke-width="2.5"/>
+      <text x="550" y="196" text-anchor="middle" style="font-size:13px;font-weight:800;fill:#16140F">ДАННЫЕ: поведение, интересы, таргетинг</text>
+      <path d="M560 158 V176" stroke="#C8260F" stroke-width="3"/>
+      <path d="M1000 158 C980 200, 800 215, 740 197" fill="none" stroke="#C8260F" stroke-width="2.5" stroke-dasharray="6 5"/>
+    
+      <rect class="hot" x="20" y="20" width="160" height="180" data-info-title="Авторы" data-info="Пользователи создают контент (UGC): посты, видео, фото. Они не редакция и не получают зарплату за публикацию; их мотив — общение, репутация, аудитория."/>
+      <rect class="hot" x="430" y="46" width="260" height="112" data-info-title="Платформа" data-info="Платформа не производит контент: она даёт инфраструктуру и правила, хранит профили и связи, строит ленту и рекомендации, продаёт рекламу и данные. Ценность создают пользователи."/>
+      <rect class="hot" x="930" y="20" width="160" height="180" data-info-title="Аудитория" data-info="Аудитория смотрит, реагирует и оставляет следы: просмотры, лайки, комментарии, время просмотра. Эти данные возвращаются платформе и определяют следующий показ."/>
+      <rect class="hot" x="360" y="176" width="380" height="28" data-info-title="Данные" data-info="Поведение, интересы и реакции превращаются в данные для таргетинга. Это экономическая основа Web 2.0: внимание аудитории продаётся рекламодателям."/>
+    </svg></div>
+    <div class="cols c3" style="margin-top:6px">
+      <div class="card yellow"><h4>LiveJournal, 1999</h4><p>LiveJournal (1999) Брэда Фицпатрика объединил дневники, сообщества и комментарии. В 2007 году его купил медиахолдинг SUP; в России 2000-х он был главной блог-платформой.</p></div>
+      <div class="card mint"><h4>YouTube, 2005</h4><p>YouTube (2005) позволил публиковать видео без телестудии. Первое видео «Me at the zoo» вышло 23 апреля 2005 года; в 2006-м сервис купил Google.</p></div>
+      <div class="card blue"><h4>Flickr, 2004</h4><p>Flickr (2004) объединил фотохостинг и сообщества. Вместе с Википедией (2001) он показал, что пользователи готовы бесплатно создавать общий контент.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Обратите внимание на схему: платформа сама ничего не производит, она предоставляет инфраструктуру и правила. Ценность создают пользователи, а деньги платформа получает за внимание и данные. Это модель, которая станет главной в Web 3.0.</aside>
+</section>
+
+<section class="slide compact" data-title="Гражданская журналистика">
+  <div class="kicker">Обещание · Россия 2000-х</div>
+  <h2>Гражданская журналистика: обещание</h2>
+  <div class="content">
+    <div class="two" style="align-items:start">
+      <div class="prose">
+      <p>Гражданская журналистика выросла из наблюдения: очевидец с камерой и связью оказывается ближе к событию и быстрее приехавшего корреспондента. Дэн Гиллмор в книге «We the Media» (2004) описал следствие этого сдвига — читатель становится соучастником новостного процесса.</p>
+      <p>Механика здесь распределённая: пользователь публикует пост, фотографию или видео, сообщество проверяет, комментирует и распространяет, а редакция подхватывает уже обсуждаемую тему. В России 2000-х такую роль играл «Живой журнал» с авторскими дневниками и коллективными сообществами, где обсуждали городские и социальные темы.</p>
+      <p>Позже появились проекты вроде «Ридуса», запущенного 1 сентября 2011 года как проект гражданской журналистики Ильи Варламова и сообщества блогеров, а затем Telegram-каналы. Революционным это казалось потому, что повестка перестала быть только редакционной: темы появлялись «снизу», а проверка шла через сообщество.</p>
+    </div>
+      <div class="card mint"><span class="ic">✓</span><h4>Что обещали</h4><p>Ставка на очевидца обещала доверие и скорость, а множество авторов — плюрализм мнений. Отсюда доступ к темам, которые игнорируют редакции, и конец монополии профессионалов на новость.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Термин citizen journalism появился в 1990-е, а теоретическое оформление получил у Дэна Гиллмора (2004). В России его главной площадкой стал ЖЖ: там были и очевидцы, и коллективная проверка, и первые «гражданские расследования». Не называйте конкретные политические кампании, если группа не готова к дискуссии; сосредоточьтесь на модели.</aside>
+</section>
+
+<section class="slide compact" data-title="Крах гражданской журналистики">
+  <div class="kicker">2010-е · почему не сбылось</div>
+  <h2>Крах гражданской медиажурналистики</h2>
+  <div class="content">
+    <div class="cols c3" style="gap:12px">
+      <div class="card red"><h4>1 · Экономика</h4><p>Пользовательский контент не продавался, потому что реклама ушла платформам и агрегаторам. Редакции не могли платить авторам, и авторы не могли жить на репосты.</p></div>
+      <div class="card yellow"><h4>2 · Алгоритм</h4><p>Лента вознаграждает эмоциональное, быстрое и вирусное, поэтому проверенное и скучное проигрывает в распространении. Для алгоритма охват важнее достоверности.</p></div>
+      <div class="card blue"><h4>3 · Доверие</h4><p>Фейки, кликбейт и анонимность подорвали доверие к «любителям», которым аудитория перестала верить. Поэтому профессиональная проверка снова стала ценностью.</p></div>
+      <div class="card mint"><h4>4 · Модерация</h4><p>Токсичность, спам, правовые риски и требования удалять контент означали постоянную работу с площадкой. Поэтому открытые площадки стали дорогими в обслуживании.</p></div>
+      <div class="card"><h4>5 · Концентрация</h4><p>Платформы стали новыми редакторами, потому что именно они решают, что показывать. Гражданские авторы при этом превратились в бесплатное сырьё для ленты.</p></div>
+      <div class="card" style="background:var(--paper-2)"><h4>Итог</h4><p>Гражданские медиа растворились в соцсетях и мессенджерах. В России ЖЖ потерял аудиторию, часть её ушла в Telegram-каналы, часть — обратно к профессиональным медиа.</p></div>
+    </div>
+    <p class="srcnote" style="margin-top:8px">Вопрос к семинару: может ли «гражданская журналистика» существовать без экономической модели и редакционной ответственности?</p>
+  </div>
+  <aside class="notes">Не подавайте крах как приговор: гражданские медиа не исчезли, они встроились в платформы. Изменился статус: стать автором легко, стать услышанным — трудно. Это прямой мост к следующему акту о социальных сетях и алгоритмах.</aside>
+</section>
+
+<section class="slide" data-title="Карточки · акт 4">
+  <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+  <h2>Акт 4 · проверь себя</h2>
+  <div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Web 2.0</div><span class="hint">2004</span></div>
+        <div class="face back"><div class="a">Термин Тима О’Рейли (конференция и статья 2004 года): интернет как платформа, где пользователи создают контент и связи, а ценность растёт с числом участников. Модель «архитектуры участия» вместо сайта-витрины.</div><span class="src">O'Reilly, «What Is Web 2.0», 2004</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Пользовательский контент</div><span class="hint">UGC</span></div>
+        <div class="face back"><div class="a">Контент, который создают сами пользователи: посты, видео, фотографии, отзывы, комментарии, статьи в Википедии. Основа Web 2.0: редакция перестаёт быть единственным производителем, но сохраняет роль модератора и редактора повестки.</div><span class="src">O'Reilly, 2004</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Сетевой эффект</div><span class="hint">network effect</span></div>
+        <div class="face back"><div class="a">Чем больше участников у платформы, тем выше её ценность для каждого: больше контента, связей, отзывов, данных. Приводит к концентрации: рынок выигрывает одна-две платформы, а конкурент становится «пустыней».</div><span class="src">Metcalfe; O'Reilly, 2004</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">LiveJournal</div><span class="hint">1999 · SUP с 2007</span></div>
+        <div class="face back"><div class="a">Платформа дневников, созданная Брэдом Фицпатриком в 1999 году. Дневники, сообщества, комментарии, «френдлента». В 2007 году куплена медиахолдингом SUP; в России 2000-х — главная площадка блогов и коллективных обсуждений.</div><span class="src">LiveJournal; SUP, 2007</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">YouTube</div><span class="hint">2005</span></div>
+        <div class="face back"><div class="a">Видеохостинг, запущенный в феврале 2005 года; первое видео «Me at the zoo» — 23 апреля 2005 года. В 2006-м куплен Google. Сделал публикацию видео массовой: телестудия больше не нужна, но рекомендации стали новым телеэфиром.</div><span class="src">YouTube; Google, 2006</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Гражданская журналистика</div><span class="hint">citizen journalism</span></div>
+        <div class="face back"><div class="a">Производство новостного контента непрофессионалами: очевидцы, блогеры, сообщества. Обещала скорость, плюрализм и повестку «снизу»; в 2010-е столкнулась с нехваткой экономики, низким доверием, фейками и алгоритмическим отбором. В России — ЖЖ-сообщества, «Ридус» (2011), затем Telegram-каналы.</div><span class="src">Gillmor, «We the Media», 2004</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ АКТ 5 ═══════════ -->
+
+<section class="slide s-section" data-num="05" data-title="Акт 5 · Web 3.0: соцсети и мобильный интернет">
+  <h2>Web 3.0: социальные сети<br>и мобильный интернет</h2>
+  <div class="content">
+    <p class="sub">Профиль, лента, алгоритм и смартфон: как коммуникация стала непрерывной и персональной.</p>
+  </div>
+</section>
+
+<section class="slide compact" data-title="Web 3.0: оговорка о термине">
+  <div class="kicker">Терминологическая пауза</div>
+  <h2>Web 3.0: оговорка о термине</h2>
+  <div class="content">
+    <div class="cols c3">
+      <div class="card yellow"><h4>Семантическая паутина</h4><p>«Семантическая паутина» — идея Тима Бернерса-Ли (1999–2001): документы получают машиночитаемый смысл, то есть компьютер понимает связи между понятиями. Термин «Web 3.0» появился в прессе в 2006 году.</p></div>
+      <div class="card mint"><h4>Блокчейн-Web3</h4><p>«Блокчейн-Web3» — второе, более позднее значение термина. С 2014 года (Гэвин Вуд) словом Web3 называют децентрализованные приложения на блокчейне. Это отдельная тема и отдельная экономика.</p></div>
+      <div class="card blue"><h4>Периодизация курса</h4><p>В периодизации курса Web 3.0 означает социальные сети, мобильный интернет и платформенную экономику примерно 2012–2020 годов. Именно так термин используют в медиаисследованиях и индустрии.</p></div>
+    </div>
+    <div class="callout" style="margin-top:16px"><b>Чтобы не путаться:</b> на экзамене уточняйте, о каком Web 3.0 речь. В курсе мы говорим о периоде, когда интернет стал социальным и мобильным.</div>
+  </div>
+  <aside class="notes">Это важный терминологический слайд: в разных книгах и на конференциях Web 3.0 означает либо семантическую паутину, либо блокчейн, либо соцсети с мобильным доступом. Мы выбираем третье значение как периодизацию по пользовательскому опыту и честно об этом предупреждаем.</aside>
+</section>
+
+<section class="slide" data-title="Социальные сети: история">
+  <div class="kicker">1997–2016 · от друзей к ленте</div>
+  <h2>Социальные сети: короткая история</h2>
+  <div class="content">
+    <div class="dg" style="max-height:280px"><svg viewBox="0 0 1100 290" role="img" aria-label="Хронология социальных сетей">
+      <line x1="40" y1="150" x2="1060" y2="150" stroke="#16140F" stroke-width="4"/>
+      <g stroke="#16140F" stroke-width="2.5">
+        <line x1="80" y1="150" x2="80" y2="128"/><line x1="220" y1="150" x2="220" y2="172"/>
+        <line x1="360" y1="150" x2="360" y2="128"/><line x1="500" y1="150" x2="500" y2="172"/>
+        <line x1="640" y1="150" x2="640" y2="128"/><line x1="780" y1="150" x2="780" y2="172"/>
+        <line x1="920" y1="150" x2="920" y2="128"/><line x1="1040" y1="150" x2="1040" y2="172"/>
+      </g>
+      <g class="l7-pulse">
+        <circle cx="80" cy="150" r="11" fill="#FFE500"/><circle cx="220" cy="150" r="11" fill="#00D99A"/>
+        <circle cx="360" cy="150" r="11" fill="#FFE500"/><circle cx="500" cy="150" r="11" fill="#00D99A"/>
+        <circle cx="640" cy="150" r="11" fill="#1E3BFF"/><circle cx="780" cy="150" r="11" fill="#FFE500"/>
+        <circle cx="920" cy="150" r="11" fill="#00D99A"/><circle cx="1040" cy="150" r="11" fill="#C8260F"/>
+      </g>
+      <g text-anchor="middle" style="font-size:15px;font-weight:800;fill:#C8260F">
+        <text x="80" y="116">1997</text><text x="220" y="198">2002</text><text x="360" y="116">2003</text><text x="500" y="198">2004</text>
+        <text x="640" y="116">2006</text><text x="780" y="198">2010</text><text x="920" y="116">2013</text><text x="1040" y="198">2016</text>
+      </g>
+      <g text-anchor="middle" style="font-size:14px;font-weight:800;fill:#16140F">
+        <text x="80" y="82">SixDegrees</text><text x="220" y="232">Friendster</text><text x="360" y="82">MySpace</text><text x="500" y="232">Facebook</text>
+        <text x="640" y="82">ВКонтакте · Twitter</text><text x="780" y="232">Instagram</text><text x="920" y="82">Telegram</text><text x="1040" y="232">TikTok</text>
+      </g>
+      <g text-anchor="middle" style="font-size:12px;font-weight:600;fill:#5C574B">
+        <text x="80" y="68">профили и друзья</text><text x="220" y="246">закат 2000-х</text><text x="360" y="68">расцвет молодёжи</text><text x="500" y="246">лента + граф</text>
+        <text x="640" y="68">лента и микроблоги</text><text x="780" y="246">фото и фильтры</text><text x="920" y="68">мессенджеры</text><text x="1040" y="246">видео-рекомендации</text>
+      </g>
+    
+      <rect class="hot" x="40" y="60" width="1020" height="190" data-info-title="Хронология соцсетей" data-info="SixDegrees (1997) — первая соцсеть с профилями и списком друзей. Friendster (2002) и MySpace (2003) показали массовость. Facebook (2004) добавил единую ленту и социальный граф; в 2006-м появились «ВКонтакте» и Twitter. Дальше — Instagram (2010, фото), Telegram (2013, мессенджер), TikTok (2016, видео-рекомендации). Общий сдвиг: хронологическая лента уступает место алгоритмической рекомендации."/>
+    </svg></div>
+    <p class="srcnote">Главный сдвиг: хронологическая лента «друзей» уступает место алгоритмической рекомендации, где контент важнее подписки.</p>
+  </div>
+  <aside class="notes">SixDegrees (1997) — первая соцсеть с профилями и списком друзей, закрылась в 2000-м. Friendster и MySpace показали массовость, Facebook — социальный граф и единую ленту. ВКонтакте запущена 10 октября 2006 года, Twitter — в 2006-м, Telegram — 14 августа 2013-го, TikTok — в 2016–2017 годах.</aside>
+</section>
+
+<section class="slide compact" data-title="Социокультурное значение соцсетей">
+  <div class="kicker">Человек в сети · социокультурный разрез</div>
+  <h2>Что соцсети делают с общением</h2>
+  <div class="content">
+    <div class="cols c4">
+      <div class="card yellow"><span class="ic">◉</span><h4>Идентичность</h4><p>Профиль устроен как сцена: имя, фото, статус и подписчики работают на самопрезентацию. Ирвинг Гофман описал самопрезентацию в 1959 году, до эпохи интернета; соцсеть сделала её постоянной и измеримой.</p></div>
+      <div class="card mint"><span class="ic">⟷</span><h4>Слабые связи</h4><p>Марк Грановеттер в 1973 году описал «силу слабых связей»: знакомые из второго круга дают новую информацию и возможности. Соцсети позволяют удерживать сотни таких связей одновременно.</p></div>
+      <div class="card blue"><span class="ic">◍</span><h4>Пузыри фильтров</h4><p>Эли Пэризер в 2011 году описал пузырь фильтров: алгоритм подбирает ленту, где мы видим подтверждение своим взглядам. Эхо-камеры повторяют это подтверждение и усиливают поляризацию и эмоции.</p></div>
+      <div class="card red"><span class="ic">★</span><h4>Коллективное действие</h4><p>Сообщества в соцсетях собираются быстрее, чем в прежние эпохи, и так же быстро распадаются. Одновременно с этим множатся травля, слухи и дезинформация, а также зависимость от реакции окружающих.</p></div>
+    </div>
+    <p class="srcnote">Социальный капитал: сети дают доступ к людям и информации, но требуют постоянного присутствия и обмена. Офлайн-связи не исчезают; они перестраиваются вокруг платформы.</p>
+  </div>
+  <aside class="notes">Гофман и Грановеттер — классики, которых полезно назвать на экзамене. Пэризер — ключевой автор для критики персонализации. Просите привести личный пример слабой связи, которая дала работу или новый взгляд, и пример пузыря, в котором оказались.</aside>
+</section>
+
+<section class="slide" data-title="Технологическое значение: платформа и мобильность">
+  <div class="kicker">Платформы · граф · смартфон</div>
+  <h2>Технологическое значение: платформа и мобильность</h2>
+  <div class="content">
+    <div class="two w6535" style="align-items:start">
+      <div>
+        <div class="prose">
+      <p>Платформа хранит социальный граф — записи о связях между людьми: кто с кем связан, кто кого читает, кто с чем взаимодействует. Из этих записей вырастают рекомендации и таргетинг, потому что граф показывает, какие интересы и контакты уже соединены.</p>
+      <p>Через программный интерфейс (API) к платформе подключаются сторонние сервисы, поэтому медиа, магазины и приложения встраиваются в её экосистему. Так возникает платформизация: доступ к аудитории идёт через правила и инструменты самой платформы.</p>
+      <p>Порядок постов в ленте задаёт модель ранжирования, которая учитывает вовлечённость, близость и свежесть. Хронология уступает место этой модели, поэтому видимость публикации зависит от её оценки алгоритмом.</p>
+      <p>iPhone (2007), Android (2008) и сети 3G и 4G сделали смартфон основным устройством доступа, и интернет оказался «всегда с собой», доступным в течение всего дня. К 2024 году это дало 5,5 млрд пользователей интернета (68% населения Земли) и около 5 млрд пользователей соцсетей.</p>
+    </div>
+      </div>
+      <figure class="imgframe" style="max-width:300px;justify-self:end">
+        <img src="assets/img/l7-12-iphone.png" alt="iPhone первого поколения">
+        <figcaption><b>iPhone 2007</b> — смартфон, который задал массовую модель «экран, приложения и постоянное подключение». Источник: Commons, CC BY-SA 4.0 (R. Fernandez).</figcaption>
+      </figure>
+    </div>
+  </div>
+  <aside class="notes">iPhone был представлен 9 января 2007 года и вышел 29 июня 2007-го. Важно не преувеличивать: мобильный интернет существовал и до него (WAP, 3G в Японии с 2001 года), но iPhone задал модель «экран + приложения + постоянное соединение», которую скопировали все.</aside>
+</section>
+
+<section class="slide compact" data-title="Цена бесплатности">
+  <div class="kicker">Экономика внимания</div>
+  <h2>Цена бесплатности</h2>
+  <div class="content">
+    <div class="cols c3">
+      <div class="card yellow"><h4>Внимание — дефицит</h4><p>Ещё в 1971 году Герберт Саймон объяснил, что изобилие информации создаёт дефицит внимания. Платформа зарабатывает на доступе к вашему вниманию, а контент служит бесплатным сырьём.</p></div>
+      <div class="card blue"><h4>Данные — плата</h4><p>Профиль, история поиска, геолокация и реакции становятся сырьём для рекламы. Получается, что за бесплатный сервис пользователь платит собственными данными.</p></div>
+      <div class="card red"><h4>Вовлечённость</h4><p>Метрики — время в приложении, клики, репосты — определяют, что показывать дальше. Так возникает зависимость, а ответом на неё становится «цифровая гигиена».</p></div>
+    </div>
+    <p class="srcnote">Регулирование: GDPR (2018) в ЕС, DSA/DMA (2022–2024), законы о данных в других странах. Это прямой переход к последнему акту о границах интернета.</p>
+  </div>
+  <aside class="notes">Не сводите всё к «зависимости»: у платформенной экономики есть плюсы — бесплатные сервисы, персонализация, доступ к аудитории для малого бизнеса. Вопрос скорее в условиях сделки: понимает ли пользователь, что отдаёт, и кто контролирует правила.</aside>
+</section>
+
+<section class="slide" data-title="Карточки · акт 5">
+  <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+  <h2>Акт 5 · проверь себя</h2>
+  <div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Web 3.0</div><span class="hint">три значения</span></div>
+        <div class="face back"><div class="a">1) Семантическая паутина (Бернерс-Ли, 1999–2001): машиночитаемый смысл документов. 2) Блокчейн-Web3 (Гэвин Вуд, 2014): децентрализованные приложения. 3) В периодизации курса — социальные сети, мобильный интернет и платформы (2012–2020).</div><span class="src">Berners-Lee, 1999; Wood, 2014</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Социальная сеть</div><span class="hint">определение</span></div>
+        <div class="face back"><div class="a">Платформа, на которой пользователь создаёт профиль, связи и контент, а лента и рекомендации связывают его с другими. Первая — SixDegrees (1997); массовыми стали Facebook (2004), «ВКонтакте» (2006), Twitter (2006).</div><span class="src">Boyd & Ellison, 2007</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Социальный граф</div><span class="hint">social graph</span></div>
+        <div class="face back"><div class="a">Модель связей между пользователями и объектами: друзья, подписки, лайки, комментарии. Платформа использует граф для ранжирования ленты, рекомендаций и рекламного таргетинга. В широкий оборот термин вошёл после презентации Facebook f8 в 2007 году.</div><span class="src">Facebook f8, 2007</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Слабые связи</div><span class="hint">Грановеттер · 1973</span></div>
+        <div class="face back"><div class="a">«The Strength of Weak Ties»: знакомые из второго круга (слабые связи) дают новую информацию и возможности чаще, чем близкие друзья, потому что вращаются в других кругах. Соцсети позволили удерживать сотни слабых связей.</div><span class="src">Granovetter, 1973</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Пузырь фильтров</div><span class="hint">Пэризер · 2011</span></div>
+        <div class="face back"><div class="a">Персонализация незаметно ограничивает круг видимого: алгоритм показывает то, что совпадает с интересами и взглядами пользователя. Следствия — эхо-камеры, поляризация, иллюзия того, что «все думают так же».</div><span class="src">Pariser, «The Filter Bubble», 2011</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Мобильный интернет</div><span class="hint">2007 →</span></div>
+        <div class="face back"><div class="a">Доступ в сеть со смартфона: iPhone (2007), Android (2008), сети 3G и 4G. Следствия: постоянное подключение, уведомления, геолокация, «короткие окна» потребления контента и приложения вместо сайтов.</div><span class="src">ITU; Apple, 2007</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<!-- ═══════════ АКТ 6 ═══════════ -->
+
+<section class="slide s-section" data-num="06" data-title="Акт 6 · Web 4.0: 5G, вещи, нейросети">
+  <h2>Web 4.0:<br>5G, вещи, нейросети</h2>
+  <div class="content">
+    <p class="sub">Когда сеть перестаёт быть местом, куда заходят, и становится средой, которая сама понимает, предсказывает и действует.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Web 4.0: что это">
+  <div class="kicker">Будущее · без устоявшегося определения</div>
+  <h2>Web 4.0: что это</h2>
+  <div class="content">
+    <div class="cols c3">
+      <div class="card yellow"><span class="ic">◈</span><h4>Версия ЕС</h4><p>В 2023 году Еврокомиссия представила стратегию «Web 4.0 и виртуальные миры». В ней следующий этап интернета описан как слияние физического и цифрового миров, где взаимодействие идёт через ИИ, датчики и среды.</p></div>
+      <div class="card mint"><span class="ic">▦</span><h4>Технологический стек</h4><p>Стек образуют 5G/6G, интернет вещей, облака и edge-вычисления — обработка данных рядом с устройством. К ним добавляются цифровые двойники, то есть виртуальные копии объектов, AR/VR, нейросети и автономные агенты.</p></div>
+      <div class="card blue"><span class="ic">✎</span><h4>Главное отличие</h4><p>В Web 2.0 и 3.0 контент создают люди. В Web 4.0 значительную часть контента, решений и действий берут на себя машины: они сами создают материалы, выбирают варианты и выполняют операции.</p></div>
+    </div>
+    <div class="callout" style="margin-top:16px"><b>Осторожно с прогнозами:</b> «Web 4.0» — проектное слово. Оно описывает направление, а не готовую реальность; сроки и формы зависят от инфраструктуры, денег и регулирования.</div>
+  </div>
+  <aside class="notes">Не выдавайте Web 4.0 за свершившийся факт. Корректная формулировка: «так называют следующий этап, где сеть становится средой вычислений и ИИ-посредников». Европейская комиссия использует этот термин в стратегических документах с 2023 года.</aside>
+</section>
+
+<section class="slide" data-title="5G и интернет вещей">
+  <div class="kicker">Инфраструктура будущего</div>
+  <h2>5G и интернет вещей</h2>
+  <div class="content">
+    <div class="two w4060" style="align-items:start">
+      <div>
+        <figure class="imgframe">
+          <img src="assets/img/l7-13-5g.jpg" alt="Антенна 5G в Польше">
+          <figcaption><b>Уличный телеком-контейнер с рекламой 5G</b>, Бельско-Бяла, Польша, 2024. Источник: Commons, CC BY-SA 4.0 (Silar).</figcaption>
+        </figure>
+        <p class="srcnote">5G нужно не столько людям для звонков, сколько устройствам: малая задержка, высокая плотность подключений и сети для интернета вещей.</p>
+      </div>
+      <div>
+        <div class="prose">
+      <p>Коммерческие сети 5G работают с 2019 года, их параметры задаёт спецификация IMT-2020: до 20 Гбит/с на пике, задержка порядка миллисекунд, до 1 млн устройств на км². Такая плотность означает расчёт на массовое подключение техники.</p>
+      <p>Термин «интернет вещей» ввёл Кевин Эштон в 1999 году для предметов с датчиками и сетевым подключением. Датчик превращает предмет в источник данных, поэтому сюда попадают бытовая техника, транспорт, медицина, промышленность и «умный город».</p>
+      <p>По данным IoT Analytics, в 2024 году было 18,8 млрд IoT-устройств, а к 2030-му ожидается около 40 млрд. Вендорские прогнозы шире: Huawei GIV говорит о 200 млрд всех подключений к 2030-му, в индустрии часто звучит цифра 70 млрд. Здесь считают разные объекты, но порядок величины общий — десятки миллиардов устройств.</p>
+    </div>
+        <div class="callout">Для коммуникации это значит: сообщения всё чаще генерируют вещи: датчики, автомобили, медицинские приборы.</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Цифры прогнозов намеренно не сводятся к одной: аналитические агентства (IoT Analytics, Transforma Insights) дают 30–40 млрд IoT-устройств к 2030 году, Huawei GIV — 200 млрд всех подключений, отраслевые обзоры часто называют 70 млрд. На экзамене достаточно назвать порядок и разных авторов прогноза.</aside>
+</section>
+
+<section class="slide" data-title="Нейросети: революция в контенте">
+  <div class="kicker">2017–2025 · генеративный ИИ</div>
+  <h2>Нейросети: революция в контенте</h2>
+  <div class="content">
+    <div class="two w4060" style="align-items:start">
+      <div>
+        <figure class="imgframe">
+          <img src="assets/img/l7-16-datacenter.jpg" alt="Центр обработки данных">
+          <figcaption><b>Центр обработки данных</b>: нейросети — это код, здания, серверы и электричество. Источник: Commons, CC BY-SA 3.0.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <div class="prose">
+      <p>В 2017 году статья «Attention Is All You Need» (Васвани и др.) предложила архитектуру трансформера, на которой выросли современные языковые модели. Так появилось общее техническое основание, на которое опираются последующие разработки.</p>
+      <p>В ноябре 2022 года появился ChatGPT — диалоговая модель, набравшая, по оценке UBS, 100 млн пользователей за два месяца. Столь быстрый рост объясняется интерфейсом: вместо поисковой строки пользователь получил чат.</p>
+      <p>Текст, изображения, видео и код генерируются по запросу, поэтому контент персонализируется и автоматизируется; сюда же относятся синтетические голоса и дипфейки. Поскольку производить материалы стало проще, авторство размывается, проверка фактов усложняется, недоверие к медиа растёт. Появляются новые посредники — языковые модели, стоящие между человеком и информацией.</p>
+      <p>Обучение на сгенерированных данных ведёт к деградации моделей — «коллапсу моделей» (Shumailov и др., Nature, 2024). Поэтому массовая генерация влияет на качество самих моделей.</p>
+    </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Не углубляйтесь в технику трансформера — для гуманитариев важнее три вещи: генерация контента стала массовой, интерфейс стал диалоговым, возник вопрос авторства и доверия. Дипфейки и коллапс моделей — два тревожных сюжета, которые связывают этот акт с последним.</aside>
+</section>
+
+<section class="slide compact" data-title="Экономика и риски Web 4.0">
+  <div class="kicker">Деньги, труд, правила</div>
+  <h2>Экономика и риски Web 4.0</h2>
+  <div class="content">
+    <div class="cols c3">
+      <div class="card yellow"><span class="ic">₽</span><h4>Инфраструктура</h4><p>Нейросети требуют вычислений, поэтому нужны дата-центры, чипы, охлаждение и электричество. По МЭА, потребление — около 415 ТВт·ч в 2024 году и около 945 ТВт·ч к 2030-му; McKinsey оценивает инвестиции в ЦОД до 2030 года примерно в $6,7–7 трлн.</p></div>
+      <div class="card mint"><span class="ic">◉</span><h4>Труд и авторство</h4><p>Автоматизируется рутинная умственная работа — тексты, изображения, поддержка и анализ, то есть повторяющиеся операции. Поэтому растёт ценность человеческой проверки, редактуры, постановки задач и ответственности за результат.</p></div>
+      <div class="card blue"><span class="ic">⚖</span><h4>Правила</h4><p>AI Act, принятый в ЕС в 2024 году, задаёт уровни риска, привязывая требования к степени опасности применения. В мире обсуждают маркировку ИИ-контента, защиту данных, авторские права и ответственность платформ.</p></div>
+    </div>
+    <p class="srcnote">Экономика будущего упирается в физику: кабели, энергия, чипы и земля под дата-центры.</p>
+  </div>
+  <aside class="notes">Оценки МЭА и McKinsey приведены как порядок величины и дают представление о масштабе: речь о триллионах долларов и сопоставимом с целыми странами потреблении энергии. Спросите группу, кто в этой цепочке платит.</aside>
+</section>
+
+<section class="slide" data-title="Карточки · акт 6">
+  <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+  <h2>Акт 6 · проверь себя</h2>
+  <div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Web 4.0</div><span class="hint">проектное понятие</span></div>
+        <div class="face back"><div class="a">Обозначение следующего этапа развития сети: слияние физического и цифрового миров, интерфейсы на основе ИИ, повсеместные датчики и автономные агенты. Еврокомиссия приняла стратегию «Web 4.0 и виртуальные миры» в 2023 году. Устоявшегося определения нет.</div><span class="src">European Commission, 2023</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">5G</div><span class="hint">IMT-2020</span></div>
+        <div class="face back"><div class="a">Пятое поколение мобильной связи; коммерческие запуски с 2019 года. Отличается не только скоростью: малая задержка, высокая плотность устройств (до 1 млн на км²) и поддержка интернета вещей.</div><span class="src">ITU IMT-2020</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Интернет вещей</div><span class="hint">IoT · 1999</span></div>
+        <div class="face back"><div class="a">Сеть предметов с датчиками и подключением к интернету: бытовая техника, транспорт, промышленность, медицина, городская инфраструктура. Термин введён Кевином Эштоном (1999). В 2024 году — 18,8 млрд устройств (IoT Analytics); к 2030-му прогнозы дают 30–40 млрд IoT-устройств, а вендоры — до 200 млрд всех подключений.</div><span class="src">Ashton, 1999; IoT Analytics, 2024</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Цифровой двойник</div><span class="hint">digital twin</span></div>
+        <div class="face back"><div class="a">Виртуальная модель реального объекта (завода, города, организма), которая обновляется данными с датчиков. Используется для мониторинга, прогнозирования и управления. Связан с IoT, 5G и облачными вычислениями.</div><span class="src">по Н. Гривсу; Industry 4.0</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Трансформер</div><span class="hint">2017</span></div>
+        <div class="face back"><div class="a">Архитектура нейросетей, предложенная в статье «Attention Is All You Need» (Васвани и др., 2017). Механизм внимания позволяет учитывать связи между всеми частями последовательности; на трансформерах построены современные языковые модели и генераторы изображений.</div><span class="src">Vaswani et al., 2017</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Генеративный ИИ</div><span class="hint">2022 →</span></div>
+        <div class="face back"><div class="a">Модели, создающие текст, изображения, видео и код по запросу. Массовым стал с ChatGPT (ноябрь 2022 года): по оценке UBS, 100 млн пользователей за два месяца. Следствия: автоматизация контента, вопросы авторства и доверия, дипфейки.</div><span class="src">OpenAI, 2022; UBS, 2023</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ АКТ 7 ═══════════ -->
+
+<section class="slide s-section" data-num="07" data-title="Акт 7 · Характеристики интернета и перестройка коммуникации">
+  <h2>Характеристики интернета<br>и перестройка коммуникации</h2>
+  <div class="content">
+    <p class="sub">Обратная связь, глобальность, интерактивность и мультимедиа — что они меняют в личной, групповой и массовой коммуникации.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Три свойства интернета">
+  <div class="kicker">Коммуникативные характеристики</div>
+  <h2>Три группы свойств</h2>
+  <div class="content">
+    <div class="cols c3">
+      <div class="card yellow"><span class="ic">⟲</span><h4>Двусторонняя коммуникация</h4><p>Получатель может ответить, и ответ доходит до отправителя, потому что обратная связь встроена в сам канал. В интерфейсе платформы реакция ещё и измеряется.</p></div>
+      <div class="card mint"><span class="ic">◎</span><h4>Одномоментность и глобальность</h4><p>Событие и сообщение о нём почти совпадают по времени, а само сообщение доступно в любой точке сети. Поэтому реакция синхронизируется в мировом масштабе.</p></div>
+      <div class="card blue"><span class="ic">◈</span><h4>Интерактивность и мультимедийность</h4><p>Интерактивность означает, что пользователь действует внутри сообщения. Мультимедийность значит, что текст, звук, видео и графика соединяются в одном потоке.</p></div>
+    </div>
+    <p class="srcnote">Из этих трёх групп свойств вырастает всё остальное: персонализация, массовая коммуникация 2.0, кризис старых бизнес-моделей медиа.</p>
+  </div>
+  <aside class="notes">Это обобщение предыдущих актов: техническая архитектура (сеть, пакеты) порождает коммуникативные свойства. Дальше разбираем каждую группу: обратная связь, время и пространство, интерактивность.</aside>
+</section>
+
+<section class="slide" data-title="Обратная связь">
+  <div class="kicker">Первое свойство · подробно</div>
+  <h2>Обратная связь: встроенная в интерфейс</h2>
+  <div class="content">
+    <div class="dg" style="max-height:230px"><svg viewBox="0 0 1100 220" role="img" aria-label="Схема обратной связи в интернете">
+      <defs><marker id="a3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#16140F"/></marker>
+        <marker id="a4" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#C8260F"/></marker></defs>
+      <rect x="10" y="30" width="180" height="60" fill="#FFE500" stroke="#16140F" stroke-width="3"/>
+      <text x="100" y="66" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#16140F">АВТОР</text>
+      <rect x="240" y="30" width="190" height="60" fill="#FBF8EF" stroke="#16140F" stroke-width="3"/>
+      <text x="335" y="66" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#16140F">СООБЩЕНИЕ</text>
+      <rect x="480" y="30" width="180" height="60" fill="#1E3BFF" stroke="#16140F" stroke-width="3"/>
+      <text x="570" y="66" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#FFFDF5">ПЛАТФОРМА</text>
+      <rect x="710" y="30" width="180" height="60" fill="#00D99A" stroke="#16140F" stroke-width="3"/>
+      <text x="800" y="66" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#16140F">АУДИТОРИЯ</text>
+      <g stroke="#16140F" stroke-width="3.5" marker-end="url(#a3)">
+        <line x1="190" y1="60" x2="232" y2="60"/><line x1="430" y1="60" x2="472" y2="60"/><line x1="660" y1="60" x2="702" y2="60"/>
+      </g>
+      <!-- feedback path -->
+      <path d="M800 90 V150 H100 V96" fill="none" stroke="#C8260F" stroke-width="4" marker-end="url(#a4)"/>
+      <rect x="300" y="122" width="470" height="56" fill="#FBE9E6" stroke="#C8260F" stroke-width="2.5"/>
+      <text x="535" y="145" text-anchor="middle" style="font-size:14px;font-weight:800;fill:#8A2416">РЕАКЦИЯ: лайк · комментарий · репост · жалоба</text>
+      <text x="535" y="166" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#8A2416">АЛГОРИТМ: отбор и показ следующего сообщения</text>
+      <text x="900" y="140" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#5C574B">обратная связь</text>
+      <text x="900" y="158" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#5C574B">встроена в интерфейс</text>
+    
+      <rect class="hot" x="10" y="24" width="890" height="80" data-info-title="Прямой поток" data-info="Автор публикует сообщение, платформа показывает его аудитории. Уже на этом этапе платформа отбирает, кому показать сообщение."/>
+      <rect class="hot" x="90" y="100" width="980" height="112" data-info-title="Обратная связь" data-info="Аудитория реагирует: лайк, комментарий, репост, жалоба. Реакция возвращается автору и платформе, а алгоритм использует её для показа следующего сообщения. Обратная связь встроена в интерфейс и измеряется, но реакция не равна пониманию."/>
+    </svg></div>
+    <div class="two" style="gap:14px">
+      <div class="callout"><b>Что изменилось:</b> обратная связь перестала быть отдельной процедурой (письмо, опрос, звонок) и стала непрерывным потоком данных. Она влияет на следующий выпуск, следующий пост и следующий показ.</div>
+      <div class="callout"><b>Осторожно:</b> реакция не равна пониманию. Клик, лайк и репост — поведенческие следы; смысл, аргумент и диалог они не гарантируют. Боты и накрутка делают «мнение большинства» управляемым.</div>
+    </div>
+  </div>
+  <aside class="notes">Обратная связь — центральный признак новой коммуникационной эпохи и одновременно её ловушка. В массовой коммуникации обратная связь была редкой и агрегированной; в интернете она постоянна, но сведена к измеримым действиям. Это порождает иллюзию диалога там, где идёт управление вовлечённостью.</aside>
+</section>
+
+<section class="slide compact" data-title="Одномоментность и глобальность">
+  <div class="kicker">Второе свойство · подробно</div>
+  <h2>Одномоментность и глобальность</h2>
+  <div class="content">
+    <div class="prose">
+      <p>Одномоментность означает, что событие и сообщение о нём почти совпадают по времени. Сообщение доходит до любой точки сети за секунды, поэтому часовые пояса теряют значение, а реакция становится синхронной самому событию. Маршалл Маклюэн в 1962 и 1964 годах предсказал сжатие мира в одну коммуникационную «глобальную деревню», и интернет сделал эту метафору бытовой, повседневной.</p>
+      <p>Одновременность при этом не означает равенства, поскольку глобальный охват сочетается с неравным доступом. В 2024 году онлайн было 5,5 млрд человек (68%), тогда как около трети населения Земли не подключено. Контент доступен во всём мире, но законы, платформы и языки остаются национальными, поэтому глобальное постоянно упирается в локальное, и это противоречие станет темой последнего акта.</p>
+    </div>
+    <div class="callout"><b>Для коммуникационных профессий:</b> глобальная аудитория означает, что одно сообщение может одновременно иметь разные смыслы и правовые последствия в разных странах.</div>
+  </div>
+  <aside class="notes">Маклюэн писал о телевидении и электрических медиа, не об интернете: «глобальная деревня» — его метафора для сжатия пространства и времени средствами связи. Полезно подчеркнуть, что интернет не отменил локальное: язык, законы и инфраструктура возвращают границы.</aside>
+</section>
+
+<section class="slide compact" data-title="Интерактивность и мультимедийность">
+  <div class="kicker">Третье свойство · подробно</div>
+  <h2>Интерактивность и мультимедийность</h2>
+  <div class="content">
+    <div class="cols c2">
+      <div class="card yellow"><h4>Интерактивность</h4><p>Интерактивность означает, что пользователь действует внутри сообщения: кликает ссылку, выбирает ветку, запускает видео, играет, голосует, пишет комментарий, задаёт вопрос нейросети. Поэтому текст перестаёт быть фиксированным и становится сценарием взаимодействия, который разворачивается по выбору читателя.</p></div>
+      <div class="card mint"><h4>Мультимедийность</h4><p>Мультимедийность означает, что текст, звук, фото, видео, графика и анимация соединяются в одном окне и одном потоке. Поэтому границы между газетой, радио, телевидением и кино размываются, а медиаконвергенция — слияние платформ, форматов и профессий — становится нормой.</p></div>
+    </div>
+    <p class="srcnote">Следствие для восприятия: внимание управляется форматом. Короткое видео и бесконечная лента конкурируют с длинным текстом и аргументом; это меняет медиа и навыки чтения. Мем — короткий воспроизводимый образец (картинка, фраза, звук), который копируется и варьируется; понятие ввёл Ричард Докинз в 1976 году.</p>
+    <div class="callout"><b>Пример для семинара:</b> сравните новость в газете, в видеорепортаже и в ленте соцсети. Что меняется в отборе фактов, скорости, реакции и способности читателя проверить источник?</div>
+  </div>
+  <aside class="notes">Пример со сравнением газетной новости, видеорепортажа и ленты лучше давать в парах: студенты сами называют, что меняется в отборе фактов, скорости и проверке.</aside>
+</section>
+
+<section class="slide compact" data-title="Массовая коммуникация 2.0">
+  <div class="kicker">Главное понятие лекции</div>
+  <h2>Массовая коммуникация 2.0</h2>
+  <div class="content">
+    <div class="formula" style="padding:12px 20px;font-size:21px">Массовая коммуникация 2.0 = массовая аудитория + встроенная обратная связь + персонализация + участие пользователей + алгоритмический отбор<small>Определение курса: массовое распространение сообщений в сетевой среде, где получатель может отвечать, а платформа или алгоритм отбирает, кому и что показывать</small></div>
+    <table class="vstab" style="margin-top:10px">
+      <tr><th>Черта</th><th>Массовая коммуникация 1.0</th><th>Массовая коммуникация 2.0</th></tr>
+      <tr><td class="k">Аудитория</td><td>масса, анонимная, слабо дифференцированная</td><td class="win">масса + активные пользователи и сообщества</td></tr>
+      <tr><td class="k">Обратная связь</td><td>отложенная, агрегированная</td><td class="win">непрерывная, встроенная в интерфейс</td></tr>
+      <tr><td class="k">Отбор</td><td>редактор и программная сетка</td><td class="win">редактор + алгоритм рекомендаций</td></tr>
+      <tr><td class="k">Сообщение</td><td>единое для всех</td><td class="win">одно ядро, разные версии и персонализация</td></tr>
+      <tr><td class="k">Монетизация</td><td>тираж, реклама, подписка</td><td class="win">внимание, данные, таргетинг, коммерция</td></tr>
+    </table>
+    <p class="srcnote">«1.0» здесь — условное обозначение классической модели массовой коммуникации XX века, а не название отдельной теории.</p>
+  </div>
+  <aside class="notes">Это ключевой слайд для экзамена. Формулировка «массовая коммуникация 2.0» не отменяет массовости: аудитория по-прежнему огромна. Меняется механика: обратная связь встроена, отбор персонализирован, получатель может стать отправителем. При этом массовость сохраняется в виде миллионных охватов, трендов и вирусных кампаний.</aside>
+</section>
+
+<section class="slide" data-title="Персональная и групповая коммуникация">
+  <div class="kicker">Уровни коммуникации</div>
+  <h2>Как меняются персональная и групповая коммуникация</h2>
+  <div class="content">
+    <div class="cols c3">
+      <div class="card yellow"><span class="ic">◉</span><h4>Персональная</h4><p>Мессенджеры делают общение асинхронным и одновременно создают режим «всегда на связи», из-за чего границы приватного и публичного размываются: личная переписка легко становится скриншотом и публикацией. Короткие форматы и эмодзи ускоряют обмен, но упрощают смысл.</p></div>
+      <div class="card mint"><span class="ic">◍</span><h4>Групповая</h4><p>Чаты, сообщества, форумы и рабочие группы опираются на слабые связи, которые расширяют круг знакомств, при этом правила и модерацию группа вырабатывает сама. Одновременно в такой среде складываются эхо-камеры, групповая поляризация и травля.</p></div>
+      <div class="card blue"><span class="ic">▦</span><h4>Массовая</h4><p>Переход от вещания к платформам фрагментирует аудиторию на сегменты, поэтому охват достигается через рекомендации и вирусность. Массовая коммуникация сохраняется, но у неё появляется обратная связь и персональная лента, собранная под каждого пользователя.</p></div>
+    </div>
+    <p class="srcnote">Парасоциальные связи — односторонняя близость: подписчик знает блогера в лицо и считает его знакомым, а блогер подписчика — нет. Это новый тип отношения, который соединяет массовую и межличностную коммуникацию.</p>
+  </div>
+  <aside class="notes">Персональная коммуникация стала быстрее и короче, групповая — многочисленнее и слабее связанной, массовая — персонализированной. Полезно обсудить, что происходит с доверием: в личном чате доверие выше, в ленте — ниже, поэтому новости часто приходят через мессенджеры от знакомых.</aside>
+</section>
+
+<section class="slide compact" data-title="Журналистика, реклама, PR">
+  <div class="kicker">Устойчивые формы коммуникации</div>
+  <h2>Как меняются журналистика, реклама и PR</h2>
+  <div class="content">
+    <table class="vstab">
+      <tr><th>Сфера</th><th>Что изменилось</th><th>Что осталось</th></tr>
+      <tr><td class="k">Журналистика</td><td class="win">Скорость, прямые трансляции, UGC, обратная связь, падение доходов от рекламы, конкуренция с платформами</td><td>Проверка фактов, повестка, ответственность перед читателем, доверие как ресурс</td></tr>
+      <tr><td class="k">Реклама</td><td class="win">Таргетинг, programmatic (автоматическая закупка рекламы), инфлюенсеры (лидеры мнений), нативная реклама (в формате контента), маркировка, кликбейт (заголовок-приманка)</td><td>Борьба за внимание, потребность в креативе, доверие к рекомендации, измерение эффекта</td></tr>
+      <tr><td class="k">PR</td><td class="win">Прямая коммуникация с аудиторией, собственные медиа, блогеры, мониторинг в реальном времени</td><td>Репутация, стейкхолдеры (заинтересованные стороны), кризисный протокол, честность и прозрачность</td></tr>
+    </table>
+    <p class="srcnote">Сквозная линия курса: журналистика (ЛК3), PR (ЛК4), реклама (ЛК5) и пропаганда (ЛК6) получают новые каналы и новые риски, но сохраняют свои базовые функции и этические границы.</p>
+  </div>
+  <aside class="notes">Это слайд-связка со всем курсом. Спросите: что в каждой сфере изменил интернет — канал, аудиторию, скорость или сам продукт? Журналистика получила новые инструменты и потеряла рекламную бизнес-модель; реклама стала точной, но назойливой; PR получил прямой доступ к аудитории, но потерял монополию на сообщение.</aside>
+</section>
+
+<section class="slide" data-title="Карточки · акт 7">
+  <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+  <h2>Акт 7 · проверь себя</h2>
+  <div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Обратная связь</div><span class="hint">встроенная</span></div>
+        <div class="face back"><div class="a">В интернете ответ получателя встроен в интерфейс: комментарий, лайк, репост, жалоба. Она непрерывна, измерима и влияет на следующий показ контента. Отличие от массовой коммуникации XX века, где обратная связь была отложенной и агрегированной (письма, опросы, рейтинги).</div><span class="src">ЛК2; Lazarsfeld</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Интерактивность</div><span class="hint">interactivity</span></div>
+        <div class="face back"><div class="a">Способность пользователя действовать внутри сообщения: переходить по ссылке, выбирать, комментировать, управлять воспроизведением, играть, задавать вопрос системе. Текст становится сценарием взаимодействия, а не фиксированным документом.</div><span class="src">ЛК1; ITU</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Мультимедийность</div><span class="hint">конвергенция</span></div>
+        <div class="face back"><div class="a">Соединение текста, звука, фото, видео, графики и анимации в одном сообщении и одном устройстве. Стирает границы между газетой, радио, ТВ и кино; следствие — конкуренция форматов за внимание и клиповое потребление.</div><span class="src">McLuhan; Jenkins, «Convergence Culture», 2006</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Массовая коммуникация 2.0</div><span class="hint">определение курса</span></div>
+        <div class="face back"><div class="a">Массовое распространение сообщений в сетевой среде с встроенной обратной связью, персонализацией, участием пользователей и алгоритмическим отбором. Сохраняет массовую аудиторию, но добавляет диалог, данные и рекомендательную ленту.</div><span class="src">ЛК2; Castells, 1996</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Медиаконвергенция</div><span class="hint">convergence</span></div>
+        <div class="face back"><div class="a">Слияние технологических платформ, форматов и профессий: один журналист пишет, снимает и публикует в сеть; один экран заменяет газету, радио и телевизор. Генри Дженкинс («Convergence Culture», 2006) описывает её как культурный процесс, а не только технический.</div><span class="src">Jenkins, 2006</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Мем</div><span class="hint">единица цифровой культуры</span></div>
+        <div class="face back"><div class="a">Ричард Докинз (1976) ввёл термин для культурной репликации; в интернете мем — короткий воспроизводимый образец (картинка, фраза, звук), который копируется, варьируется и распространяется. Мем — единица вирусности и быстрый способ упаковки смысла.</div><span class="src">Dawkins, «The Selfish Gene», 1976</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<!-- ═══════════ АКТ 8 ═══════════ -->
+
+<section class="slide s-section" data-num="08" data-title="Акт 8 · Тревожные прогнозы и сегментация">
+  <h2>Тревожные прогнозы<br>и сегментация интернета</h2>
+  <div class="content">
+    <p class="sub">Адреса кончаются, оборудование не справляется, нейросети требуют энергии и денег, а законы возвращают сети национальные границы.</p>
+  </div>
+</section>
+
+<section class="slide compact" data-title="Адреса и протоколы">
+  <div class="kicker">Технологический кризис · часть 1</div>
+  <h2>Адреса кончаются</h2>
+  <div class="content">
+    <div class="two" style="align-items:start">
+      <div>
+        <div class="prose">
+      <p>Адрес IPv4 занимает 32 бита, поэтому адресное пространство ограничено примерно 4,3 млрд адресов. В феврале 2011 года IANA раздала последние свободные блоки, а в ноябре 2019-го исчерпал свой запас RIPE NCC (Европа). Дефицит закрывает заплатка NAT: сотни устройств делят один внешний адрес, отсюда проблемы с прямыми соединениями, видеозвонками, IoT и безопасностью.</p>
+      <p>IPv6 расширяет адрес до 128 бит, так что адресов хватит на каждый предмет, но переход идёт медленно: по данным Google, в середине 2020-х на IPv6 приходится около 40–45% трафика. Поэтому сеть обрастает заплатками — CDN (сеть доставки контента), прокси, TLS-обёртки, костыли совместимости, обходы блокировок. Каждый такой слой решает старую проблему и добавляет новую сложность.</p>
+    </div>
+      </div>
+      <div class="dg" style="max-height:260px"><svg viewBox="0 0 520 260" role="img" aria-label="Таймлайн исчерпания IPv4">
+        <line x1="50" y1="130" x2="480" y2="130" stroke="#16140F" stroke-width="4"/>
+        <g fill="#FFE500" stroke="#16140F" stroke-width="3"><circle cx="100" cy="130" r="11"/></g>
+        <g fill="#00D99A" stroke="#16140F" stroke-width="3"><circle cx="220" cy="130" r="11"/></g>
+        <g fill="#C8260F" stroke="#16140F" stroke-width="3"><circle cx="340" cy="130" r="11"/></g>
+        <g fill="#1E3BFF" stroke="#16140F" stroke-width="3"><circle cx="450" cy="130" r="11"/></g>
+        <g text-anchor="middle" style="font-size:17px;font-weight:800;fill:#C8260F">
+          <text x="100" y="110">2011</text><text x="220" y="160">2015</text><text x="340" y="110">2019</text><text x="450" y="160">2020-е</text>
+        </g>
+        <g text-anchor="middle" style="font-size:12.5px;font-weight:700;fill:#3A362C">
+          <text x="100" y="82">IANA: последние</text><text x="100" y="98">блоки /8</text>
+          <text x="220" y="182">ARIN: запас</text><text x="220" y="198">США исчерпан</text>
+          <text x="340" y="82">RIPE NCC:</text><text x="340" y="98">Европа, /8</text>
+          <text x="450" y="182">IPv6: около</text><text x="450" y="198">40–45% трафика</text>
+        </g>
+      
+      <rect class="hot" x="0" y="0" width="520" height="260" data-info-title="Исчерпание IPv4" data-info="IPv4 даёт 32 бита и около 4,3 млрд адресов. В феврале 2011 года IANA раздала последние свободные блоки /8; в 2015-м исчерпал запас ARIN (США), в 2019-м — RIPE NCC (Европа). Обход — NAT: сотни устройств делят один внешний адрес. IPv6 (128 бит) решает проблему, но переход медленный: в середине 2020-х по Google только 40–45% трафика идёт через IPv6."/>
+    </svg></div>
+    </div>
+  </div>
+  <aside class="notes">IPv4 — красивый пример «заплатки на заплатке»: проблему не решили, а обошли с помощью NAT, поэтому сегодняшний интернет держится на обходных схемах. IPv6 существует с 1998 года, но переход затянулся из-за стоимости обновления оборудования и совместимости.</aside>
+</section>
+
+<section class="slide compact" data-title="Хрупкость инфраструктуры">
+  <div class="kicker">Технологический кризис · часть 2</div>
+  <h2>Хрупкость инфраструктуры</h2>
+  <div class="content">
+    <div class="prose">
+      <p>BGP и DNS работают как точки отказа: первый — протокол, по которому сети объявляют друг другу маршруты, поэтому ошибка конфигурации или атака вызывает массовые сбои. DNS — распределённая система имён, связывающая имя сайта с IP-адресом, и атака на DNS-провайдера отключает сразу сотни сайтов. 21 октября 2016 года ботнет Mirai атаковал Dyn, из-за чего оказались недоступны Twitter, Spotify и Reddit. 4 октября 2021 года ошибка BGP при обслуживании отключила Facebook, Instagram и WhatsApp на 6–7 часов.</p>
+      <p>«Облако» состоит из подводных кабелей, дата-центров, чипов и электростанций, поэтому доступность сервисов зависит от состояния этого оборудования. Рост ИИ-нагрузок упирается в производство чипов, охлаждение и доступ к энергии.</p>
+      <p>Сами нейросети нагружают сеть: боты и скраперы (программы-сборщики данных) создают огромный паразитный трафик. Генеративный контент засоряет поиск и обучение данных, при этом модели деградируют, если учатся на собственном выводе.</p>
+    </div>
+    <div class="callout"><b>Вывод:</b> интернет — физическая и договорная конструкция: кабели, дата-центры, стандарты и контракты. Её устойчивость держится на избыточности, стандартах и деньгах.</div>
+  </div>
+  <aside class="notes">Не нужно пугать «остановкой интернета». Речь о том, что сложность растёт быстрее, чем надёжность: чем больше слоёв, посредников и зависимостей, тем больше точек отказа. Хорошо работать с этой темой через реальные кейсы — Dyn, Facebook, CrowdStrike (19 июля 2024 года): каждый показывает, что сбой в одном звене цепочки виден всем.</aside>
+</section>
+
+<section class="slide compact" data-title="Сколько стоит технологический скачок">
+  <div class="kicker">Деньги и энергия</div>
+  <h2>Сколько стоит технологический скачок</h2>
+  <div class="content">
+    <div class="statrow" style="grid-template-columns:repeat(3,1fr)">
+      <div class="statbox"><div class="stat" data-count="415" style="color:var(--red-deep)">0</div><span class="lbl">ТВт·ч — потребление центров обработки данных (ЦОД) в 2024 году (около 1,5% мировой электроэнергии)</span></div>
+      <div class="statbox"><div class="stat" data-count="945" style="color:var(--blue)">0</div><span class="lbl">ТВт·ч — прогноз потребления ЦОД к 2030 году (МЭА)</span></div>
+      <div class="statbox"><div class="stat" data-count="7">0</div><span class="lbl">трлн долларов — оценка инвестиций в дата-центры до 2030 года (McKinsey, 2025)</span></div>
+    </div>
+    <div class="prose">
+      <p>ЦОД и модели строят корпорации, энергетику, сети и субсидии обеспечивают государства. Пользователи расплачиваются подписками, рекламой и ростом тарифов, поэтому счёт за скачок распределён между всеми.</p>
+      <p>Рост упирается в электричество, охлаждение, землю, редкие материалы, кадры и разрешения на строительство. Экономика нейросетей зависит от физики не меньше, чем от алгоритмов, так что темп задают эти пределы.</p>
+      <p>Если спрос на ИИ окажется ниже ожиданий, часть вложений обесценится, как в 2000 году с доткомами. Это риск для всей цифровой экономики.</p>
+    </div>
+  </div>
+  <aside class="notes">Цифры: МЭА в отчёте «Energy and AI» (2025) оценивает потребление дата-центров в 415 ТВт·ч в 2024 году (1,5% мировой электроэнергии) и прогнозирует около 945 ТВт·ч к 2030-му. McKinsey (апрель 2025) называет около $6,7–7 трлн инвестиций в дата-центры до 2030 года. Это сопоставимо с бюджетами крупных государств, поэтому вопрос «сколько нужно бабла» — не риторический.</aside>
+</section>
+
+<section class="slide" data-title="Сегментация интернета">
+  <div class="kicker">Splinternet · национальные сети возвращаются</div>
+  <h2>Сегментация интернета</h2>
+  <div class="content">
+    <div class="dg" style="max-height:280px"><svg viewBox="0 0 1100 290" role="img" aria-label="Сегментация интернета: США, ЕС, Китай, Россия и их законы">
+      <g stroke="#16140F" stroke-width="3">
+        <rect x="8" y="20" width="256" height="232" fill="#FBF8EF"/>
+        <rect x="284" y="20" width="256" height="232" fill="#FBF8EF"/>
+        <rect x="560" y="20" width="256" height="232" fill="#FBF8EF"/>
+        <rect x="836" y="20" width="256" height="232" fill="#FBF8EF"/>
+      </g>
+      <g stroke="#16140F" stroke-width="3">
+        <rect x="8" y="20" width="256" height="42" fill="#FFE500"/>
+        <rect x="284" y="20" width="256" height="42" fill="#1E3BFF"/>
+        <rect x="560" y="20" width="256" height="42" fill="#C8260F"/>
+        <rect x="836" y="20" width="256" height="42" fill="#00D99A"/>
+      </g>
+      <g text-anchor="middle" style="font-size:20px;font-weight:900">
+        <text x="136" y="49" style="fill:#16140F">США</text>
+        <text x="412" y="49" style="fill:#FFFDF5">ЕВРОСОЮЗ</text>
+        <text x="688" y="49" style="fill:#FFFDF5">КИТАЙ</text>
+        <text x="964" y="49" style="fill:#16140F">РОССИЯ</text>
+      </g>
+      <g style="font-size:14px;font-weight:700;fill:#3A362C">
+        <text x="24" y="96">Section 230 (1996)</text><text x="24" y="122">CLOUD Act (2018)</text><text x="24" y="148">законы штатов о платформах</text><text x="24" y="174">ограничения TikTok (2024)</text>
+        <text x="300" y="96">GDPR (2016/2018)</text><text x="300" y="122">DSA и DMA (2022–2024)</text><text x="300" y="148">AI Act (2024)</text><text x="300" y="174">«цифровой суверенитет»</text>
+        <text x="576" y="96">Великий файрвол</text><text x="576" y="122">Cybersecurity Law (2017)</text><text x="576" y="148">Data Security Law (2021)</text><text x="576" y="174">PIPL (2021)</text>
+        <text x="852" y="96">149-ФЗ (2006)</text><text x="852" y="122">реестр сайтов (2012)</text><text x="852" y="148">локализация данных (2015)</text><text x="852" y="174">90-ФЗ «сувер. интернет» (2019)</text>
+      </g>
+      <text x="550" y="278" text-anchor="middle" style="font-size:13.5px;font-weight:700;fill:#8A2416">Единые протоколы — разные правила: цифровой суверенитет стал нормой</text>
+    
+      <rect class="hot" x="8" y="20" width="256" height="232" data-info-title="США" data-info="Ставка на свободу речи и иммунитет платформ: Section 230 (1996) защищает платформы от ответственности за пользовательский контент, CLOUD Act (2018) даёт доступ к данным за рубежом. Федерального закона о данных нет; регулируют штаты и отдельные ограничения (TikTok, 2024)."/>
+      <rect class="hot" x="284" y="20" width="256" height="232" data-info-title="Евросоюз" data-info="Ставка на защиту прав пользователя и конкуренцию: GDPR (2016/2018) — защита персональных данных, DSA и DMA (2022–2024) — ответственность платформ и ограничение их рыночной власти, AI Act (2024) — уровни риска для ИИ."/>
+      <rect class="hot" x="560" y="20" width="256" height="232" data-info-title="Китай" data-info="Государственный контроль доступа и данных: Великий файрвол, Cybersecurity Law (2017), Data Security Law (DSL, 2021), PIPL (2021). Интернет рассматривается как часть национального суверенитета."/>
+      <rect class="hot" x="836" y="20" width="256" height="232" data-info-title="Россия" data-info="Суверенитет сети, локализация данных и контроль распространения информации: 149-ФЗ (2006), реестр запрещённых сайтов (2012), 242-ФЗ о локализации (2014/2015), 90-ФЗ о «суверенном интернете» (2019)."/>
+    </svg></div>
+    <p class="srcnote">Термин splinternet (2001, Клайд Уэйн Крюс) описывает распад единого интернета на национальные контуры. Цифровой суверенитет — право государства контролировать данные, инфраструктуру и правила платформ на своей территории. Access Now: в 2023 году зафиксировано 283 отключения интернета в 39 странах — рекорд с 2016 года.</p>
+  </div>
+  <aside class="notes">Важно развести два уровня: технически интернет остаётся единым (TCP/IP, DNS-корни, общие стандарты), а юридически и экономически распадается на юрисдикции. Термин splinternet появился ещё в 2001 году, но массовым стал после 2010-х: GDPR, китайские законы о данных, российский «суверенный интернет», американские ограничения платформ.</aside>
+</section>
+
+<section class="slide compact" data-title="Законы и национальные сети">
+  <div class="kicker">Кто и что регулирует</div>
+  <h2>Законы и национальные сети</h2>
+  <div class="content">
+    <table class="vstab">
+      <tr><th>Юрисдикция</th><th>Логика регулирования</th><th>Ключевые акты</th></tr>
+      <tr><td class="k">Евросоюз</td><td>Защита прав пользователя, конкуренция, ответственность платформ и ИИ</td><td>GDPR (2018), DSA и DMA (2022–2024), AI Act (2024)</td></tr>
+      <tr><td class="k">США</td><td>Свобода речи и иммунитет платформ при минимальном федеральном регулировании</td><td>Section 230 (1996), CLOUD Act (2018), законы штатов, ограничения TikTok (2024)</td></tr>
+      <tr><td class="k">Китай</td><td>Государственный контроль доступа и данных, суверенитет над информационным пространством</td><td>Великий файрвол, Cybersecurity Law (2017), DSL (2021), PIPL (2021)</td></tr>
+      <tr><td class="k">Россия</td><td>Суверенитет сети, локализация данных, контроль распространения информации</td><td>149-ФЗ (2006), реестр (2012), 242-ФЗ (2014/2015), 90-ФЗ (2019)</td></tr>
+      <tr><td class="k">Индия и др.</td><td>Национальные законы о данных и посредниках, блокировки и отключения</td><td>DPDP Act (2023), IT Rules (2021)</td></tr>
+    </table>
+    <p class="srcnote">Общая тенденция: государство перестаёт быть «наблюдателем» и становится активным регулятором платформ, данных и ИИ.</p>
+  </div>
+  <aside class="notes">Не вдавайтесь в юридические детали, важна логика: ЕС защищает пользователя и конкуренцию, США опираются на свободу речи и саморегулирование, Китай и Россия строят суверенные контуры, Индия идёт по пути национальных законов о данных. На экзамене достаточно назвать по одному-два акта и объяснить логику.</aside>
+</section>
+
+<section class="slide compact" data-title="Что это значит для коммуникации">
+  <div class="kicker">Итоги акта</div>
+  <h2>Что это значит для коммуникации</h2>
+  <div class="content">
+    <div class="cols c3">
+      <div class="card yellow"><span class="ic">◎</span><h4>Для журналиста</h4><p>Один материал живёт сразу в разных юрисдикциях, и платформы вместе с законами определяют, где его увидят. Поэтому растёт цена проверки материалов и понимания локальных правил.</p></div>
+      <div class="card mint"><span class="ic">◈</span><h4>Для рекламы и PR</h4><p>Глобальная кампания требует локального комплаенса — соблюдения местных законов и правил: GDPR, маркировка, ограничения таргетинга. Данные при этом остаются активом и юридическим риском одновременно.</p></div>
+      <div class="card blue"><span class="ic">▦</span><h4>Для общества</h4><p>Единая сеть больше не гарантирует единого публичного пространства, общего для всех. Люди живут в разных платформенных и национальных пузырях, то есть в отдельных средах общения.</p></div>
+    </div>
+    <p class="srcnote">Отсюда — практический совет: прежде чем говорить о «глобальной аудитории», уточните, в каких странах и на каких платформах ваш контент вообще доступен и по каким правилам он существует.</p>
+  </div>
+  <aside class="notes">Практический вывод: перед планированием кампании нужно проверить, в каких юрисдикциях и на каких платформах она будет доступна. Это вопрос к карте распространения; юридическую проверку делают отдельно.</aside>
+</section>
+
+<section class="slide" data-title="Карточки · акт 8">
+  <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+  <h2>Акт 8 · проверь себя</h2>
+  <div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">IPv4 и NAT</div><span class="hint">исчерпание адресов</span></div>
+        <div class="face back"><div class="a">IPv4 — 32-битная адресация, около 4,3 млрд адресов. IANA отдала последние блоки в феврале 2011 года; европейский регистратор RIPE NCC исчерпал запас в ноябре 2019-го. Обход — NAT: сотни устройств делят один внешний адрес, что создаёт ограничения для прямых соединений, IoT и безопасности.</div><span class="src">IANA, 2011; RIPE NCC, 2019</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">IPv6</div><span class="hint">128 бит</span></div>
+        <div class="face back"><div class="a">Шестая версия IP с 128-битными адресами: практически неограниченный запас для устройств и вещей. Стандарт появился в 1998 году, но внедрение идёт медленно: около 40–45% трафика по данным Google в середине 2020-х. Причина — стоимость обновления оборудования и совместимости.</div><span class="src">RFC 2460; Google IPv6 stats</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">BGP и DNS</div><span class="hint">инфраструктура</span></div>
+        <div class="face back"><div class="a">BGP — протокол обмена маршрутами между автономными системами; ошибка конфигурации способна «уронить» сеть (сбой Facebook 4 октября 2021 года). DNS — распределённая система имён; атака на DNS-провайдера Dyn (21 октября 2016 года, ботнет Mirai) отключила сотни сайтов.</div><span class="src">Facebook Engineering, 2021; Dyn, 2016</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Splinternet</div><span class="hint">Крюс · 2001</span></div>
+        <div class="face back"><div class="a">«Расколотый интернет»: фрагментация глобальной сети на национальные контуры из-за законов о данных, цензуры, безопасности и цифрового суверенитета. Термин предложил Клайд Уэйн Крюс в 2001 году. Примеры — Великий файрвол, GDPR, российский «суверенный интернет».</div><span class="src">Crews, 2001; Access Now</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Цифровой суверенитет</div><span class="hint">digital sovereignty</span></div>
+        <div class="face back"><div class="a">Право государства контролировать данные, инфраструктуру и правила работы платформ на своей территории. Проявляется в локализации данных (242-ФЗ в России, 2015), законах о данных (КНР, 2021), «суверенном интернете» (90-ФЗ, 2019), стратегиях ЕС.</div><span class="src">242-ФЗ; 90-ФЗ; EU</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">GDPR</div><span class="hint">ЕС · 2016/2018</span></div>
+        <div class="face back"><div class="a">Общий регламент защиты данных (Regulation (EU) 2016/679), принят в 2016 году, применяется с 25 мая 2018-го. Требует законного основания обработки, согласия, права на доступ и удаление данных, штрафы — до 4% мирового оборота. Стал образцом для национальных законов о данных.</div><span class="src">EU 2016/679</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ФИНАЛ ═══════════ -->
+
+<section class="slide compact" data-title="Ответ на сквозной вопрос">
+  <div class="kicker">Возвращаемся к вопросу лекции</div>
+  <h2>Кому принадлежит право голоса</h2>
+  <div class="content">
+    <div class="cols c3">
+      <div class="card mint"><span class="ic">✓</span><h4>Что дал интернет</h4><p>Интернет дал каждому возможность публиковать и отвечать, поэтому обратная связь оказалась встроенной в само сообщение. Доступ к знанию стал почти мгновенным, а сеть — глобальной.</p></div>
+      <div class="card red"><span class="ic">⚑</span><h4>Что отнял</h4><p>Слышимость превратилась в товар, ведь её распределяют алгоритмы платформ, внимание аудитории и правила государств. Отсюда следует, что равный голос не означает равного охвата.</p></div>
+      <div class="card blue"><span class="ic">◈</span><h4>Что решает</h4><p>Ситуацию решают прозрачность алгоритмов, конкуренция платформ, медиаграмотность и правовые гарантии. К ним добавляется умение читать инфраструктуру: кто владеет кабелями, центрами и лентой.</p></div>
+    </div>
+    <div class="bigq" style="margin-top:18px;font-size:29px">«Интернет вернул голос каждому, но сделал слышимость товаром. Эпоха не отменила массовую коммуникацию: она добавила к ней обратную связь, алгоритм и границы».</div>
+  </div>
+  <aside class="notes">Вернитесь к вопросу с первого слайда. Формулировка курса: интернет вернул голос каждому, но слышимость стала товаром; массовая коммуникация не исчезла, а получила обратную связь, алгоритм и границы.</aside>
+</section>
+
+<section class="slide compact" data-title="Литература">
+  <div class="kicker">Рекомендуемая литература · упор на отечественные школы</div>
+  <h2>Что читать к экзамену</h2>
+  <div class="content">
+    <ol class="biglist refs" style="font-size:17px">
+      <li><b>Кастельс М.</b> Информационная эпоха: экономика, общество и культура. М.: ГУ ВШЭ, 2000. <b>Он же.</b> Власть коммуникации. М.: ВШЭ, 2016. Сетевое общество и власть.</li>
+      <li><b>Маклюэн М.</b> Понимание медиа: внешние расширения человека. М.: Кучково поле, 2007. «Глобальная деревня».</li>
+      <li><b>Лукина М. М., Фомичева И. Д.</b> СМИ в пространстве Интернета. М.: Ф-т журналистики МГУ, 2005. <b>Интернет-СМИ: теория и практика</b> / под ред. М. М. Лукиной. М.: Аспект Пресс, 2010.</li>
+      <li><b>Гавра Д. П.</b> Основы теории коммуникации. СПб.: Питер, 2011. <b>Почепцов Г. Г.</b> Теория коммуникации. М.; Киев, 2001.</li>
+      <li><b>Конрадова Н.</b> Археология русского интернета. М.: АСТ, 2022. История отечественных сетей и Рунета.</li>
+      <li><b>Гиллмор Д.</b> We the Media (2004). <b>О’Рейли Т.</b> What Is Web 2.0 (2004). <b>Паризер Э.</b> За стеной фильтров (2011).</li>
+      <li><b>Бернерс-Ли Т.</b> Weaving the Web (1999). <b>Барлоу Дж. П.</b> Декларация независимости киберпространства (1996).</li>
+      <li><b>Castells M.</b> The Rise of the Network Society (1996). <b>Lessig L.</b> Code and Other Laws of Cyberspace (1999). <b>Jenkins H.</b> Convergence Culture (2006).</li>
+      <li><b>Отчёты:</b> ITU. Facts and Figures 2024; IEA. Energy and AI (2025); Access Now. #KeepItOn Report (2024); McKinsey. The cost of compute (2025).</li>
+    </ol>
+    <p style="font:600 13px/1.4 'JetBrains Mono',monospace;color:#5C574B;margin-top:8px">Электронно-библиотечная система «Лань»: доступ проверяйте по автору и названию на e.lanbook.com через библиотеку вуза; ссылки на конкретные карточки могут меняться.</p>
+  </div>
+  <aside class="notes">Опирайтесь на проверенные издания; в ЭБС «Лань» доступ зависит от подписки вуза. Для экзамена достаточно 2–3 источников по каждому акту, остальное — для углубления.</aside>
+</section>
+
+<section class="slide compact" data-title="Хронометраж">
+  <div class="kicker">Для преподавателя · 180 минут</div>
+  <h2>Хронометраж</h2>
+  <div class="content">
+    <table class="vstab">
+      <tr><th>Блок</th><th>Минуты</th><th>Формат</th></tr>
+      <tr><td class="k">Введение</td><td>10</td><td>сквозной вопрос, три определения, карта лекции</td></tr>
+      <tr><td class="k">Акт 1 · Почему революция</td><td>15</td><td>сравнение моделей, инфографика «один — многим / многие — многим»</td></tr>
+      <tr><td class="k">Акт 2 · История</td><td>35</td><td>Спутник и ARPA, топологии, пакеты, ARPANET, TCP/IP, ФИДО, РЕЛКОМ; карточки</td></tr>
+      <tr><td class="k">Акт 3 · Web 1.0</td><td>15</td><td>витрина, цифровой разрыв, техноромантика, доткомы</td></tr>
+      <tr><td class="k">Акт 4 · Web 2.0</td><td>20</td><td>UGC, LiveJournal/YouTube, гражданская журналистика и её кризис</td></tr>
+      <tr><td class="k">Акт 5 · Web 3.0</td><td>20</td><td>соцсети, социальный граф, мобильный интернет, экономика внимания</td></tr>
+      <tr><td class="k">Акт 6 · Web 4.0</td><td>15</td><td>5G, IoT, нейросети, экономика и риски</td></tr>
+      <tr><td class="k">Акт 7 · Характеристики</td><td>20</td><td>обратная связь, глобальность, МК 2.0, журналистика/реклама/PR</td></tr>
+      <tr><td class="k">Акт 8 · Кризис и сегментация</td><td>20</td><td>IPv4/IPv6, хрупкость, деньги, splinternet, законы</td></tr>
+      <tr><td class="k">Финал</td><td>10</td><td>ответ на сквозной вопрос, литература, вопросы</td></tr>
+    </table>
+  </div>
+  <aside class="notes">Время указано для двух пар по 90 минут. Если лекция идёт одним блоком, сокращайте акты 3–4 и обсуждения в актах 7–8.</aside>
+</section>
+
+<section class="slide" data-title="Как отвечать на экзамене">
+  <div class="kicker">Ресурс для подготовки</div>
+  <h2>Структура экзаменационного ответа</h2>
+  <div class="content">
+    <ol class="biglist tight">
+      <li><b>Определение и дата.</b> «Интернет — сеть сетей на TCP/IP; ARPANET — 1969; WWW — 1989–1991». Назовите автора или организацию.</li>
+      <li><b>Механизм.</b> Как работает: распределённая сеть, пакеты, обратная связь, платформенный алгоритм. Один пример из лекции.</li>
+      <li><b>Различение.</b> Чем это не является: интернет ≠ веб ≠ платформа; Web 3.0 в периодизации ≠ блокчейн-Web3.</li>
+      <li><b>Последствия.</b> Что меняется в личной, групповой и массовой коммуникации; для журналистики, рекламы, PR.</li>
+      <li><b>Критика.</b> Цифровой разрыв, пузыри фильтров, исчерпание IPv4, сегментация, концентрация платформ.</li>
+      <li><b>Карточки лекции — 54 штуки.</b> Прогоните все: клик открывает расширенный ответ с источником.</li>
+    </ol>
+  </div>
+  <aside class="notes">Структура ответа повторяет логику курса: определение, механизм, различение, последствия, критика. Карточки в деке — тренировочный минимум.</aside>
+</section>
+
+<section class="slide s-title" data-title="Финал">
+  <div class="kicker">Лекция 07 завершена · курс завершён</div>
+  <div class="content">
+    <div class="bigq">Технически интернет остаётся единым.<br>Юридически и экономически он расходится.</div>
+    <p class="sub">Семь лекций курса собраны: от сущности коммуникации и формулы Лассуэлла до интернета как новой коммуникативной эпохи. Карточки этой лекции остаются вашим тренажёром к экзамену.</p>
+    <div class="chips">
+      <span class="chip red">54 карточки</span>
+      <span class="chip">обзор — O</span>
+      <span class="chip">заметки — S</span>
+      <span class="chip">← вернуться в индекс</span>
+    </div>
+  </div>
+</section>
+
+</div></div>
+
+<div id="l7-lb" role="dialog" aria-modal="true" aria-label="Увеличенное изображение">
+  <button type="button" class="lbx" aria-label="Закрыть">×</button>
+  <figure><img id="l7-lb-img" alt=""><figcaption id="l7-lb-cap"></figcaption></figure>
+</div>
+<div id="l7-info" role="dialog" aria-modal="true" aria-label="Расшифровка схемы">
+  <div class="info-card"><button type="button" class="info-x" aria-label="Закрыть">×</button><h3 id="l7-info-t"></h3><div id="l7-info-b"></div><span class="info-hint">Клик по другому элементу схемы откроет следующую расшифровку · Esc — закрыть</span></div>
+</div>
+<script src="js/core.js"></script>
+<div id="deckctl" role="toolbar" aria-label="Управление лекцией">
+  <button type="button" data-k="ArrowLeft" title="Назад (стрелка влево)" onmousedown="event.preventDefault()">&#8249;</button>
+  <button type="button" data-k="ArrowRight" title="Вперёд (стрелка вправо)" onmousedown="event.preventDefault()">&#8250;</button>
+  <span class="sep"></span>
+  <span class="track"><span class="fill" id="ctlFill"></span></span>
+  <span class="cnt" id="ctlCnt">01 / 01</span>
+  <span class="sep"></span>
+  <button type="button" data-k="o" title="Обзор (O)" onmousedown="event.preventDefault()">&#9776;</button>
+  <button type="button" data-k="s" title="Заметки (S)" onmousedown="event.preventDefault()">&#182;</button>
+  <button type="button" data-k="p" title="Пауза (P)" onmousedown="event.preventDefault()">&#10074;&#10074;</button>
+  <button type="button" data-k="f" title="Полный экран (F)" onmousedown="event.preventDefault()">&#9974;</button>
+  <button type="button" id="ctlHelp" title="Справка" onmousedown="event.preventDefault()">?</button>
+</div>
+<div id="deckhelp"><b>&#8592; &#8594;</b> / пробел — навигация<br><b>O</b> — обзор · <b>S</b> — заметки<br><b>P</b> — пауза · <b>F</b> — полный экран<br><b>Esc</b> — закрыть · клик по карточке — ответ<br><b>клик по фото</b> — крупнее · <b>клик по схеме</b> — расшифровка</div>
+<script>
+(function(){
+  function fire(key){document.dispatchEvent(new KeyboardEvent('keydown',{key:key,bubbles:true,cancelable:true}));}
+  var ctl=document.getElementById('deckctl'); if(!ctl)return;
+  ctl.querySelectorAll('button[data-k]').forEach(function(b){b.addEventListener('click',function(){fire(b.getAttribute('data-k'));});});
+  var help=document.getElementById('deckhelp'),hb=document.getElementById('ctlHelp');
+  hb.addEventListener('click',function(){help.style.display=help.style.display==='block'?'none':'block';});
+  document.addEventListener('click',function(e){if(help&&!help.contains(e.target)&&e.target!==hb)help.style.display='none';});
+  var fill=document.getElementById('ctlFill'),cnt=document.getElementById('ctlCnt');
+  function pad(n){return String(n).padStart(2,'0');}
+  function upd(){
+    var slides=document.querySelectorAll('#stage section.slide, #stage section.s-section');
+    var act=document.querySelector('#stage section.is-active');
+    var i=Array.prototype.indexOf.call(slides,act); if(i<0)i=0;
+    var total=slides.length;
+    if(fill)fill.style.width=(total>1?(i/(total-1)*100):100)+'%';
+    if(cnt)cnt.textContent=pad(i+1)+' / '+pad(total);
+  }
+  var stage=document.getElementById('stage');
+  if(stage&&window.MutationObserver){new MutationObserver(upd).observe(stage,{subtree:true,attributes:true,attributeFilter:['class']});}
+  window.addEventListener('hashchange',upd); upd();
+})();
+</script>
+
+<script>
+(function(){
+  var lb=document.getElementById('l7-lb'), lbi=document.getElementById('l7-lb-img'), lbc=document.getElementById('l7-lb-cap');
+  function closeLb(){lb.classList.remove('on');}
+  function openLb(img){
+    lbi.src=img.currentSrc||img.src; lbi.alt=img.alt||'';
+    var fig=img.closest('figure'), cap=fig?fig.querySelector('figcaption'):null;
+    lbc.innerHTML=cap?cap.innerHTML:'';
+    lb.classList.add('on');
+  }
+  document.querySelectorAll('#stage .imgframe img').forEach(function(img){
+    img.setAttribute('tabindex','0'); img.setAttribute('role','button');
+    img.setAttribute('aria-label','Увеличить изображение: '+(img.alt||''));
+    img.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openLb(img);});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(img);}});
+  });
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lbx'))closeLb();});
+  var info=document.getElementById('l7-info'), it=document.getElementById('l7-info-t'), ib=document.getElementById('l7-info-b');
+  function closeInfo(){info.classList.remove('on');}
+  document.querySelectorAll('#stage svg [data-info]').forEach(function(el){
+    el.addEventListener('click',function(e){
+      e.stopPropagation();
+      it.textContent=el.getAttribute('data-info-title')||'Расшифровка';
+      ib.textContent=el.getAttribute('data-info');
+      info.classList.add('on');
+    });
+  });
+  info.addEventListener('click',function(e){if(e.target===info||e.target.classList.contains('info-x'))closeInfo();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLb();closeInfo();}},true);
+})();
+</script>
+</body>
+</html>

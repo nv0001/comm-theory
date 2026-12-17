@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Вопросы к экзамену по курсу «Общая теория коммуникации» — 20 вопросов по семи лекциям.">
+<title>Вопросы к экзамену — Общая теория коммуникации</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+:root{
+  --paper:#F4EFE2; --paper-2:#EDE6D3; --card:#FBF8EF; --card-solid:#FFFDF5;
+  --ink:#16140F; --ink-2:#3A362C; --muted:#6B6455;
+  --yellow:#FFE500; --red:#FF3A22; --red-deep:#C8260F; --blue:#1E3BFF; --mint:#00D99A;
+  --grid:rgba(30,59,255,.07); --margin:rgba(255,58,34,.4); --shadow:6px 6px 0 rgba(22,20,15,.14);
+  --f-disp:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100%;background:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),var(--paper);background-size:48px 48px;font-family:var(--f-body);color:var(--ink);-webkit-tap-highlight-color:transparent}
+body::after{content:"";position:fixed;left:56px;top:0;bottom:0;width:2px;background:var(--margin);pointer-events:none;z-index:3}
+.wrap{max-width:1040px;margin:0 auto;padding:36px 56px 70px 96px;position:relative;z-index:4}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:28px}
+.back{font:700 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:2px solid var(--ink);background:var(--card-solid);padding:9px 12px;box-shadow:3px 3px 0 rgba(22,20,15,.15)}
+.back:hover{background:var(--yellow)}
+.tag{font:700 11px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--card-solid);padding:8px 10px}
+.kicker{font:700 12px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0 0 10px;display:flex;align-items:center;gap:9px}
+.kicker::before{content:"";width:24px;height:7px;background:var(--red);display:inline-block;transform:rotate(-1.5deg)}
+h1{font:900 clamp(30px,5vw,50px)/1 var(--f-disp);text-transform:uppercase;margin:0 0 12px;letter-spacing:-.01em}
+.lead{font:500 16px/1.55 var(--f-body);color:var(--ink-2);max-width:760px;margin:0 0 24px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:q}
+.list li{display:flex;gap:16px;align-items:flex-start;background:var(--card-solid);border:3px solid var(--ink);box-shadow:var(--shadow);padding:15px 18px}
+.qnum{flex:0 0 auto;font:900 22px/1 var(--f-disp);background:var(--yellow);border:2px solid var(--ink);min-width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.list p{margin:3px 0 0;font:600 15.5px/1.45 var(--f-body);color:var(--ink-2)}
+.note{margin-top:22px;border:2px dashed var(--ink);background:var(--card);padding:12px 15px;font:600 13px/1.5 var(--f-body);color:var(--muted);max-width:820px}
+.print-btn{font:700 11px/1 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;border:2px solid var(--ink);background:var(--card-solid);padding:9px 12px;cursor:pointer;box-shadow:3px 3px 0 rgba(22,20,15,.15)}
+.print-btn:hover{background:var(--yellow)}
+@media (max-width:700px){
+  body::after{display:none}
+  .wrap{padding:22px 18px 50px}
+  .list li{padding:13px 12px;gap:11px}
+  .qnum{min-width:34px;height:34px;font-size:18px}
+  .list p{font-size:14.5px}
+}
+@media print{
+  body{background:#fff!important}
+  body::after,.top,.print-btn{display:none!important}
+  .wrap{max-width:none;padding:0}
+  h1{font-size:24px}
+  .list li{box-shadow:none;break-inside:avoid;border:1px solid #444;padding:8px 10px;margin-bottom:6px}
+  .qnum{border:1px solid #444;background:#eee}
+  .list p{font-size:11.5px;line-height:1.35}
+  .note{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html">← Индекс курса</a>
+    <div class="tag">20 вопросов · ЛК1–ЛК7</div>
+  </div>
+  <div class="kicker">Общая теория коммуникации · экзамен</div>
+  <h1>Вопросы к экзамену</h1>
+  <p class="lead">Список из 20 вопросов по семи лекциям: от сущности коммуникации и формулы Лассуэлла до массовой коммуникации, четырёх форм и интернета как новой коммуникативной эпохи.</p>
+  <ol class="list">
+      <li><span class="qnum">1</span><p>Коммуникация как процесс и как система. Восемь подходов к изучению коммуникации; разграничение коммуникации и информации.</p></li>
+      <li><span class="qnum">2</span><p>Формула Лассуэлла: восемь вопросов и четыре дополнения (контекст, код, обратная связь, референт). Стадии коммуникативного процесса и барьеры на каждой стадии.</p></li>
+      <li><span class="qnum">3</span><p>Классификация коммуникации по шести основаниям: природа коммуницирующих систем, число участников, направление потока, код, канал и средство, степень опосредованности.</p></li>
+      <li><span class="qnum">4</span><p>Массовая коммуникация: определение и пять дифференциальных признаков. Отличие массовой коммуникации от межличностной и групповой; соотношение массовой информации и массовой коммуникации. Система массовой коммуникации, массовая аудитория и обратная связь; массовое сознание и массовая культура.</p></li>
+      <li><span class="qnum">5</span><p>Функции и дисфункции массовой коммуникации. Классические модели массовой коммуникации и четыре поколения теорий эффектов, включая алгоритмическую медиацию, инфодемию и постправду.</p></li>
+      <li><span class="qnum">6</span><p>Журналистика как форма массовой коммуникации: три ипостаси, исторические предпосылки возникновения, четыре компонента системы СМИ.</p></li>
+      <li><span class="qnum">7</span><p>Журналистская информация: критерии небанальности, актуальности и новизны, дополнительные признаки. Массовая и журналистская информация; активность аудитории и сегментация.</p></li>
+      <li><span class="qnum">8</span><p>Функции журналистики, «четвёртая власть», ответственность и этические кодексы. Границы журналистики с PR, рекламой и пропагандой; каналы и жанровая система в цифровую эпоху.</p></li>
+      <li><span class="qnum">9</span><p>PR как форма массовой коммуникации: определение, субъект и объект, стейкхолдеры, двусторонняя коммуникация, репутация и имидж. История PR от пресс-агентов до Айви Ли и Декларации принципов 1906 года.</p></li>
+      <li><span class="qnum">10</span><p>PR и журналистика: общее и различия. Принципы PR, media relations и форматы взаимодействия с прессой. Технология PR-кампании: цикл RACE, кризисные коммуникации и оценка эффективности.</p></li>
+      <li><span class="qnum">11</span><p>Реклама как форма массовой коммуникации: юридическое, маркетинговое и коммуникативное определения; граница между рекламой и информацией; место рекламы в маркетинг-миксе.</p></li>
+      <li><span class="qnum">12</span><p>История рекламы: протореклама, античность, печать и первые рекламные агентства, российская реклама конца XIX — начала XX века, реклама в XX веке.</p></li>
+      <li><span class="qnum">13</span><p>Функции и парадигмы рекламы. Технология рекламной кампании: целевая группа, позиционирование, УТП и УСВ, воронка коммуникации. Медиаэкономика рекламы: двойной рынок, программатик, метрики и регулирование.</p></li>
+      <li><span class="qnum">14</span><p>Пропаганда: классические определения, семь признаков, отличие от убеждения. Виды пропаганды: по цели, по прозрачности источника, агитация и пропаганда, типология Эллюля.</p></li>
+      <li><span class="qnum">15</span><p>Четыре формы массовой коммуникации — журналистика, PR, реклама и пропаганда: сравнительный анализ по целям, источникам, методам, этике и ответственности. Этические границы и проблема «пропаганды во благо».</p></li>
+      <li><span class="qnum">16</span><p>Технология пропаганды: семь классических приёмов Института анализа пропаганды и современные техники; алгоритм пропагандистской кампании; защита от пропаганды.</p></li>
+      <li><span class="qnum">17</span><p>Интернет, веб и платформа: разграничение понятий. Изменение коммуникационной модели: пять сдвигов, формула Лассуэлла в интернет-версии, коммуникативные свойства интернета — обратная связь, одномоментность и глобальность, интерактивность и мультимедийность.</p></li>
+      <li><span class="qnum">18</span><p>История интернета: распределённая сеть Бэрана, пакетная коммутация, ARPANET, TCP/IP, NSFNET и коммерциализация; интернет в России (РЕЛКОМ, .su, .ru); альтернативные сети Minitel и ФИДО.</p></li>
+      <li><span class="qnum">19</span><p>Этапы Web 1.0–3.0: односторонний веб, техноромантика и крах доткомов, Web 2.0 и гражданские медиа, социальные сети и мобильный интернет.</p></li>
+      <li><span class="qnum">20</span><p>Web 4.0: 5G, интернет вещей, нейросети; экономика и риски. Массовая коммуникация 2.0; технологические кризисы интернета, сегментация и цифровой суверенитет; изменения для журналистики, рекламы и PR.</p></li>
+  </ol>
+  <p class="note">Третий вопрос на экзамене — защита рабочей тетради «Коммуникационный практикум»: студент выбирает один из четырёх маршрутов, заполняет тетрадь за 2–3 дня и защищает её по трём-пяти тезисам.</p>
+  <button class="print-btn" type="button" onclick="window.print()">Печать / PDF</button>
+</div>
+</body>
+</html>

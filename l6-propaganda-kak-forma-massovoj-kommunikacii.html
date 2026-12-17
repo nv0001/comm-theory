@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЛК6 · Пропаганда как форма массовой коммуникации</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/ui.css">
+<style>
+  .chips{margin-top:20px}
+  .sub{font:600 20px/1.45 var(--font-t);color:var(--ink-2);max-width:940px}
+  .statrow{grid-template-columns:repeat(6,1fr)}
+  .stat{font-size:44px}
+  .ic{font:700 30px/1 var(--font-m);display:block;margin-bottom:10px}
+  .term .d{display:block;margin-top:6px}
+  .imgframe img{height:auto;max-height:500px;object-fit:contain;background:var(--paper-2)}
+  .imgframe figcaption{font-size:13px}
+  .vstab td.k{white-space:nowrap}
+  .vstab tr td.bad{background:#FBE9E6!important}
+  .vstab tr td.win{background:#E7F0E4!important}
+  .flip{min-height:238px}
+  .flip-in{min-height:238px}
+  .face.back{overflow:auto}
+  .face.back .a{font:400 13px/1.35 var(--font-t)}
+  .formula{border:3px solid var(--ink);background:var(--yellow);box-shadow:var(--shadow);padding:20px 26px;font:700 26px/1.3 var(--font-m);text-align:center}
+  .formula small{display:block;font:600 15px/1.4 var(--font-m);color:var(--muted);margin-top:8px}
+
+/* === fixes: вёрстка и читаемость === */
+.content{display:flex;flex-direction:column;}
+.diagram{position:relative!important;inset:auto!important;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;}
+.diagram svg{width:100%;height:100%;max-height:100%;}
+.imgframe img{height:auto!important;max-height:360px!important;width:100%;object-fit:contain;background:var(--paper-2);}
+.cols.c4,.cards.g4{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
+.cols.c4 .card h4,.cards.g4 .card h4{font-size:17px;overflow-wrap:anywhere;}
+.cols.c4 .card,.cards.g4 .card{padding:16px;}
+.chips .chip{color:var(--ink);}
+.chips .chip.red,.chips .chip.blue{color:#FFFDF5;}
+.frame .dots,.frame .num{display:none!important;}
+/* === панель управления === */
+#deckctl{position:fixed;right:24px;bottom:18px;z-index:46;display:flex;align-items:center;gap:8px;
+  background:var(--card-solid);border:3px solid var(--ink);box-shadow:var(--shadow);padding:8px 10px;}
+#deckctl button{width:34px;height:34px;border:2px solid var(--ink);background:var(--card-solid);color:var(--ink);
+  font:700 16px/1 var(--font-m);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}
+#deckctl button:hover{background:var(--yellow);}
+#deckctl .track{width:110px;height:10px;border:2px solid var(--ink);background:var(--paper-2);position:relative;display:inline-block;}
+#deckctl .fill{position:absolute;left:0;top:0;bottom:0;background:var(--red);width:0;}
+#deckctl .cnt{font:700 13px/1 var(--font-m);color:var(--ink);min-width:64px;text-align:center;}
+#deckctl .sep{width:2px;height:26px;background:var(--ink);opacity:.25;}
+#deckhelp{position:fixed;right:24px;bottom:74px;z-index:47;display:none;background:var(--card-solid);
+  border:3px solid var(--ink);box-shadow:var(--shadow);padding:14px 16px;font:600 13px/1.7 var(--font-m);color:var(--ink);max-width:300px;}
+#deckhelp b{color:var(--red-deep);}
+html.mobile-flow #deckctl,html.mobile-flow #deckhelp{display:none;}
+
+/* === fixes round 2: SVG-шрифт, заголовки c4, контраст карточек === */
+.diagram svg text{font-family:'Manrope',sans-serif!important;}
+.cols.c4 .card h4,.cards.g4 .card h4{font-size:15px;overflow-wrap:normal;word-break:normal;}
+.card.blue p,.card.red p,.card.blue li,.card.red li,.card.blue .src,.card.red .src{color:#FFFDF5;}
+
+/* === fixes round 3: кегль SVG в плотных схемах === */
+section[data-title="Семь приёмов IPA"] .diagram svg text{font-size:12.5px;}
+section[data-title="УСВ + боль = УТП"] .diagram svg text{font-size:13px;}
+
+/* ===== vertical-fit: compact slides ===== */
+section.slide.compact h2{font-size:38px;margin:6px 0 12px;}
+section.slide.compact .kicker{font-size:14px;}
+section.slide.compact .bigq{font-size:24px!important;line-height:1.22;margin:6px 0 0;}
+section.slide.compact .content p{font-size:16px;margin:0 0 8px;}
+section.slide.compact .biglist li{padding:7px 0 7px 60px;font-size:16.5px;line-height:1.4;}
+section.slide.compact .biglist li::before{top:6px;font-size:20px;}
+section.slide.compact .imgframe img{max-height:280px!important;}
+section.slide.compact .imgframe figcaption{font-size:12.5px;}
+section.slide.compact .card p{font-size:15.5px;}
+section.slide.compact .card h4{font-size:18px;}
+section.slide.compact .biglist.refs{column-count:2;column-gap:40px;}
+section.slide.compact .biglist.refs li{padding:6px 0 6px 50px;font-size:15px;line-height:1.38;break-inside:avoid;}
+section.slide.compact .biglist.refs li::before{top:5px;font-size:17px;}
+
+</style>
+</head>
+<body>
+
+<div id="viewport"><div id="stage" class="notebook">
+
+<!-- ═══════════ ВВЕДЕНИЕ ═══════════ -->
+
+<section class="slide s-title" data-title="Титул">
+      <div class="kicker">Лекция 06 · Общая теория коммуникации · 1 курс магистратуры</div>
+    <h2>Пропаганда как форма<br>массовой коммуникации</h2>
+<div class="content">
+    <p class="sub">От конгрегации распространения веры до инженерии согласия: как влияние обходится без нравственных ограничений — и почему это работает.</p>
+    <div class="chips">
+      <span class="chip red">180 минут</span>
+      <span class="chip">44 слайда</span>
+      <span class="chip">28 карточек к экзамену</span>
+      <span class="chip">заметки — S</span>
+      <span class="chip">обзор — O</span>
+    </div>
+</div>
+</section>
+
+<section class="slide" data-title="Сквозной вопрос">
+      <div class="kicker">Сквозной вопрос лекции</div>
+<div class="content">
+    <div class="bigq">«Может ли влияние быть честным — и где граница между убеждением и манипуляцией?»</div>
+    <p class="sub">Пропаганда решает те же задачи, что журналистика, PR и реклама: меняет установки и поведение масс. Но делает это другими инструментами — и снимает этические ограничения. Разберём, где именно проходит граница.</p>
+  </div>
+<aside class="notes">Лекция опирается на ЛК3–ЛК5: формы массовой коммуникации уже разведены, теперь смотрим на самую беспринципную из них. Держите вопрос на доске; ответ — в финале.</aside>
+</section>
+
+<section class="slide" data-title="Лекция в числах">
+      <div class="kicker">Ориентиры</div>
+    <h2>Лекция в числах</h2>
+<div class="content">
+    <div class="statrow">
+      <div class="statbox"><div class="stat" data-count="1622" style="color:var(--red-deep)">0</div><span class="lbl">Congregatio de Propaganda Fide</span></div>
+      <div class="statbox"><div class="stat" data-count="1927">0</div><span class="lbl">Лассуэлл: пропаганда становится наукой</span></div>
+      <div class="statbox"><div class="stat" data-count="1939" style="color:var(--blue)">0</div><span class="lbl">IPA: семь приёмов пропаганды</span></div>
+      <div class="statbox"><div class="stat" data-count="7" style="color:#2F5D3A">0</div><span class="lbl">классических приёмов IPA</span></div>
+      <div class="statbox"><div class="stat" data-count="4">0</div><span class="lbl">формы МК для сравнения</span></div>
+      <div class="statbox"><div class="stat" data-count="28" style="color:var(--red-deep)">0</div><span class="lbl">карточки к экзамену</span></div>
+    </div>
+</div>
+</section>
+
+<section class="slide" data-title="Карта лекции">
+      <div class="kicker">Маршрут · 5 актов</div>
+    <h2>Карта лекции</h2>
+<div class="content">
+    <ol class="biglist">
+      <li><b>Что такое пропаганда.</b> Этимология, определения, признаки, отличие от убеждения.</li>
+      <li><b>Виды пропаганды.</b> История, цели, белая/серая/чёрная, агитация, типология Эллюля.</li>
+      <li><b>Разведение форм МК.</b> Журналистика, PR, реклама, пропаганда: задачи, инструменты, этика.</li>
+      <li><b>Пропаганда в обществе.</b> Может ли она быть во благо; тёмная сторона; защита.</li>
+      <li><b>Технология.</b> Семь приёмов IPA, современные техники, алгоритм кампании.</li>
+    </ol>
+</div>
+</section>
+
+<!-- ═══════════ АКТ 1 ═══════════ -->
+
+<section class="slide s-section" data-num="01" data-title="Акт 1 · Что такое пропаганда">
+      <h2>Что такое пропаганда</h2>
+<div class="content">
+    <p class="sub">Слово, которому четыре века: от миссии до манипуляции.</p>
+</div>
+</section>
+
+<section class="slide compact" data-title="Этимология: 1622">
+      <div class="kicker">Латинское propagare — «распространять, размножать»</div>
+    <h2>Сначала это было доброе слово</h2>
+<div class="content">
+    <div class="cols c2" style="align-items:start">
+      <figure class="imgframe">
+        <img src="assets/img/l6-01-gregoryxv.jpg" alt="Портрет папы Григория XV">
+        <figcaption><b>Гверчино. Портрет папы Григория XV</b>, ок. 1622–1623 (музей Гетти). Источник: Wikimedia Commons, public domain.</figcaption>
+      </figure>
+      <figure class="imgframe">
+        <img src="assets/img/l6-02-propagandafide.jpg" alt="Палаццо ди Пропаганда Фиде, Рим">
+        <figcaption><b>Палаццо ди Пропаганда Фиде</b>, Рим: фасад Бернини на Piazza di Spagna, надпись COLLEGIVM VRBANVM DE PROPAGANDA FIDE. Источник: Wikimedia Commons, CC BY-SA 4.0.</figcaption>
+      </figure>
+    </div>
+    <p style="font:600 18px/1.45 Manrope,sans-serif;color:#2A271F;margin-top:14px"><b>22 июня 1622</b> папа Григорий XV буллой «Inscrutabili Divinae Providentiae» учреждает Congregatio de Propaganda Fide — конгрегацию распространения веры: миссии в новых землях и работа с протестантами. Слово означало «распространение учения» и не несло негатива. Отрицательный смысл закрепился в XX веке — с ростом массовых политических кампаний.</p>
+  </div>
+<aside class="notes">У Почепцова встречается иная датировка учреждения конгрегации; в лекции используем проверенную — 1622. Обратите внимание: институт, давший слово пропаганде, существует до сих пор (ныне — дикастерия по евангелизации).</aside>
+</section>
+
+<section class="slide" data-title="Определения">
+      <div class="kicker">Три классических определения</div>
+    <h2>Что называют пропагандой</h2>
+<div class="content">
+    <div class="quote">
+      «Пропаганда — это управление коллективными установками посредством манипуляции значимыми символами».
+      <span class="src">Гарольд Лассуэлл, «Propaganda Technique in the World War», 1927</span>
+    </div>
+    <div class="cols c2" style="margin-top:18px">
+      <div class="card blue"><span class="ic">◈</span><h4>Жак Эллюль (1962)</h4><p>Совокупность методов, которыми организованная группа добивается активного или пассивного участия масс индивидов, психологически объединённых манипуляцией и интегрированных в организацию. Пропаганда — не только политика, но и среда.</p></div>
+      <div class="card yellow"><span class="ic">✎</span><h4>Institute for Propaganda Analysis (1937)</h4><p>Выражение мнения или действия, преднамеренно рассчитанное на то, чтобы повлиять на мнения и действия других людей в заранее заданных целях. Акцент — на преднамеренности и скрытой цели.</p></div>
+    </div>
+  </div>
+<aside class="notes">Общее у определений: преднамеренность, массовость, символы, интерес пропагандиста. Разница: Лассуэлл видит технику, Эллюль — социальную среду, IPA — этическую проблему.</aside>
+</section>
+
+<section class="slide" data-title="Признаки пропаганды">
+      <div class="kicker">Чек-лист</div>
+    <h2>Семь признаков пропаганды</h2>
+<div class="content">
+    <ol class="biglist">
+      <li><b>Системность.</b> Не единичное сообщение, а спланированная кампания с целью и бюджетом.</li>
+      <li><b>Массовость.</b> Адресат — неопределённый круг лиц, «масса», а не конкретный человек.</li>
+      <li><b>Интерес пропагандиста.</b> Цель — установки и поведение, выгодные заказчику, а не адресату.</li>
+      <li><b>Односторонность.</b> Факты отбираются: своё подсвечивается, чужое замалчивается.</li>
+      <li><b>Эмоционализация и упрощение.</b> Сложное сводится к лозунгу, образу врага, бинарной картине.</li>
+      <li><b>Скрытость цели или источника.</b> Истинный заказчик и мотив часто маскируются.</li>
+      <li><b>Аудитория — средство.</b> Человек не субъект диалога, а материал мобилизации.</li>
+    </ol>
+</div>
+</section>
+
+<section class="slide" data-title="Пропаганда и убеждение">
+      <div class="kicker">Граница понятия</div>
+    <h2>Пропаганда ≠ убеждение</h2>
+<div class="content">
+    <table class="vstab">
+      <tr><th>Критерий</th><th>Убеждение</th><th>Пропаганда</th></tr>
+      <tr><td class="k">Цель</td><td>взаимопонимание, обоснованное согласие</td><td class="bad">мобилизация в интересах пропагандиста</td></tr>
+      <tr><td class="k">Факты</td><td>полная картина, включая контраргументы</td><td class="bad">односторонний отбор, умолчание</td></tr>
+      <tr><td class="k">Источник</td><td>открыт и идентифицируем</td><td class="bad">часто скрыт или подменён</td></tr>
+      <tr><td class="k">Аудитория</td><td>субъект: может возразить и отказаться</td><td class="bad">объект: средство достижения цели</td></tr>
+      <tr><td class="k">Этика</td><td>уважение автономии адресата</td><td class="bad">цель оправдывает средства</td></tr>
+      <tr><td class="k">Обратная связь</td><td>диалог, корректировка позиции</td><td class="bad">подавление альтернатив</td></tr>
+    </table>
+  </div>
+<aside class="notes">Это нормативная рамка курса. В реальности границы размыты: социальная реклама и политическая агитация стоят между убеждением и пропагандой — разберём в акте 4.</aside>
+</section>
+
+<section class="slide" data-title="Анатомия пропаганды">
+      <div class="kicker">Формула Лассуэлла · пропагандистская версия</div>
+    <h2>Анатомия пропагандистского сообщения</h2>
+<div class="content">
+    <div class="diagram"><svg viewBox="0 0 1100 260" role="img" aria-label="Кто говорит что по какому каналу кому с каким эффектом — пропаганда">
+      <g stroke="#16140F" stroke-width="3" fill="#FFFDF5">
+        <rect x="15" y="50" width="185" height="90" fill="#FBE9E6"/>
+        <rect x="235" y="50" width="185" height="90" fill="#FBF3D2"/>
+        <rect x="455" y="50" width="185" height="90" fill="#E5EDF3"/>
+        <rect x="675" y="50" width="185" height="90" fill="#E7F0E4"/>
+        <rect x="895" y="50" width="190" height="90" fill="#FBE9E6"/>
+      </g>
+      <g class="draw" stroke="#C42B1C" stroke-width="4" fill="none">
+        <path d="M200 95 h30 m-10 -8 l10 8 l-10 8"/>
+        <path d="M420 95 h30 m-10 -8 l10 8 l-10 8"/>
+        <path d="M640 95 h30 m-10 -8 l10 8 l-10 8"/>
+        <path d="M860 95 h30 m-10 -8 l10 8 l-10 8"/>
+      </g>
+      <g fill="#16140F" font-size="22" font-weight="700" text-anchor="middle">
+        <text style="font-size:22px;font-weight:700;fill:#16140F;" x="107" y="102">КТО</text>
+        <text style="font-size:22px;font-weight:700;fill:#16140F;" x="327" y="102">ЧТО</text>
+        <text style="font-size:22px;font-weight:700;fill:#16140F;" x="547" y="102">КАК</text>
+        <text style="font-size:22px;font-weight:700;fill:#16140F;" x="767" y="102">КОМУ</text>
+        <text style="font-size:22px;font-weight:700;fill:#16140F;" x="990" y="102">ЭФФЕКТ</text>
+      </g>
+      <g fill="#5C574B" font-size="15" font-weight="600" text-anchor="middle">
+        <text style="font-size:15px;font-weight:600;fill:#5C574B;" x="107" y="172">часто скрытый</text>
+        <text style="font-size:15px;font-weight:600;fill:#5C574B;" x="107" y="192">заказчик</text>
+        <text style="font-size:15px;font-weight:600;fill:#5C574B;" x="327" y="172">символы, лозунги,</text>
+        <text style="font-size:15px;font-weight:600;fill:#5C574B;" x="327" y="192">образ врага</text>
+        <text style="font-size:15px;font-weight:600;fill:#5C574B;" x="547" y="172">монопольный</text>
+        <text style="font-size:15px;font-weight:600;fill:#5C574B;" x="547" y="192">канал</text>
+        <text style="font-size:15px;font-weight:600;fill:#5C574B;" x="767" y="172">масса</text>
+        <text style="font-size:15px;font-weight:600;fill:#5C574B;" x="767" y="192">как средство</text>
+        <text style="font-size:15px;font-weight:600;fill:#5C574B;" x="990" y="172">мобилизация</text>
+        <text style="font-size:15px;font-weight:600;fill:#5C574B;" x="990" y="192">и согласие</text>
+      </g>
+    </svg></div>
+    <p style="font:600 17px/1.45 Manrope,sans-serif;color:#5C574B;margin-top:12px">Сравните с рекламной анатомией из ЛК5: структура та же, но источник скрыт, канал монополизирован, а аудитория — не потребитель, а материал.</p>
+</div>
+</section>
+
+<section class="slide" data-title="Карточки · акт 1">
+      <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+    <h2>Акт 1 · проверь себя</h2>
+<div class="content">
+    <div class="flipgrid g2">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Пропаганда</div><span class="hint">определение курса</span></div>
+        <div class="face back"><div class="a">Систематическое массовое воздействие символами для формирования установок и поведения в интересах пропагандиста: односторонний отбор фактов, эмоционализация, скрытость цели, аудитория как средство. Лассуэлл: «управление коллективными установками посредством манипуляции значимыми символами».</div><span class="src">Лассуэлл, 1927; Эллюль, 1962</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Propaganda Fide</div><span class="hint">1622</span></div>
+        <div class="face back"><div class="a">22 июня 1622 Григорий XV буллой «Inscrutabili Divinae Providentiae» учреждает Congregatio de Propaganda Fide — конгрегацию распространения веры. Лат. propagare — «распространять». Слово изначально нейтрально; негативный смысл закрепился в XX веке с ростом массовых политических кампаний.</div><span class="src">булла 1622; Почепцов</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Лассуэлл</div><span class="hint">1927</span></div>
+        <div class="face back"><div class="a">Гарольд Лассуэлл, «Propaganda Technique in the World War» (1927): первое систематическое исследование пропаганды как техники управления символами. Ему же принадлежит формула коммуникации «кто — что — по какому каналу — кому — с каким эффектом» (1948).</div><span class="src">Lasswell, 1927, 1948</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Эллюль</div><span class="hint">1962</span></div>
+        <div class="face back"><div class="a">Жак Эллюль, «Propagandes» (1962): пропаганда — не только политическая агитация, но и социологическая среда интеграции. Индивид нуждается в пропаганде для участия и оправдания действий; чем больше человек потребляет информации, тем уязвимее.</div><span class="src">Ellul, Propaganda, 1962/1965</span></div>
+      </div></div>
+    </div>
+</div>
+</section>
+
+<!-- ═══════════ АКТ 2 ═══════════ -->
+
+<section class="slide s-section" data-num="02" data-title="Акт 2 · Виды пропаганды">
+      <h2>Виды пропаганды</h2>
+<div class="content">
+    <p class="sub">Четыре века практики: от миссионерских листовок до алгоритмических лент.</p>
+</div>
+</section>
+
+<section class="slide" data-title="История: вехи">
+  <div class="kicker">Хронология · СССР и США, до 1960-х</div>
+  <h2>Вехи пропаганды</h2>
+  <div class="content">
+    <ol class="biglist" style="font-size:20px">
+      <li><b>1622</b> — Congregatio de Propaganda Fide: происхождение термина, нейтральное «распространение учения».</li>
+      <li><b>1919–1939</b> — СССР: ликбез и агитпоезда — массовая гражданская кампания грамотности.</li>
+      <li><b>1923–1925</b> — СССР: Моссельпром, Маяковский и Родченко — государственная коммерческая реклама.</li>
+      <li><b>1927</b> — Лассуэлл (США): пропаганда становится объектом научного анализа.</li>
+      <li><b>1928</b> — Бернейс (США): книга «Propaganda», инженерия согласия.</li>
+      <li><b>1937–1942</b> — Institute for Propaganda Analysis (США): семь приёмов, обучение распознаванию в прессе и на радио.</li>
+    </ol>
+  </div>
+  <aside class="notes">Хронология нарочно ограничена гражданскими кампаниями СССР и США до 1960-х. IPA вырос из общественного запроса на медиаграмотность: после раскрытия методов пропаганды 1920–30-х американцы хотели учиться распознавать приёмы.</aside>
+</section>
+
+<section class="slide" data-title="По целям">
+      <div class="kicker">Классификация по цели</div>
+    <h2>Что продвигает пропаганда</h2>
+<div class="content">
+    <div class="termgrid">
+      <div class="term"><div class="t">Политическая</div><div class="d">Удержание и захват власти, легитимация режима, электоральная мобилизация.</div></div>
+      <div class="term"><div class="t">Идеологическая</div><div class="d">Внедрение картины мира: классовая, национальная, религиозная доктрина как «естественная».</div></div>
+      <div class="term"><div class="t">Религиозная</div><div class="d">Распространение веры, миссионерство, конфессиональная полемика (исторически первый вид).</div></div>
+      <div class="term"><div class="t">Социальная</div><div class="d">Поведенческие кампании: гигиена, безопасность, демография. Граничит с социальной рекламой.</div></div>
+      <div class="term"><div class="t">Коммерческая (пограничная)</div><div class="d">Реклама и PR заимствуют приёмы пропаганды; граница — прозрачность мотива и ограничения (акт 3).</div></div>
+    </div>
+</div>
+</section>
+
+<section class="slide" data-title="Белая, серая, чёрная">
+      <div class="kicker">По прозрачности источника</div>
+    <h2>Белая, серая, чёрная пропаганда</h2>
+<div class="content">
+    <div class="cols c3">
+      <div class="card mint"><span class="ic">○</span><h4>Белая</h4><p>Источник открыт и идентифицируем: официальные СМИ, государственные заявления, подписанные листовки. Содержание может быть односторонним, но авторство не скрывается.</p></div>
+      <div class="card yellow"><span class="ic">◐</span><h4>Серая</h4><p>Источник скрыт или размыт: «независимые эксперты», подставные общественные организации, анонимные каналы. Аудитория не знает, кто говорит.</p></div>
+      <div class="card red"><span class="ic">●</span><h4>Чёрная</h4><p>Ложная атрибуция: сообщение выдаётся за голос противника. Поддельные «вражеские» радиостанции, фальшивые листовки от имени чужой армии.</p></div>
+    </div>
+    <p style="font:600 17px/1.45 Manrope,sans-serif;color:#5C574B;margin-top:16px">Классификация восходит к практике британского Political Warfare Executive во Второй мировой. Чем темнее пропаганда, тем выше роль обмана об источнике — и тем труднее защита.</p>
+</div>
+</section>
+
+<section class="slide" data-title="Агитация и пропаганда">
+      <div class="kicker">Различение Плеханова</div>
+    <h2>Агитация и пропаганда: одна идея или много</h2>
+<div class="content">
+    <div class="quote">
+      «Пропагандист даёт много идей одному или нескольким лицам, агитатор даёт одну или несколько идей массе лиц».
+      <span class="src">Г. В. Плеханов, «К вопросу о развитии монистического взгляда на историю» (1895) — формула, закрепившаяся в отечественной традиции</span>
+    </div>
+    <div class="cols c2" style="margin-top:18px">
+      <div class="card blue"><span class="ic">▤</span><h4>Пропаганда (в узком смысле)</h4><p>Развёрнутое объяснение учения: тексты, лекции, кружки. Адресат — подготовленные немногие; цель — глубокое усвоение системы идей.</p></div>
+      <div class="card red"><span class="ic">⚑</span><h4>Агитация</h4><p>Один яркий лозунг, образ, повод: плакат, листовка, лозунг. Адресат — масса; цель — немедленное действие. «Нигде кроме, как в Моссельпроме» — агитация по форме.</p></div>
+    </div>
+  </div>
+<aside class="notes">В западной традиции propaganda покрывает оба явления; в отечественной агитация и пропаганда — парные понятия. На экзамене уточняйте, в какой традиции отвечаете.</aside>
+</section>
+
+<section class="slide" data-title="Типология Эллюля">
+      <div class="kicker">Жак Эллюль · три пары</div>
+    <h2>Типология Эллюля</h2>
+<div class="content">
+    <div class="termgrid">
+      <div class="term"><div class="t">Политическая</div><div class="d">Осознанная техника правительства или партии: министерства, кампании, цензура.</div></div>
+      <div class="term"><div class="t">Социологическая</div><div class="d">Невидимая среда: образ жизни, нормы «успеха», реклама потребления. Работает без приказа и без министерства.</div></div>
+      <div class="term"><div class="t">Агитационная</div><div class="d">Мобилизует на действие: кампания, движение, лозунг. Видима, эмоциональна, нацелена на немедленный отклик.</div></div>
+      <div class="term"><div class="t">Интеграционная</div><div class="d">Удерживает в порядке: лояльность, конформизм, «нормальность». Долгая, тихая, стабилизирующая.</div></div>
+      <div class="term"><div class="t">Вертикальная</div><div class="d">Сверху вниз: лидер → масса, медиа → пассивный получатель. Классическая модель.</div></div>
+      <div class="term"><div class="t">Горизонтальная</div><div class="d">Внутри группы: равные убеждают равных, соцсети, «свои». Эллюль считал её более глубокой и трудноуловимой.</div></div>
+    </div>
+  </div>
+<aside class="notes">Социологическая пропаганда — ключ Эллюля: реклама и массовая культура делают то, что раньше делало министерство, только незаметно. Это мост к акту 3.</aside>
+</section>
+
+<section class="slide" data-title="Карточки · акт 2">
+      <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+    <h2>Акт 2 · проверь себя</h2>
+<div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Белая пропаганда</div><span class="hint">источник открыт</span></div>
+        <div class="face back"><div class="a">Источник идентифицируем: официальные СМИ, государственные заявления, подписанные материалы. Односторонность содержания при прозрачном авторстве. Пример: плакаты ликбеза с указанием издателя (Госиздат РСФСР).</div><span class="src">классификация PWE; Почепцов</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Серая пропаганда</div><span class="hint">источник скрыт</span></div>
+        <div class="face back"><div class="a">Авторство размыто или скрыто: «независимые эксперты», подставные организации, анонимные каналы. Аудитория не знает, чьи интересы представляет сообщение. Современный аналог — астротурфинг.</div><span class="src">классификация PWE; Почепцов</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Чёрная пропаганда</div><span class="hint">ложная атрибуция</span></div>
+        <div class="face back"><div class="a">Сообщение выдаётся за голос противника: поддельные «вражеские» радиостанции, фальшивые листовки от имени чужой армии. Обман касается не только содержания, но и источника. Классика — британские операции Второй мировой.</div><span class="src">классификация PWE; Почепцов</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Агитация vs пропаганда</div><span class="hint">Плеханов</span></div>
+        <div class="face back"><div class="a">Пропагандист даёт много идей немногим (развёрнутое объяснение учения), агитатор — одну идею массам (лозунг, образ, немедленное действие). В западной традиции propaganda покрывает оба; в отечественной — парные понятия.</div><span class="src">Плеханов, 1895</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Социологическая пропаганда</div><span class="hint">Эллюль</span></div>
+        <div class="face back"><div class="a">Невидимая пропаганда среды: нормы образа жизни, «успеха», потребления, транслируемые массовой культурой и рекламой. Работает без приказа и министерства; индивид усваивает её как «естественный порядок вещей».</div><span class="src">Ellul, 1962</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Интеграционная пропаганда</div><span class="hint">Эллюль</span></div>
+        <div class="face back"><div class="a">Пропаганда удержания: лояльность, конформизм, «нормальность». В отличие от агитационной (мобилизует и разрушает старое), интеграционная — долгая, тихая, стабилизирующая. Современный человек живёт в ней постоянно.</div><span class="src">Ellul, 1962</span></div>
+      </div></div>
+    </div>
+</div>
+</section>
+<!-- ═══════════ АКТ 3 ═══════════ -->
+
+<section class="slide s-section" data-num="03" data-title="Акт 3 · Разведение форм МК">
+      <h2>Журналистика · PR · реклама · пропаганда</h2>
+<div class="content">
+    <p class="sub">Те же задачи — разные инструменты и разные ограничения. Разводим точно.</p>
+</div>
+</section>
+
+<section class="slide" data-title="Большое сравнение">
+      <div class="kicker">Четыре формы массовой коммуникации</div>
+    <h2>Сравнительная таблица</h2>
+<div class="content">
+    <table class="vstab" style="font-size:16.5px">
+      <tr><th>Критерий</th><th>Журналистика</th><th>PR</th><th>Реклама</th><th>Пропаганда</th></tr>
+      <tr><td class="k">Цель</td><td>информировать, давать картину дня</td><td>репутация и отношения организации</td><td>продажи и спрос</td><td class="bad">мобилизация установок в чужом интересе</td></tr>
+      <tr><td class="k">Источник</td><td>редакция, авторство открыто</td><td>организация, интерес декларируется</td><td>спонсор открыт, сообщение маркировано</td><td class="bad">часто скрыт или подменён</td></tr>
+      <tr><td class="k">Метод</td><td>проверка, баланс, факты</td><td>диалог, события, повестка</td><td>оплаченный креатив, таргетинг</td><td class="bad">отбор, повтор, символы, страх</td></tr>
+      <tr><td class="k">Этика</td><td>правдивость, проверка (Мюнхенская хартия, 1971)</td><td>прозрачность интересов (Афинский кодекс IPRA, 1965)</td><td>закон о рекламе, маркировка</td><td class="bad">кодекса нет: цель оправдывает средства</td></tr>
+      <tr><td class="k">Аудитория</td><td>гражданин</td><td>общественность</td><td>потребитель</td><td class="bad">средство</td></tr>
+      <tr><td class="k">Ответственность</td><td>закон о СМИ, редакционная политика</td><td>профессиональные кодексы</td><td>ФЗ-38, ФАС</td><td class="bad">нет внешней ответственности</td></tr>
+    </table>
+  </div>
+<aside class="notes">Ключевая строка — этика. Все четыре формы решают задачу влияния; различает их то, какие ограничения форма признаёт. Пропаганда — единственная, для которой ограничений нет, кроме эффективности.</aside>
+</section>
+
+<section class="slide compact" data-title="Те же задачи, другие инструменты">
+      <div class="kicker">Тезис лекции</div>
+    <h2>Задачи совпадают — ограничения нет</h2>
+<div class="content">
+    <div class="bigq">«Пропаганда решает те же задачи, что журналистика, PR и реклама, но другими инструментами — и полностью игнорирует нравственность и принципы».</div>
+    <ol class="biglist" style="margin-top:20px">
+      <li><b>Общая задача:</b> формировать установки и поведение масс. Все четыре формы работают с символами, каналами и повторением.</li>
+      <li><b>Журналистику</b> ограничивает проверка фактов и баланс; <b>PR</b> — прозрачность интереса; <b>рекламу</b> — закон и маркировка.</li>
+      <li><b>Пропаганду</b> не ограничивает ничего, кроме результата: ложь допустима, если работает; источник можно подделать; аудиторию можно дегуманизировать.</li>
+      <li><b>Следствие:</b> граница проходит не по теме и не по каналу, а по признанным ограничениям. Один и тот же плакат может быть агитацией во благо или пропагандой — решают средства и цель.</li>
+    </ol>
+</div>
+</section>
+
+<section class="slide" data-title="Этика как граница">
+      <div class="kicker">Кодексы и их отсутствие</div>
+    <h2>Этика как граница</h2>
+<div class="content">
+    <div class="cols c2">
+      <div class="card blue"><span class="ic">✎</span><h4>Журналистика</h4><p>Мюнхенская хартия (Декларация обязанностей и прав журналистов, 1971): правдивость, проверка, исправление ошибок, разграничение факта и комментария. Ограничение встроено в профессию.</p></div>
+      <div class="card mint"><span class="ic">⚖</span><h4>PR</h4><p>Афинский кодекс IPRA (1965): не выдавать частный интерес за общественный, не манипулировать скрыто, уважать право общественности на информацию. Прозрачность мотива — условие легитимности.</p></div>
+      <div class="card yellow"><span class="ic">₽</span><h4>Реклама</h4><p>ФЗ-38 «О рекламе»: недостоверная и недобросовестная реклама запрещена; в интернете — обязательная маркировка. Спонсор известен, сообщение опознаваемо.</p></div>
+      <div class="card red"><span class="ic">⚑</span><h4>Пропаганда</h4><p>Кодекса нет. Принцип: эффективность важнее правдивости, цель оправдывает средства. Именно отсутствие этических ограничений делает пропаганду пропагандой — а не тему или канал.</p></div>
+    </div>
+</div>
+</section>
+
+<section class="slide compact" data-title="Кейс: факелы свободы">
+      <div class="kicker">PR на границе с пропагандой · 1929</div>
+    <h2>«Факелы свободы» Бернейса</h2>
+<div class="content">
+    <div class="cols c2" style="align-items:start">
+      <figure class="imgframe">
+        <img src="assets/img/l4-08-torches.jpg" alt="Факелы свободы, 1929">
+        <figcaption><b>«Torches of Freedom»</b>, 1929: пасхальный парад в Нью-Йорке. Источник: Wikimedia Commons, public domain.</figcaption>
+      </figure>
+      <div>
+        <ol class="biglist" style="font-size:19px">
+          <li><b>Задача клиента:</b> American Tobacco хотела расширить рынок — снять табу на курение женщин.</li>
+          <li><b>Решение Бернейса:</b> на пасхальном параде 1929 года группа девушек по сигналу закурила Lucky Strike; сигареты объявлены «факелами свободы» — символом эмансипации.</li>
+          <li><b>Механика:</b> пресса получила «новость», а не рекламу; коммерческий интерес спрятан за символом движения.</li>
+          <li><b>Теория:</b> Бернейс, «Propaganda» (1928), «engineering of consent» — инженерия согласия: управление привычками масс через символы.</li>
+        </ol>
+        <p style="font:600 17px/1.45 Manrope,sans-serif;color:#C42B1C;margin-top:12px">Почему пограничный случай: цель коммерческая скрыта, использован символ чужого движения — приёмы пропаганды в руках PR.</p>
+      </div>
+    </div>
+  </div>
+<aside class="notes">Бернейс — племянник Фрейда; перенёс психоанализ в массовое влияние. Кейс показываем как границу: формально PR, по механике — скрытая пропаганда потребления.</aside>
+</section>
+
+<section class="slide" data-title="Кейс: Моссельпром">
+  <div class="kicker">Гражданская реклама · СССР и США, 1920-е</div>
+  <h2>Моссельпром: техника нейтральна</h2>
+  <div class="content">
+    <div class="cols c2" style="align-items:start">
+      <div class="card yellow"><span class="ic">⚒</span><h4>СССР · Моссельпром, 1923–1925</h4><p>Государственный трест пищевой промышленности. Слоганы Маяковского («Нигде кроме, как в Моссельпроме»), плакаты Родченко. Ритм, повтор, прямой адрес — приёмы агитации работают на продажу товаров.</p></div>
+      <div class="card blue"><span class="ic">◈</span><h4>США · коммерция, 1920-е</h4><p>Ivory Soap («99⅒% чистоты»), Lucky Strike, Listerine. Те же приёмы: повтор, лозунг, образ, апелляция к страху или статусу. Рынок и государство используют одинаковую форму.</p></div>
+    </div>
+    <div class="quote" style="margin-top:16px;font-size:21px">Приём сам по себе не этичен и не бесчестен — этику задают цель, правдивость и отношение к адресату.<span class="src">тезис курса · один инструмент, разные системы</span></div>
+  </div>
+  <aside class="notes">Сравниваем гражданскую коммерческую рекламу СССР и США 1920-х: техника (ритм, повтор, лозунг) идентична, различаются заказчик и ограничения. Мост к разведению форм МК в акте 3.</aside>
+</section>
+
+<section class="slide" data-title="Журналистика под давлением">
+      <div class="kicker">Когда форма МК превращается в другую</div>
+    <h2>Журналистика под давлением пропаганды</h2>
+<div class="content">
+    <ol class="biglist">
+      <li><b>Цензура и самоцензура.</b> Запреты и «списки тем» превращают редакцию в канал трансляции; проверка заменяется согласованием.</li>
+      <li><b>Военный фрейминг.</b> «Наши освобождают — противник нападает»: язык описания заранее задаёт оценку до всяких фактов.</li>
+      <li><b>Образ врага.</b> Противник подаётся как однородная масса без голосов и мотивов; дегуманизация просачивается в «новости».</li>
+      <li><b>Доступ как фильтр лояльности.</b> Embedded journalism: кто пустили на фронт, тот и рассказывает; неудобных лишают доступа.</li>
+      <li><b>Иллюзия баланса.</b> «Две стороны» дают равный вес лжи и проверенному факту — ложная нейтральность работает на пропаганду.</li>
+      <li><b>Итог:</b> форма остаётся журналистской (вывеска, жанры), но ограничения сняты — по нашему критерию это уже пропаганда.</li>
+    </ol>
+  </div>
+<aside class="notes">Связка с ЛК3–ЛК4: формы МК различаются институциональными ограничениями. Снимите ограничения — и журналистика станет пропагандой, сохранив вывеску.</aside>
+</section>
+
+<section class="slide" data-title="Карточки · акт 3">
+      <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+    <h2>Акт 3 · проверь себя</h2>
+<div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Журналистика</div><span class="hint">форма МК</span></div>
+        <div class="face back"><div class="a">Цель — информировать и давать картину дня; источник открыт; метод — проверка и баланс; аудитория — гражданин. Этика: Мюнхенская хартия 1971. Ограничения встроены в профессию; при их снятии форма превращается в пропаганду.</div><span class="src">ЛК3–ЛК4; Мюнхенская хартия</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">PR</div><span class="hint">форма МК</span></div>
+        <div class="face back"><div class="a">Цель — репутация и отношения организации с общественностью; интерес декларируется; метод — диалог, события, повестка. Этика: Афинский кодекс IPRA (1965) — прозрачность мотива. Пограничные кейсы (Бернейс) используют пропагандистские приёмы.</div><span class="src">IPRA, 1965; ЛК4</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Реклама</div><span class="hint">форма МК</span></div>
+        <div class="face back"><div class="a">Цель — продажи и спрос; спонсор открыт, сообщение маркировано; метод — оплаченный креатив и таргетинг. Ограничения: ФЗ-38, ФАС. От пропаганды отличается прозрачностью мотива и правовыми рамками (подробно — ЛК5).</div><span class="src">ФЗ-38; ЛК5</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Пропаганда</div><span class="hint">форма МК</span></div>
+        <div class="face back"><div class="a">Цель — мобилизация установок в интересах пропагандиста; источник часто скрыт; метод — отбор, повтор, символы, страх. Этического кодекса нет: цель оправдывает средства. Аудитория — средство, а не субъект. Разводит формы не тема, а признанные ограничения.</div><span class="src">Лассуэлл; Эллюль; курс</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Инженерия согласия</div><span class="hint">Бернейс</span></div>
+        <div class="face back"><div class="a">Engineering of consent (Эдвард Бернейс, «Propaganda», 1928): сознательное управление привычками и мнениями масс через символы и авторитеты. Кейс «Факелы свободы» (1929): курение женщин продвинуто как эмансипация — коммерческий интерес скрыт за символом движения.</div><span class="src">Bernays, 1928; кейс 1929</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Афинский кодекс</div><span class="hint">IPRA, 1965</span></div>
+        <div class="face back"><div class="a">Международный кодекс этики PR (IPRA, Афины, 1965): не выдавать частный интерес за общественный, не использовать скрытые манипуляции, уважать право общественности на информацию. Прозрачность мотива — условие легитимности PR; у пропаганды аналога нет.</div><span class="src">IPRA, Athens Code, 1965</span></div>
+      </div></div>
+    </div>
+</div>
+</section>
+
+<!-- ═══════════ АКТ 4 ═══════════ -->
+
+<section class="slide s-section" data-num="04" data-title="Акт 4 · Пропаганда в обществе">
+      <h2>Пропаганда в обществе</h2>
+<div class="content">
+    <p class="sub">Может ли она быть во благо — и что делать обществу, которое без неё не живёт.</p>
+</div>
+</section>
+
+<section class="slide" data-title="Может ли быть во благо">
+      <div class="kicker">Дискуссия</div>
+    <h2>Может ли пропаганда быть во благо?</h2>
+<div class="content">
+    <div class="cols c2">
+      <div class="card mint"><span class="ic">+</span><h4>Аргументы «за»</h4><p>Кампании грамотности (ликбез в СССР, 1920–30-е), гигиены и общественного здоровья спасают жизни и расширяют возможности людей. Если цель просоциальна, факты правдивы, а аудитория уважается — влияние работает на общество.</p></div>
+      <div class="card red"><span class="ic">−</span><h4>Структурная проблема</h4><p>Кто определяет «благо»? Средства формируют результат: ложь и дегуманизация разрушают доверие даже ради хорошей цели. Скользкая дорожка: сегодня «во благо», завтра — ради удержания власти. Пропаганда без ограничений не гарантирует ни цели, ни средств.</p></div>
+    </div>
+    <div class="formula" style="margin-top:20px;font-size:24px">Влияние во благо = правдивые факты + открытая цель + уважение к аудитории<small>Уберите любой элемент — и останется пропаганда, даже с доброй вывеской</small></div>
+  </div>
+<aside class="notes">Позиция курса: «пропаганда во благо» — противоречие в терминах; корректнее говорить о просоциальной агитации и социальной рекламе, которые сохраняют ограничения. Студентам предлагаем защищать обе стороны.</aside>
+</section>
+
+<section class="slide" data-title="Тёмная сторона">
+  <div class="kicker">Документированные случаи · СССР и США, до 1960-х</div>
+  <h2>Тёмная сторона: страх и ярлыки</h2>
+  <div class="content">
+    <ol class="biglist">
+      <li><b>Listerine и «галитоз» (США, 1923).</b> Реклама ввела псевдомедицинский термин «галитоз» и убедила миллионы, что неприятный запах — социальная катастрофа. Страх и выдуманная болезнь продают товар: манипуляция без правды.</li>
+      <li><b>«Вредители» (СССР, 1928–1930).</b> Кампания против «вредителей» и Шахтинское дело: ярлык «вредитель» снимает презумпцию невиновности, образ врага оправдывает репрессии. Слово заменяет доказательство.</li>
+      <li><b>Ярлыки и чёрные списки (США, 1950–1954).</b> Эпоха маккартизма: обвинение в «подрывной деятельности» без доказательств, чёрные списки Голливуда. Ярлык «свой/чужой» разрушает репутации и карьеры.</li>
+      <li><b>Универсальный механизм.</b> Навешивание ярлыков и язык вражды лишают оппонента человеческого статуса, снимают запрет на травлю и насилие. Пропаганда ненависти разрушает саму возможность коммуникации.</li>
+    </ol>
+  </div>
+  <aside class="notes">Примеры — гражданские, СССР и США до 1960-х, с документальной опорой. На семинаре обсуждаем: как ярлык заменяет аргумент и где граница между критикой и дегуманизацией.</aside>
+</section>
+
+<section class="slide" data-title="Эллюль: потребность в пропаганде">
+      <div class="kicker">Неприятный тезис</div>
+    <h2>Человек нуждается в пропаганде</h2>
+<div class="content">
+    <div class="quote">
+      «Чем больше человек образован и потребляет информации, тем более он уязвим для пропаганды — он верит, что информирован, и потому не защищён».
+      <span class="src">Жак Эллюль, «Propagandes», 1962 (пересказ тезиса)</span>
+    </div>
+    <div class="cols c2" style="margin-top:18px">
+      <div class="card blue"><span class="ic">◉</span><h4>Пропаганда как участие</h4><p>Она даёт смысл, оправдание действий и чувство принадлежности. Индивид в массовом обществе нуждается в интеграции — и пропаганда предлагает готовую идентичность.</p></div>
+      <div class="card yellow"><span class="ic">◈</span><h4>Социологическая невидимость</h4><p>Самая глубокая пропаганда не ощущается как пропаганда: нормы успеха, потребления, «нормальной жизни». Мы усваиваем её как реальность, а не как сообщение.</p></div>
+    </div>
+</div>
+</section>
+
+<section class="slide" data-title="Защита">
+      <div class="kicker">Что делает общество и человек</div>
+    <h2>Защита от пропаганды</h2>
+<div class="content">
+    <div class="termgrid">
+      <div class="term"><div class="t">Проверка источника</div><div class="d">Кто говорит? Чей интерес? Открыт ли автор? Серая и чёрная пропаганда ломаются на вопросе об источнике.</div></div>
+      <div class="term"><div class="t">Перекрёстная проверка</div><div class="d">Факт против нескольких независимых источников; фактчекинг; отделение факта от оценки и фрейма.</div></div>
+      <div class="term"><div class="t">Плюрализм источников</div><div class="d">Разные редакции, языки, страны. Монопольный канал — условие пропаганды; разнообразие — её противоядие.</div></div>
+      <div class="term"><div class="t">Распознавание приёмов</div><div class="d">Список IPA (акт 5): ярлыки, сияющие обобщения, перенос, подтасовка. Названный приём теряет силу.</div></div>
+      <div class="term"><div class="t">Пауза и анализ интересов</div><div class="d">Е. Л. Доценко: защита от манипуляции — осознание механизма, пауза перед реакцией, вопрос «кому это выгодно».</div></div>
+      <div class="term"><div class="t">Медиаграмотность как институт</div><div class="d">Образование, стандарты редакций, прозрачность алгоритмов. Защита — не только личный навык, но и устройство среды.</div></div>
+    </div>
+</div>
+</section>
+
+<section class="slide" data-title="Карточки · акт 4">
+      <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+    <h2>Акт 4 · проверь себя</h2>
+<div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">«Пропаганда во благо»</div><span class="hint">дискуссия</span></div>
+        <div class="face back"><div class="a">Аргументы за: гигиена, вакцинация, безопасность, кампании грамотности спасают жизни. Структурная проблема: кто определяет благо; средства формируют результат; скользкая дорожка. Позиция курса: влияние во благо = правдивые факты + открытая цель + уважение к аудитории; без ограничений это пропаганда.</div><span class="src">акт 4; Эллюль</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Пропаганда ненависти</div><span class="hint">hate propaganda</span></div>
+        <div class="face back"><div class="a">Пропаганда, направленная на дегуманизацию группы и оправдание травли против неё. Гражданские случаи: Listerine и «галитоз» (США, 1923), ярлык «вредитель» (СССР, 1928–1930), чёрные списки маккартизма (США, 1950–1954). Механизм — ярлык, заменяющий доказательство и снимающий запрет на травлю.</div><span class="src">акт 4; курс</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Кейс Listerine</div><span class="hint">США, 1923</span></div>
+        <div class="face back"><div class="a">Реклама Listerine ввела псевдомедицинский термин «галитоз» и убедила аудиторию, что запах тела — социальная катастрофа. Выдуманная болезнь + страх = рост продаж. Классическая манипуляция: ложная посылка, эмоциональное давление, скрытый коммерческий мотив.</div><span class="src">США, 1923; история рекламы</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Дегуманизация</div><span class="hint">механизм</span></div>
+        <div class="face back"><div class="a">Лишение противника человеческого статуса через язык («паразиты», «тараканы», «орды») и образы. Снимает моральный запрет на насилие и делает приемлемым то, что иначе неприемлемо. Универсальный механизм пропаганды ненависти — от нацистской прессы до Ruanda 1994.</div><span class="src">акт 4; литература по геноциду</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Медиаграмотность</div><span class="hint">защита</span></div>
+        <div class="face back"><div class="a">Навыки: проверка источника и интересов, перекрёстная проверка фактов, плюрализм источников, распознавание приёмов IPA, пауза перед реакцией (Доценко). Институты: образование, редакционные стандарты, прозрачность алгоритмов. Названный приём теряет силу.</div><span class="src">IPA; Доценко, 2004</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Скользкая дорожка</div><span class="hint">аргумент</span></div>
+        <div class="face back"><div class="a">Допущение пропаганды «во благо» сегодня создаёт прецедент и инфраструктуру для пропаганды ради власти завтра: средства (ложь, скрытый источник, дегуманизация) не остаются привязанными к доброй цели. Отсюда требование ограничений даже для просоциальных кампаний.</div><span class="src">акт 4; дискуссия</span></div>
+      </div></div>
+    </div>
+</div>
+</section>
+<!-- ═══════════ АКТ 5 ═══════════ -->
+
+<section class="slide s-section" data-num="05" data-title="Акт 5 · Технология пропаганды">
+      <h2>Технология пропаганды</h2>
+<div class="content">
+    <p class="sub">Семь приёмов IPA, современные техники и алгоритм кампании.</p>
+</div>
+</section>
+
+<section class="slide" data-title="Семь приёмов IPA">
+  <div class="kicker">Institute for Propaganda Analysis · 1937–1942 · «How to Detect Propaganda», 1939</div>
+  <h2>Семь классических приёмов</h2>
+  <div class="content">
+    <div class="diagram"><svg viewBox="0 0 1100 430" role="img" aria-label="Семь приёмов пропаганды IPA">
+      <g stroke="#16140F" stroke-width="3">
+        <rect x="20" y="30" width="250" height="120" fill="#FBE9E6"/>
+        <rect x="290" y="30" width="250" height="120" fill="#FBF3D2"/>
+        <rect x="560" y="30" width="250" height="120" fill="#E5EDF3"/>
+        <rect x="830" y="30" width="250" height="120" fill="#E7F0E4"/>
+        <rect x="155" y="270" width="250" height="120" fill="#FBF3D2"/>
+        <rect x="425" y="270" width="250" height="120" fill="#FBE9E6"/>
+        <rect x="695" y="270" width="250" height="120" fill="#E5EDF3"/>
+      </g>
+      <g class="draw" stroke="#C42B1C" stroke-width="4" fill="none"><path d="M145 150 V210 H820 V270"/></g>
+      <g font-family="Manrope,sans-serif" text-anchor="middle">
+        <text x="145" y="66" font-size="18" font-weight="800" fill="#16140F">1 · Ярлыки</text>
+        <text x="145" y="90" font-size="12" font-style="italic" fill="#6B6455">Name Calling</text>
+        <text x="145" y="120" font-size="12.5" font-weight="600" fill="#3A362C">ругательство вместо аргумента</text>
+        <text x="415" y="66" font-size="18" font-weight="800" fill="#16140F">2 · Сияющие обобщения</text>
+        <text x="415" y="90" font-size="12" font-style="italic" fill="#6B6455">Glittering Generalities</text>
+        <text x="415" y="120" font-size="12.5" font-weight="600" fill="#3A362C">добродетельные слова без фактов</text>
+        <text x="685" y="66" font-size="18" font-weight="800" fill="#16140F">3 · Перенос</text>
+        <text x="685" y="90" font-size="12" font-style="italic" fill="#6B6455">Transfer</text>
+        <text x="685" y="120" font-size="12.5" font-weight="600" fill="#3A362C">авторитет символа — на идею</text>
+        <text x="955" y="66" font-size="18" font-weight="800" fill="#16140F">4 · Свидетельство</text>
+        <text x="955" y="90" font-size="12" font-style="italic" fill="#6B6455">Testimonial</text>
+        <text x="955" y="120" font-size="12.5" font-weight="600" fill="#3A362C">знаменитость или эксперт «за»</text>
+        <text x="280" y="306" font-size="18" font-weight="800" fill="#16140F">5 · «Свой парень»</text>
+        <text x="280" y="330" font-size="12" font-style="italic" fill="#6B6455">Plain Folks</text>
+        <text x="280" y="360" font-size="12.5" font-weight="600" fill="#3A362C">лидер — «один из нас»</text>
+        <text x="550" y="306" font-size="18" font-weight="800" fill="#16140F">6 · Подтасовка карт</text>
+        <text x="550" y="330" font-size="12" font-style="italic" fill="#6B6455">Card Stacking</text>
+        <text x="550" y="360" font-size="12.5" font-weight="600" fill="#3A362C">только удобные факты</text>
+        <text x="820" y="306" font-size="18" font-weight="800" fill="#16140F">7 · Фургон с оркестром</text>
+        <text x="820" y="330" font-size="12" font-style="italic" fill="#6B6455">Band Wagon</text>
+        <text x="820" y="360" font-size="12.5" font-weight="600" fill="#3A362C">«все так делают» — будь как все</text>
+      </g>
+    </svg></div>
+    <p style="font:600 17px/1.45 Manrope,sans-serif;color:#5C574B;margin-top:10px">IPA создан в 1937 году как общественный ответ на пропаганду; список 1939 года учил американцев распознавать приёмы в прессе и радио. Институт закрылся в 1942-м, но список стал каноном медиаграмотности.</p>
+  </div>
+  <aside class="notes">Семь приёмов IPA — канон медиаграмотности. Разбираем каждый на гражданских примерах из рекламы и PR 1920–30-х. Красная линия соединяет первый и седьмой приёмы: от ярлыка до давления большинства.</aside>
+</section>
+
+<section class="slide" data-title="Приёмы: детали">
+      <div class="kicker">Каждый приём — механизм и пример</div>
+    <h2>Семь приёмов: детали</h2>
+<div class="content">
+    <div class="termgrid" style="font-size:16px">
+      <div class="term"><div class="t">1 · Навешивание ярлыков</div><div class="d">Ярлык заменяет аргумент: «предатель», «фашист», «иноагент». Эмоциональная оценка до обсуждения сути.</div></div>
+      <div class="term"><div class="t">2 · Сияющие обобщения</div><div class="d">Слова-добродетели без содержания: «свобода», «справедливость», «традиции». Каждый вкладывает своё — и соглашается.</div></div>
+      <div class="term"><div class="t">3 · Перенос</div><div class="d">Авторитет символа переносится на идею: флаг, храм, наука, белое пальто рядом с лозунгом.</div></div>
+      <div class="term"><div class="t">4 · Свидетельство</div><div class="d">Знаменитость или «эксперт» рекомендует: доверие к лицу переносится на сообщение. Реклама и пропаганда делят приём.</div></div>
+      <div class="term"><div class="t">5 · «Свой парень»</div><div class="d">Лидер как «один из нас»: закатанные рукава, столовая завода, простой язык. Дистанция власти маскируется.</div></div>
+      <div class="term"><div class="t">6 · Подтасовка карт</div><div class="d">Отбор только удобных фактов, умолчание контраргументов. Формально правда — по сути обман.</div></div>
+      <div class="term"><div class="t">7 · Фургон с оркестром</div><div class="d">«Все уже присоединились»: опросы, «большинство поддерживает», очереди и толпы в кадре. Страх остаться вне группы.</div></div>
+      <div class="term"><div class="t">+ Современное дополнение</div><div class="d">Повестка и фрейминг: не что думать, а о чём думать и в какой рамке (см. следующий слайд).</div></div>
+    </div>
+</div>
+</section>
+
+<section class="slide" data-title="Современные техники">
+      <div class="kicker">После IPA: эффекты и цифровая среда</div>
+    <h2>Современные техники</h2>
+<div class="content">
+    <ol class="biglist" style="font-size:20px">
+      <li><b>Установление повестки</b> (Маккомбс и Шоу, 1972): медиа не говорят, что думать, но задают, о чём думать. Частота упоминаний = «важность».</li>
+      <li><b>Фрейминг:</b> рамка описания задаёт оценку: «освобождение» vs «оккупация», «борцы» vs «боевики». Факт один — картина разная.</li>
+      <li><b>Спираль молчания</b> (Ноэль-Нойман, 1974): люди скрывают мнение, кажущееся меньшинством; «громкое большинство» давит молчаливое.</li>
+      <li><b>Окно Овертона:</b> сдвиг границ допустимого в публичной речи: немыслимое → радикальное → приемлемое → норма.</li>
+      <li><b>Астротурфинг:</b> имитация «низовой» поддержки: боты, проплаченные комментарии, подставные движения. Серая пропаганда в цифре.</li>
+      <li><b>Поток лжи</b> (firehose of falsehood, RAND, 2016): большой объём, много каналов, бесстыдная непоследовательность, без приверженности правде. Цель — не убедить, а запутать и утомить.</li>
+    </ol>
+  </div>
+<aside class="notes">RAND (Paul, Matthews, 2016) описывает модель на материале российской пропаганды 2010-х; характеристики модели применимы шире. На экзамене: отличайте техники эффектов (повестка, спираль) от техник производства (боты, поток лжи).</aside>
+</section>
+
+<section class="slide" data-title="Алгоритм кампании">
+      <div class="kicker">Как собирается пропагандистская кампания</div>
+    <h2>Алгоритм кампании</h2>
+<div class="content">
+    <div class="diagram"><svg viewBox="0 0 1100 240" role="img" aria-label="Шесть шагов пропагандистской кампании">
+      <g stroke="#16140F" stroke-width="3">
+        <rect x="10" y="60" width="160" height="110" fill="#FBF3D2"/>
+        <rect x="195" y="60" width="160" height="110" fill="#FBE9E6"/>
+        <rect x="380" y="60" width="160" height="110" fill="#E5EDF3"/>
+        <rect x="565" y="60" width="160" height="110" fill="#E7F0E4"/>
+        <rect x="750" y="60" width="160" height="110" fill="#FBF3D2"/>
+        <rect x="935" y="60" width="155" height="110" fill="#FBE9E6"/>
+      </g>
+      <g class="draw" stroke="#C42B1C" stroke-width="4" fill="none">
+        <path d="M170 115 h20 m-8 -7 l8 7 l-8 7"/>
+        <path d="M355 115 h20 m-8 -7 l8 7 l-8 7"/>
+        <path d="M540 115 h20 m-8 -7 l8 7 l-8 7"/>
+        <path d="M725 115 h20 m-8 -7 l8 7 l-8 7"/>
+        <path d="M910 115 h20 m-8 -7 l8 7 l-8 7"/>
+      </g>
+      <g fill="#16140F" font-size="19" font-weight="700" text-anchor="middle">
+        <text style="font-size:19px;font-weight:700;fill:#16140F;" x="90" y="100">1 · Цель</text>
+        <text style="font-size:19px;font-weight:700;fill:#16140F;" x="275" y="100">2 · Аудитория</text>
+        <text style="font-size:19px;font-weight:700;fill:#16140F;" x="460" y="100">3 · Символы</text>
+        <text style="font-size:19px;font-weight:700;fill:#16140F;" x="645" y="100">4 · Канал</text>
+        <text style="font-size:19px;font-weight:700;fill:#16140F;" x="830" y="100">5 · Повтор</text>
+        <text style="font-size:19px;font-weight:700;fill:#16140F;" x="1012" y="100">6 · Контроль</text>
+      </g>
+      <g fill="#5C574B" font-size="14" font-weight="600" text-anchor="middle">
+        <text style="font-size:14px;font-weight:600;fill:#5C574B;" x="90" y="128">какое поведение</text>
+        <text style="font-size:14px;font-weight:600;fill:#5C574B;" x="90" y="146">нужно заказчику</text>
+        <text style="font-size:14px;font-weight:600;fill:#5C574B;" x="275" y="128">страхи, боли,</text>
+        <text style="font-size:14px;font-weight:600;fill:#5C574B;" x="275" y="146">идентичность</text>
+        <text style="font-size:14px;font-weight:600;fill:#5C574B;" x="460" y="128">лозунг, образ</text>
+        <text style="font-size:14px;font-weight:600;fill:#5C574B;" x="460" y="146">врага, ритуал</text>
+        <text style="font-size:14px;font-weight:600;fill:#5C574B;" x="645" y="128">монополия</text>
+        <text style="font-size:14px;font-weight:600;fill:#5C574B;" x="645" y="146">или доминирование</text>
+        <text style="font-size:14px;font-weight:600;fill:#5C574B;" x="830" y="128">частота важнее</text>
+        <text style="font-size:14px;font-weight:600;fill:#5C574B;" x="830" y="146">аргумента</text>
+        <text style="font-size:14px;font-weight:600;fill:#5C574B;" x="1012" y="128">подавление</text>
+        <text style="font-size:14px;font-weight:600;fill:#5C574B;" x="1012" y="146">альтернатив</text>
+      </g>
+    </svg></div>
+    <p style="font:600 17px/1.45 Manrope,sans-serif;color:#5C574B;margin-top:12px">Сравните с рекламной технологией ЛК5: первые шаги совпадают (цель, аудитория, боли). Расхождение — в шагах 4–6: реклама конкурирует за внимание, пропаганда устраняет конкуренцию.</p>
+</div>
+</section>
+
+<section class="slide compact" data-title="Кейс: IPA и медиаграмотность">
+  <div class="kicker">Гражданский ответ · США, 1937–1942</div>
+  <h2>Institute for Propaganda Analysis</h2>
+  <div class="content">
+    <div class="cols c2" style="align-items:start">
+      <div>
+        <ol class="biglist" style="font-size:19px">
+          <li><b>Задача:</b> научить американцев распознавать пропагандистские приёмы в прессе и на радио — не запретить влияние, а дать инструменты критики.</li>
+          <li><b>Метод:</b> семь приёмов (1939), бюллетени, школьные и университетские программы, разборы реальных сообщений.</li>
+          <li><b>Результат:</b> список стал каноном медиаграмотности; институт закрылся в 1942-м, но методика пережила его.</li>
+          <li><b>Вопрос курса:</b> может ли общество защититься от пропаганды обучением? Плюрализм источников + знание приёмов — противовес монополии на канал.</li>
+        </ol>
+      </div>
+      <div class="card mint"><span class="ic">✓</span><h4>Защита = грамотность</h4><p>IPA показал: пропаганда сильна, пока аудитория не видит приёмов. Названный приём теряет власть. Медиаграмотность и плюрализм источников — структурный ответ, а не цензура.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Кейс IPA — гражданская американская кампания 1937–1942, вне политической агитации. Связываем с финальным тезисом: граница убеждения и манипуляции проходит по ограничениям, а защита — по грамотности.</aside>
+</section>
+
+<section class="slide" data-title="Карточки · акт 5">
+      <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+    <h2>Акт 5 · проверь себя</h2>
+<div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Семь приёмов IPA</div><span class="hint">1939</span></div>
+        <div class="face back"><div class="a">1) навешивание ярлыков (Name Calling); 2) сияющие обобщения (Glittering Generalities); 3) перенос (Transfer); 4) свидетельство (Testimonial); 5) «свой парень» (Plain Folks); 6) подтасовка карт (Card Stacking); 7) фургон с оркестром (Band Wagon). IPA, 1937–1942; список «How to Detect Propaganda», 1939.</div><span class="src">Institute for Propaganda Analysis</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Навешивание ярлыков</div><span class="hint">Name Calling</span></div>
+        <div class="face back"><div class="a">Эмоциональный ярлык заменяет аргумент: «предатель», «фашист», «иноагент». Оценка даётся до обсуждения сути, дискуссия подменяется клеймением. Защита: требовать определения и фактов за ярлыком.</div><span class="src">IPA, 1939</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Сияющие обобщения</div><span class="hint">Glittering Generalities</span></div>
+        <div class="face back"><div class="a">Слова-добродетели без конкретного содержания: «свобода», «справедливость», «традиционные ценности». Каждый вкладывает своё значение — и соглашается с лозунгом, не проверяя, что за ним стоит. Защита: спрашивать «что именно имеется в виду».</div><span class="src">IPA, 1939</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Перенос</div><span class="hint">Transfer</span></div>
+        <div class="face back"><div class="a">Авторитет и эмоции уважаемого символа переносятся на продвигаемую идею: флаг, храм, наука, белое пальто рядом с лозунгом. Символ не аргументирует — он «освящает». Защита: отделять символ от содержания сообщения.</div><span class="src">IPA, 1939</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Подтасовка карт</div><span class="hint">Card Stacking</span></div>
+        <div class="face back"><div class="a">Отбор только удобных фактов и умолчание контраргументов: формально правда, по сути обман. Работает через статистику, «экспертов», монтаж. Защита: искать пропущенное — что не сказано и почему.</div><span class="src">IPA, 1939</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Фургон с оркестром</div><span class="hint">Band Wagon</span></div>
+        <div class="face back"><div class="a">«Все уже присоединились — не отставай»: опросы, «большинство поддерживает», толпы в кадре. Давление страха остаться вне группы. Цифровой аналог — накрученные тренды и боты. Защита: проверять, кто «все» и как измерено большинство.</div><span class="src">IPA, 1939; астротурфинг</span></div>
+      </div></div>
+    </div>
+</div>
+</section>
+
+<!-- ═══════════ ФИНАЛ ═══════════ -->
+
+<section class="slide compact" data-title="Ответ на сквозной вопрос">
+      <div class="kicker">Возвращаемся к вопросу лекции</div>
+    <h2>Где граница между убеждением и манипуляцией</h2>
+<div class="content">
+    <div class="cols c3">
+      <div class="card mint"><span class="ic">✓</span><h4>Влияние честно, когда</h4><p>Источник открыт, факты проверяемы, цель не прячется, а аудитория может возразить и отказаться. Это рамка журналистики, этичного PR и законной рекламы.</p></div>
+      <div class="card red"><span class="ic">⚑</span><h4>Пропаганда отличается не задачей</h4><p>Задачи те же: установки и поведение масс. Отличие — отсутствие ограничений: ложь допустима, источник подделываем, аудитория — средство. Граница проходит по признанным ограничениям.</p></div>
+      <div class="card blue"><span class="ic">◈</span><h4>Защита</h4><p>Медиаграмотность + плюрализм источников + распознавание приёмов. Названный приём теряет силу; монопольный канал — условие пропаганды, разнообразие — её противоядие.</p></div>
+    </div>
+    <div class="bigq" style="margin-top:22px;font-size:34px">«Граница проходит не по теме, а по ограничениям: убеждение уважает аудиторию, пропаганда использует её».</div>
+</div>
+</section>
+
+<section class="slide compact" data-title="Литература">
+      <div class="kicker">Рекомендуемая литература · упор на отечественные школы</div>
+    <h2>Что читать к экзамену</h2>
+<div class="content">
+    <ol class="biglist refs" style="font-size:18.5px">
+      <li><b>Почепцов Г. Г.</b> Теория коммуникации. М.: Рефл-бук; Киев: Ваклер, 2001. 656 с. ISBN 5-87983-101-9. Базовый учебник: пропаганда, манипуляция, массовая коммуникация.</li>
+      <li><b>Доценко Е. Л.</b> Психология манипуляции: феномены, механизмы и защита. СПб.: Речь, 2004. 304 с. Петербургская школа: механизмы манипуляции и защита.</li>
+      <li><b>Кара-Мурза С. Г.</b> Манипуляция сознанием. М.: Алгоритм, 2000. Отечественная классика критики манипулятивных технологий.</li>
+      <li><b>Гавра Д. П.</b> Основы теории коммуникации. СПб.: Питер, 2011. 288 с. СПб школа: формы и модели коммуникации.</li>
+      <li><b>Эллюль Ж.</b> Propagandes (1962); англ.: Propaganda: The Formation of Men's Attitudes. N.Y.: Knopf, 1965. Социологическая пропаганда.</li>
+      <li><b>Lasswell H.</b> Propaganda Technique in the World War. 1927. <b>Bernays E.</b> Propaganda. 1928. Первоисточники техники.</li>
+    </ol>
+    <p style="font:600 15px/1.45 'JetBrains Mono',monospace;color:#5C574B;margin-top:12px">ЭБС «Лань»: прямые карточки большинства позиций проверить не удалось (поиск закрыт JS-рендерингом) — ищите по автору и названию на e.lanbook.com через доступ вашей библиотеки. ВГУ-пособие по рекламе и PR (2022, ISBN 978-5-9273-3514-5) — смежный источник для актов 3–4.</p>
+</div>
+</section>
+
+<section class="slide" data-title="Хронометраж">
+      <div class="kicker">Для преподавателя · 180 минут</div>
+    <h2>Хронометраж</h2>
+<div class="content">
+    <table class="vstab">
+      <tr><th>Блок</th><th>Минуты</th><th>Формат</th></tr>
+      <tr><td class="k">Введение + акт 1</td><td>30</td><td>определения, этимология, признаки; обсуждение «пропаганда ≠ убеждение»</td></tr>
+      <tr><td class="k">Акт 2 · Виды</td><td>25</td><td>хронология, белая/серая/чёрная, Эллюль</td></tr>
+      <tr><td class="k">Акт 3 · Разведение форм</td><td>35</td><td>таблица, кейсы Бернейса и плакатов; семинар «где граница»</td></tr>
+      <tr><td class="k">Акт 4 · Общество</td><td>30</td><td>дискуссия «во благо», тяжёлые кейсы, защита</td></tr>
+      <tr><td class="k">Акт 5 · Технология</td><td>50</td><td>IPA, современные техники, алгоритм; практикум распознавания</td></tr>
+      <tr><td class="k">Финал</td><td>10</td><td>ответ на сквозной вопрос, литература, вопросы</td></tr>
+    </table>
+</div>
+</section>
+
+<section class="slide" data-title="Как отвечать на экзамене">
+      <div class="kicker">Ресурс для подготовки</div>
+    <h2>Структура экзаменационного ответа</h2>
+<div class="content">
+    <ol class="biglist">
+      <li><b>Определение + автор + год.</b> «Пропаганда — управление коллективными установками символами (Лассуэлл, 1927)».</li>
+      <li><b>Механизм.</b> Как работает: признаки, приёмы, каналы. Пример из лекции (IPA, Бернейс, Моссельпром).</li>
+      <li><b>Границы и различения.</b> От чего отличается: убеждение, журналистика, PR, реклама. Критерий — ограничения.</li>
+      <li><b>Критика и защита.</b> Эллюль: потребность в пропаганде; медиаграмотность и плюрализм как ответ.</li>
+      <li><b>Карточки лекции — 28 штук.</b> Прогоните все: клик по карточке открывает расширенный ответ с источниками.</li>
+    </ol>
+</div>
+</section>
+
+<section class="slide s-title" data-title="Финал">
+      <div class="kicker">Лекция 06 завершена</div>
+<div class="content">
+    <div class="bigq">«Пропаганда закончилась.<br>Вопросы — нет».</div>
+    <p class="sub">Курс продолжается: следующая лекция — в индексе. Карточки этой лекции останутся вашим тренажёром к экзамену.</p>
+    <div class="chips">
+      <span class="chip red">28 карточек</span>
+      <span class="chip">обзор — O</span>
+      <span class="chip">заметки — S</span>
+      <span class="chip">← вернуться в индекс</span>
+    </div>
+</div>
+</section>
+
+</div></div>
+
+<script src="js/core.js"></script>
+<div id="deckctl" role="toolbar" aria-label="Управление лекцией">
+  <button type="button" data-k="ArrowLeft" title="Назад (стрелка влево)" onmousedown="event.preventDefault()">&#8249;</button>
+  <button type="button" data-k="ArrowRight" title="Вперёд (стрелка вправо)" onmousedown="event.preventDefault()">&#8250;</button>
+  <span class="sep"></span>
+  <span class="track"><span class="fill" id="ctlFill"></span></span>
+  <span class="cnt" id="ctlCnt">01 / 01</span>
+  <span class="sep"></span>
+  <button type="button" data-k="o" title="Обзор (O)" onmousedown="event.preventDefault()">&#9776;</button>
+  <button type="button" data-k="s" title="Заметки (S)" onmousedown="event.preventDefault()">&#182;</button>
+  <button type="button" data-k="p" title="Пауза (P)" onmousedown="event.preventDefault()">&#10074;&#10074;</button>
+  <button type="button" data-k="f" title="Полный экран (F)" onmousedown="event.preventDefault()">&#9974;</button>
+  <button type="button" id="ctlHelp" title="Справка" onmousedown="event.preventDefault()">?</button>
+</div>
+<div id="deckhelp"><b>&#8592; &#8594;</b> / пробел — навигация<br><b>O</b> — обзор · <b>S</b> — заметки<br><b>P</b> — пауза · <b>F</b> — полный экран<br><b>Esc</b> — закрыть · клик по карточке — ответ</div>
+<script>
+(function(){
+  function fire(key){document.dispatchEvent(new KeyboardEvent('keydown',{key:key,bubbles:true,cancelable:true}));}
+  var ctl=document.getElementById('deckctl'); if(!ctl)return;
+  ctl.querySelectorAll('button[data-k]').forEach(function(b){b.addEventListener('click',function(){fire(b.getAttribute('data-k'));});});
+  var help=document.getElementById('deckhelp'),hb=document.getElementById('ctlHelp');
+  hb.addEventListener('click',function(){help.style.display=help.style.display==='block'?'none':'block';});
+  document.addEventListener('click',function(e){if(help&&!help.contains(e.target)&&e.target!==hb)help.style.display='none';});
+  var fill=document.getElementById('ctlFill'),cnt=document.getElementById('ctlCnt');
+  function pad(n){return String(n).padStart(2,'0');}
+  function upd(){
+    var slides=document.querySelectorAll('#stage section.slide, #stage section.s-section');
+    var act=document.querySelector('#stage section.is-active');
+    var i=Array.prototype.indexOf.call(slides,act); if(i<0)i=0;
+    var total=slides.length;
+    if(fill)fill.style.width=(total>1?(i/(total-1)*100):100)+'%';
+    if(cnt)cnt.textContent=pad(i+1)+' / '+pad(total);
+  }
+  var stage=document.getElementById('stage');
+  if(stage&&window.MutationObserver){new MutationObserver(upd).observe(stage,{subtree:true,attributes:true,attributeFilter:['class']});}
+  window.addEventListener('hashchange',upd); upd();
+})();
+</script>
+</body>
+</html>

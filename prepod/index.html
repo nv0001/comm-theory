@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Проверка работ · служебный вход</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../workbook/wb.css">
+<link rel="stylesheet" href="prepod.css">
+</head>
+<body class="t-body">
+<header class="t-top no-print">
+  <div class="t-top-in">
+    <div class="t-brand">
+      <b>Проверка работ · служебный вход</b>
+      <span>Коммуникационный практикум · Общая теория коммуникации</span>
+    </div>
+    <div class="t-top-actions">
+      <button type="button" class="btn small primary" id="btnImport">Загрузить JSON</button>
+      <input type="file" id="fileImport" accept=".json,application/json" multiple hidden>
+      <button type="button" class="btn small" id="btnExportAll">Экспорт всех</button>
+      <button type="button" class="btn small ghost" id="btnClearAll">Очистить всё</button>
+    </div>
+  </div>
+</header>
+
+<div class="t-wrap">
+  <aside class="t-side no-print">
+    <div class="t-side-head">
+      <div class="t-side-title">Загруженные работы</div>
+      <div class="t-count" id="recordCount">0</div>
+    </div>
+    <p class="t-side-hint">Каждый новый JSON добавляется рядом. Записи не заменяются: можно переключаться между версиями и студентами.</p>
+    <div class="t-list" id="recordList"></div>
+    <div class="t-side-note" id="storageNote"></div>
+  </aside>
+
+  <main class="t-main">
+    <div id="emptyState" class="t-empty">
+      <div class="t-empty-mark">JSON</div>
+      <h2>Пока ничего не загружено</h2>
+      <p>Нажмите «Загрузить JSON» и выберите один или несколько файлов рабочей тетради. Файлы добавляются в список слева; один и тот же студент может быть загружен несколько раз — записи сохранятся рядом.</p>
+      <p class="t-empty-small">Формат файла: <code>workbook_*.json</code> из рабочей тетради. Данные хранятся только в этом браузере; для переноса используйте «Экспорт всех».</p>
+    </div>
+
+    <div id="recordView" hidden>
+      <div class="t-rec-head">
+        <div>
+          <div class="t-kicker" id="recKicker">Запись</div>
+          <h2 id="recName">—</h2>
+          <p class="t-meta" id="recMeta"></p>
+        </div>
+        <div class="t-rec-actions no-print">
+          <button type="button" class="btn small" id="btnPrintRec">Печать / PDF</button>
+          <button type="button" class="btn small ghost" id="btnDeleteRec">Удалить запись</button>
+        </div>
+      </div>
+
+      <div class="t-rec-tags" id="recTags"></div>
+
+      <div class="t-grid">
+        <div class="t-content" id="recordContent"></div>
+        <aside class="t-review no-print" id="reviewPanel">
+          <div class="t-review-title">Оценка</div>
+          <div class="t-review-sub">Критерии: 0–2 балла. Итог — до 10.</div>
+          <div id="criteriaBox"></div>
+          <div class="t-total">Итого: <b id="scoreTotal">0</b> / 10</div>
+          <label class="t-label" for="reviewStatus">Статус</label>
+          <select id="reviewStatus" class="t-input">
+            <option value="new">не проверено</option>
+            <option value="accept">зачтено</option>
+            <option value="revise">на доработку</option>
+          </select>
+          <label class="t-label" for="reviewComment">Комментарий студенту</label>
+          <textarea id="reviewComment" class="t-input" rows="6" placeholder="Что получилось, что исправить, что спросить на защите..."></textarea>
+          <div class="t-save-note" id="reviewSaved">оценка сохраняется в браузере</div>
+
+          <div class="t-ai">
+            <div class="t-ai-head">ИИ-проверка <span class="t-ai-badge">локально</span></div>
+            <p class="t-ai-hint" id="aiHint">Доступна при запуске через локальный сервер <code>serve.py</code>.</p>
+            <button type="button" class="btn small" id="btnAi" disabled>Проверить черновик отзыва</button>
+            <div class="t-ai-result" id="aiResult" hidden></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="printView" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="../workbook/schema.js"></script>
+<script src="prepod.js"></script>
+</body>
+</html>

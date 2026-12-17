@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЛК5 · Реклама как форма массовой коммуникации</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/ui.css">
+<style>
+  .chips{margin-top:20px}
+  .sub{font:600 20px/1.45 var(--font-t);color:var(--ink-2);max-width:940px}
+  .statrow{grid-template-columns:repeat(6,1fr)}
+  .stat{font-size:44px}
+  .ic{font:700 30px/1 var(--font-m);display:block;margin-bottom:10px}
+  .term .d{display:block;margin-top:6px}
+  .imgframe img{height:auto;max-height:500px;object-fit:contain;background:var(--paper-2)}
+  .imgframe figcaption{font-size:13px}
+  .vstab td.k{white-space:nowrap}
+  .vstab tr td.bad{background:#FBE9E6!important}
+  .vstab tr td.win{background:#E7F0E4!important}
+  .flip{min-height:238px}
+  .flip-in{min-height:238px}
+  .face.back{overflow:auto}
+  .face.back .a{font:400 13px/1.35 var(--font-t)}
+  .formula{border:3px solid var(--ink);background:var(--yellow);box-shadow:var(--shadow);padding:20px 26px;font:700 26px/1.3 var(--font-m);text-align:center}
+  .formula small{display:block;font:600 15px/1.4 var(--font-m);color:var(--muted);margin-top:8px}
+
+/* === fixes: вёрстка и читаемость === */
+.content{display:flex;flex-direction:column;}
+.diagram{position:relative!important;inset:auto!important;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;}
+.diagram svg{width:100%;height:100%;max-height:100%;}
+.imgframe img{height:auto!important;max-height:360px!important;width:100%;object-fit:contain;background:var(--paper-2);}
+.cols.c4,.cards.g4{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
+.cols.c4 .card h4,.cards.g4 .card h4{font-size:17px;overflow-wrap:anywhere;}
+.cols.c4 .card,.cards.g4 .card{padding:16px;}
+.chips .chip{color:var(--ink);}
+.chips .chip.red,.chips .chip.blue{color:#FFFDF5;}
+.frame .dots,.frame .num{display:none!important;}
+/* === панель управления === */
+#deckctl{position:fixed;right:24px;bottom:18px;z-index:46;display:flex;align-items:center;gap:8px;
+  background:var(--card-solid);border:3px solid var(--ink);box-shadow:var(--shadow);padding:8px 10px;}
+#deckctl button{width:34px;height:34px;border:2px solid var(--ink);background:var(--card-solid);color:var(--ink);
+  font:700 16px/1 var(--font-m);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}
+#deckctl button:hover{background:var(--yellow);}
+#deckctl .track{width:110px;height:10px;border:2px solid var(--ink);background:var(--paper-2);position:relative;display:inline-block;}
+#deckctl .fill{position:absolute;left:0;top:0;bottom:0;background:var(--red);width:0;}
+#deckctl .cnt{font:700 13px/1 var(--font-m);color:var(--ink);min-width:64px;text-align:center;}
+#deckctl .sep{width:2px;height:26px;background:var(--ink);opacity:.25;}
+#deckhelp{position:fixed;right:24px;bottom:74px;z-index:47;display:none;background:var(--card-solid);
+  border:3px solid var(--ink);box-shadow:var(--shadow);padding:14px 16px;font:600 13px/1.7 var(--font-m);color:var(--ink);max-width:300px;}
+#deckhelp b{color:var(--red-deep);}
+html.mobile-flow #deckctl,html.mobile-flow #deckhelp{display:none;}
+
+/* === fixes round 2: SVG-шрифт, заголовки c4, контраст карточек === */
+.diagram svg text{font-family:'Manrope',sans-serif!important;}
+.cols.c4 .card h4,.cards.g4 .card h4{font-size:15px;overflow-wrap:normal;word-break:normal;}
+.card.blue p,.card.red p,.card.blue li,.card.red li,.card.blue .src,.card.red .src{color:#FFFDF5;}
+
+/* === fixes round 3: кегль SVG в плотных схемах === */
+section[data-title="Семь приёмов IPA"] .diagram svg text{font-size:12.5px;}
+section[data-title="УСВ + боль = УТП"] .diagram svg text{font-size:13px;}
+
+/* ===== vertical-fit: compact slides ===== */
+section.slide.compact h2{font-size:38px;margin:6px 0 12px;}
+section.slide.compact .kicker{font-size:14px;}
+section.slide.compact .bigq{font-size:24px!important;line-height:1.22;margin:6px 0 0;}
+section.slide.compact .content p{font-size:16px;margin:0 0 8px;}
+section.slide.compact .biglist li{padding:7px 0 7px 60px;font-size:16.5px;line-height:1.4;}
+section.slide.compact .biglist li::before{top:6px;font-size:20px;}
+section.slide.compact .imgframe img{max-height:280px!important;}
+section.slide.compact .imgframe figcaption{font-size:12.5px;}
+section.slide.compact .card p{font-size:15.5px;}
+section.slide.compact .card h4{font-size:18px;}
+section.slide.compact .biglist.refs{column-count:2;column-gap:40px;}
+section.slide.compact .biglist.refs li{padding:6px 0 6px 50px;font-size:15px;line-height:1.38;break-inside:avoid;}
+section.slide.compact .biglist.refs li::before{top:5px;font-size:17px;}
+
+.flow-diagram{position:relative;inset:auto;height:300px;margin:6px 0;}
+.flow-diagram svg{width:100%;height:100%;display:block;}
+.flow-diagram svg text{font-family:Manrope,sans-serif;}
+section[data-title="УСВ + боль = УТП"] .formula{position:relative;top:auto;left:auto;transform:none;width:100%;margin:6px 0;gap:18px;}
+section[data-title="УСВ + боль = УТП"] .formula .box{padding:10px 18px;}
+section[data-title="УСВ + боль = УТП"] .formula .t{font-size:26px;}
+section[data-title="Регулирование и этика"] .content{justify-content:flex-start;}
+</style>
+</head>
+<body>
+
+<div id="viewport"><div id="stage" class="notebook">
+
+<!-- ═══════════ ВВЕДЕНИЕ ═══════════ -->
+
+<section class="slide s-title" data-title="Титул">
+      <div class="kicker">Лекция 05 · Общая теория коммуникации · 1 курс магистратуры</div>
+    <h2>Реклама как форма<br>массовой коммуникации</h2>
+<div class="content">
+    <p class="sub">От объявлений на стенах Помпей до аукционов за ваше внимание: как оплаченное сообщение стало инфраструктурой рынка, медиа и повседневности.</p>
+    <div class="chips">
+      <span class="chip red">180 минут</span>
+      <span class="chip">55 слайдов</span>
+      <span class="chip">44 карточки к экзамену</span>
+      <span class="chip">заметки — S</span>
+      <span class="chip">обзор — O</span>
+    </div>
+</div>
+</section>
+
+<section class="slide" data-title="Сквозной вопрос">
+      <div class="kicker">Сквозной вопрос лекции</div>
+<div class="content">
+    <div class="bigq">«Где кончается информация о товаре и начинается управление желаниями?»</div>
+    <p class="sub">К финалу вы проведёте эту границу сами: по закону, по этике и по устройству сообщения. Реклама — удобный случай: она платная, поэтому её мотивы лежат на поверхности.</p>
+  </div>
+<aside class="notes">Держите вопрос на доске всю лекцию. В финале (слайд 51) вернитесь к нему и попросите аудиторию сформулировать ответ до того, как покажете свой.</aside>
+</section>
+
+<section class="slide" data-title="Лекция в числах">
+      <div class="kicker">Ориентиры</div>
+    <h2>Лекция в числах</h2>
+<div class="content">
+    <div class="statrow">
+      <div class="statbox"><div class="stat" data-count="1878" style="color:var(--red-deep)">0</div><span class="lbl">первое рекламное агентство в России (Метцль)</span></div>
+      <div class="statbox"><div class="stat" data-count="1898">0</div><span class="lbl">модель AIDA (Сент-Эльмо Льюис)</span></div>
+      <div class="statbox"><div class="stat" data-count="1917" style="color:var(--blue)">0</div><span class="lbl">декрет о монополии на объявления</span></div>
+      <div class="statbox"><div class="stat" data-count="4" style="color:#2F5D3A">0</div><span class="lbl">функции рекламы</span></div>
+      <div class="statbox"><div class="stat" data-count="3">0</div><span class="lbl">смены парадигмы</span></div>
+      <div class="statbox"><div class="stat" data-count="44" style="color:var(--red-deep)">0</div><span class="lbl">карточки к экзамену</span></div>
+    </div>
+  </div>
+<aside class="notes">Числа — каркас, а не украшение: каждое вернётся в своём акте. 44 карточки разложены по актам, переворачиваются кликом.</aside>
+</section>
+
+<section class="slide" data-title="Карта лекции">
+      <div class="kicker">Маршрут · 6 актов</div>
+    <h2>Карта лекции</h2>
+<div class="content">
+    <ol class="biglist">
+      <li><b>Что такое реклама.</b> Три определения, признаки, место в маркетинге.</li>
+      <li><b>История.</b> Протореклама, печать, Российская империя, перелом 1917 года.</li>
+      <li><b>Функции и парадигмы.</b> Четыре функции и три способа говорить с аудиторией.</li>
+      <li><b>Реклама в обществе.</b> Давление, избегание, регулирование.</li>
+      <li><b>Технология.</b> Рынок, ниша, ЦГ, УСВ и УТП, сценарии, каналы, воронка.</li>
+      <li><b>Реклама и медиа.</b> Как она их кормит и губит; интернет и аукцион внимания.</li>
+    </ol>
+</div>
+</section>
+
+<!-- ═══════════ АКТ 1 ═══════════ -->
+
+<section class="slide s-section" data-num="01" data-title="Акт 1 · Что такое реклама">
+      <h2>Что такое реклама</h2>
+<div class="content">
+    <p class="sub">Три определения, пять признаков и место рекламы в маркетинг-миксе.</p>
+</div>
+</section>
+
+<section class="slide" data-title="Три определения">
+      <div class="kicker">Определения</div>
+    <h2>Юридическое, маркетинговое, коммуникативное</h2>
+<div class="content">
+    <div class="quote">
+      «Реклама — информация, распространённая любым способом, в любой форме и с использованием любых средств, адресованная неопределённому кругу лиц и направленная на привлечение внимания к объекту рекламирования, формирование или поддержание интереса к нему и его продвижение на рынке».
+      <span class="src">ФЗ «О рекламе» от 13.03.2006 № 38-ФЗ, ст. 3</span>
+    </div>
+    <div class="cols c2" style="margin-top:18px">
+      <div class="card yellow"><span class="ic">₽</span><h4>Маркетинговое (Котлер)</h4><p>Любая платная форма неличного представления и продвижения идей, товаров или услуг от имени известного спонсора. Ключевое: платность и идентифицированный источник.</p></div>
+      <div class="card blue"><span class="ic">⇄</span><h4>Коммуникативное (синтез курса)</h4><p>Оплаченное, опосредованное каналом убеждающее сообщение идентифицированного источника массовой аудитории. Цель — установки и поведение в интересах заказчика.</p></div>
+    </div>
+  </div>
+<aside class="notes">Юридическое определение задаёт границу регулирования, маркетинговое — границу бизнес-модели, коммуникативное — границу нашего курса. Обратите внимание: в ФЗ-38 нет слова «платная» — закон шире маркетинга.</aside>
+</section>
+
+<section class="slide" data-title="Анатомия сообщения">
+      <div class="kicker">Формула Лассуэлла (1948) применена к рекламе</div>
+    <h2>Анатомия рекламного сообщения</h2>
+<div class="content">
+    <div class="diagram"><svg viewBox="0 0 1100 260" role="img" aria-label="Кто говорит что по какому каналу кому с каким эффектом">
+      <g stroke="#16140F" stroke-width="3" fill="#FFFDF5">
+        <rect x="15" y="50" width="185" height="90"/>
+        <rect x="235" y="50" width="185" height="90" fill="#FBF3D2"/>
+        <rect x="455" y="50" width="185" height="90" fill="#E5EDF3"/>
+        <rect x="675" y="50" width="185" height="90" fill="#E7F0E4"/>
+        <rect x="895" y="50" width="190" height="90" fill="#FBE9E6"/>
+      </g>
+      <g class="draw" stroke="#C42B1C" stroke-width="4" fill="none">
+        <path d="M200 95 h30 m-10 -8 l10 8 l-10 8"/>
+        <path d="M420 95 h30 m-10 -8 l10 8 l-10 8"/>
+        <path d="M640 95 h30 m-10 -8 l10 8 l-10 8"/>
+        <path d="M860 95 h30 m-10 -8 l10 8 l-10 8"/>
+      </g>
+      <g fill="#16140F" font-size="22" font-weight="700" text-anchor="middle">
+        <text style="font-size:22px;font-weight:700;fill:#16140F;" x="107" y="102">КТО</text>
+        <text style="font-size:22px;font-weight:700;fill:#16140F;" x="327" y="102">ЧТО</text>
+        <text style="font-size:22px;font-weight:700;fill:#16140F;" x="547" y="102">КАК</text>
+        <text style="font-size:22px;font-weight:700;fill:#16140F;" x="767" y="102">КОМУ</text>
+        <text style="font-size:22px;font-weight:700;fill:#16140F;" x="990" y="102">ЭФФЕКТ</text>
+      </g>
+      <g fill="#5C574B" font-size="16" font-weight="600" text-anchor="middle">
+        <text style="font-size:16px;font-weight:600;fill:#5C574B;" x="107" y="175">рекламодатель</text>
+        <text style="font-size:16px;font-weight:600;fill:#5C574B;" x="327" y="175">сообщение, УТП</text>
+        <text style="font-size:16px;font-weight:600;fill:#5C574B;" x="547" y="175">канал</text>
+        <text style="font-size:16px;font-weight:600;fill:#5C574B;" x="767" y="175">целевая группа</text>
+        <text style="font-size:16px;font-weight:600;fill:#5C574B;" x="990" y="175">установка → покупка</text>
+      </g>
+    </svg></div>
+    <div class="chips" style="margin-top:14px">
+      <span class="chip red">оплачена</span>
+      <span class="chip">идентифицированный спонсор</span>
+      <span class="chip">неличная (массовая)</span>
+      <span class="chip">убеждающая</span>
+      <span class="chip">опосредована каналом</span>
+    </div>
+  </div>
+<aside class="notes">Пять признаков — это чек-лист: если сообщение бесплатное и анонимное, перед вами не реклама, а информация или пропаганда (сравните в ЛК6).</aside>
+</section>
+
+<section class="slide" data-title="Реклама ≠ информация">
+      <div class="kicker">Граница понятия</div>
+    <h2>Реклама ≠ информация</h2>
+<div class="content">
+    <table class="vstab">
+      <tr><th>Критерий</th><th>Информация</th><th>Реклама</th></tr>
+      <tr><td class="k">Цель</td><td>сообщить факт, снизить неопределённость</td><td class="win">привлечь внимание, сформировать интерес, продвинуть на рынке</td></tr>
+      <tr><td class="k">Заказчик</td><td>может отсутствовать; источник нейтрален</td><td class="win">всегда идентифицирован и заинтересован</td></tr>
+      <tr><td class="k">Маркировка</td><td>не требуется</td><td class="win">«реклама», в интернете — ещё и erid</td></tr>
+      <tr><td class="k">Отношение к выгоде</td><td>нейтральность как норма</td><td class="win">выгода заказчика — открытая цель сообщения</td></tr>
+    </table>
+    <p style="font:600 17px/1.45 Manrope,sans-serif;color:#5C574B;margin-top:14px">Ст. 2 ФЗ-38 выводит из-под понятия рекламы: обязательную к раскрытию информацию, справочно-аналитические материалы без цели продвижения, информацию, органично встроенную в произведения науки, литературы и искусства, вывески без рекламных сведений.</p>
+  </div>
+<aside class="notes">Исключения ст. 2 — источник вечных споров: обзор рынка с «джинсой», продакт-плейсмент в сериале, вывеска со слоганом. Попросите аудиторию привести пограничный пример из своей ленты.</aside>
+</section>
+
+<section class="slide" data-title="Место в маркетинге">
+      <div class="kicker">Маркетинг-микс</div>
+    <h2>Реклама — один из инструментов promotion</h2>
+<div class="content">
+    <div class="diagram"><svg viewBox="0 0 1100 330" role="img" aria-label="Четыре P маркетинга, promotion раскрыт">
+      <g stroke="#16140F" stroke-width="3" fill="#FFFDF5">
+        <rect x="30" y="30" width="240" height="80"/>
+        <rect x="300" y="30" width="240" height="80"/>
+        <rect x="570" y="30" width="240" height="80"/>
+        <rect x="840" y="30" width="230" height="80" fill="#FBE9E6"/>
+      </g>
+      <g fill="#16140F" font-size="21" font-weight="700" text-anchor="middle">
+        <text style="font-size:21px;font-weight:700;fill:#16140F;" x="150" y="65">PRODUCT</text><text style="font-size:21px;font-weight:700;fill:#16140F;" x="150" y="92" font-size="15" fill="#5C574B">товар</text>
+        <text style="font-size:21px;font-weight:700;fill:#16140F;" x="420" y="65">PRICE</text><text style="font-size:21px;font-weight:700;fill:#16140F;" x="420" y="92" font-size="15" fill="#5C574B">цена</text>
+        <text style="font-size:21px;font-weight:700;fill:#16140F;" x="690" y="65">PLACE</text><text style="font-size:21px;font-weight:700;fill:#16140F;" x="690" y="92" font-size="15" fill="#5C574B">сбыт</text>
+        <text style="font-size:21px;font-weight:700;fill:#16140F;" x="955" y="65" fill="#C42B1C">PROMOTION</text><text style="font-size:21px;font-weight:700;fill:#16140F;" x="955" y="92" font-size="15" fill="#5C574B">продвижение</text>
+      </g>
+      <g class="draw" stroke="#16140F" stroke-width="3" fill="none">
+        <path d="M955 110 v40 M955 150 H150 M150 150 v30 M420 150 v30 M690 150 v30 M955 150 v30 M1060 150 v30"/>
+      </g>
+      <g stroke="#16140F" stroke-width="3" fill="#FBF3D2">
+        <rect x="40" y="180" width="220" height="70"/>
+        <rect x="310" y="180" width="220" height="70"/>
+        <rect x="580" y="180" width="220" height="70"/>
+        <rect x="850" y="180" width="210" height="70"/>
+      </g>
+      <g fill="#16140F" font-size="17" font-weight="700" text-anchor="middle">
+        <text style="font-size:17px;font-weight:700;fill:#16140F;" x="150" y="210">РЕКЛАМА</text><text style="font-size:17px;font-weight:700;fill:#16140F;" x="150" y="233" font-size="13" fill="#5C574B">оплаченное сообщение</text>
+        <text style="font-size:17px;font-weight:700;fill:#16140F;" x="420" y="210">PR</text><text style="font-size:17px;font-weight:700;fill:#16140F;" x="420" y="233" font-size="13" fill="#5C574B">репутация и отношения</text>
+        <text style="font-size:17px;font-weight:700;fill:#16140F;" x="690" y="210">СТИМУЛИРОВАНИЕ СБЫТА</text>
+        <text style="font-size:17px;font-weight:700;fill:#16140F;" x="955" y="210">ЛИЧНЫЕ ПРОДАЖИ</text>
+      </g>
+      <text x="550" y="300" font-size="16" font-weight="600" fill="#5C574B" text-anchor="middle">+ прямой маркетинг · спонсорство · событийный маркетинг</text>
+    </svg></div>
+  </div>
+<aside class="notes">Реклама не равна маркетингу и не равна продвижению. Это самый заметный, но не единственный инструмент; в ЛК4 мы видели, как PR решает те же задачи другими средствами.</aside>
+</section>
+
+<section class="slide" data-title="Карточки · акт 1">
+      <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+    <h2>Акт 1 · проверь себя</h2>
+<div class="content">
+    <div class="flipgrid g2">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Реклама</div><span class="hint">определение по закону</span></div>
+        <div class="face back"><div class="a">Информация, распространённая любым способом, в любой форме и любыми средствами, адресованная неопределённому кругу лиц и направленная на привлечение внимания к объекту рекламирования, формирование или поддержание интереса к нему и его продвижение на рынке.</div><span class="src">ФЗ-38, ст. 3</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Объект рекламирования</div><span class="hint">что можно продвигать</span></div>
+        <div class="face back"><div class="a">Товар, услуга, изготовитель или продавец, бренд, мероприятие, идея — всё, к чему привлекается внимание. Ненадлежащая реклама — недостоверная, неэтичная, заведомо ложная; ответственность несут рекламодатель, рекламопроизводитель и рекламораспространитель.</div><span class="src">ФЗ-38, ст. 3, 5, 38</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Неопределённый круг лиц</div><span class="hint">ключевой признак</span></div>
+        <div class="face back"><div class="a">Сообщение адресовано не конкретному человеку, а всем, кого достигнет канал. Этим реклама отличается от личной продажи и персонального письма. Судебная практика трактует признак широко: даже узкий таргетинг не делает сообщение «личным».</div><span class="src">ФЗ-38, ст. 3; практика ФАС</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Реклама и информация</div><span class="hint">где граница</span></div>
+        <div class="face back"><div class="a">Граница — цель продвижения и оплаченный интерес. Закон выводит из рекламы обязательную информацию, справочные материалы без цели продвижения, органичную интеграцию в произведения и вывески. Отсюда споры о нативной рекламе и продакт-плейсменте.</div><span class="src">ФЗ-38, ст. 2 ч. 2</span></div>
+      </div></div>
+    </div>
+</div>
+</section>
+
+<!-- ═══════════ АКТ 2 ═══════════ -->
+
+<section class="slide s-section" data-num="02" data-title="Акт 2 · История">
+      <h2>История: от проторекламы до империи</h2>
+<div class="content">
+    <p class="sub">Пять тысяч лет объявлений — и один декрет, который всё перевернул.</p>
+</div>
+</section>
+
+<section class="slide compact" data-title="Протореклама">
+  <div class="kicker">III тыс. до н. э. — V в. н. э. · периодизация пособия ВГУ</div>
+  <h2>Протореклама: человек как носитель сообщения</h2>
+  <div class="content">
+    <p style="font:400 18px/1.5 Manrope,sans-serif;color:#3A362C;margin:0 0 14px">Реклама старше письменности как ремесла: товар показывали на витрине, о нём кричал глашатай, клеймо мастера говорило «это сделано мной». Древнейшие дошедшие образцы — египетские папирусы и вавилонские глиняные таблички с объявлениями. Сообщение ещё не отделено от ритуала и личной репутации: оно передаётся «один к одному», а его сила — в авторитете говорящего. Пособие ВГУ называет такую рекламу <b>«антропотекстом»</b> и выделяет четыре направления.</p>
+    <div class="cols c4">
+      <div class="card yellow"><span class="ic">☉</span><h4>Сакральная</h4><p>Храмовые надписи, дары, объявления о праздниках: сообщение легитимируется авторитетом богов.</p></div>
+      <div class="card red"><span class="ic">♛</span><h4>Престижная</h4><p>Статус и власть правителя: стелы, триумфы, монеты с профилем императора.</p></div>
+      <div class="card blue"><span class="ic">⚒</span><h4>Собственническая</h4><p>Клейма мастеров, знаки владельца на скоте и амфорах: «это моё, это сделано мной».</p></div>
+      <div class="card mint"><span class="ic">✋</span><h4>Демонстративная</h4><p>Витрина, зазывание глашатая, выставленный товар: показать и привлечь здесь и сейчас.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Термин «антропотекст» и четыре направления — из пособия ВГУ 2022. Подчеркните: протореклама уже содержит все функции будущей рекламы, но ещё не отделена от ритуала и личной репутации. Древнейшие образцы — папирусы и таблички; в Помпеях сохранились целые «рекламные стены» (следующий слайд).</aside>
+</section>
+
+<section class="slide compact" data-title="Помпеи">
+  <div class="kicker">Античность · стены как медиа</div>
+  <h2>Помпеи: город, исписанный объявлениями</h2>
+  <div class="content">
+    <div class="cols c2" style="align-items:start">
+      <figure class="imgframe">
+        <img src="assets/img/l5-01-pompeii.jpg" alt="Предвыборные programmata на фасаде мастерской Верекунда, Помпеи" style="object-fit:contain;background:#FFFDF5">
+        <figcaption><b>Предвыборные programmata</b> на фасаде мастерской Верекунда, Помпеи, I в. н. э. Источник: Wikimedia Commons, public domain.</figcaption>
+      </figure>
+      <div>
+        <p style="font:400 18px/1.5 Manrope,sans-serif;color:#3A362C;margin:0 0 12px">После извержения Везувия (79 г. н. э.) пепел законсервировал фасады — и сегодня мы читаем то, что видел прохожий две тысячи лет назад. Стены мастерской Верекунда сплошь покрыты предвыборными лозунгами: их писали профессиональные подписчики (<b>scriptores</b>) по заказу кандидатов, ночью, чтобы не мешать торговле.</p>
+        <ul class="biglist" style="font-size:19px">
+          <li><b>Programmata</b> — «Голосуйте за такого-то, он достойный человек»: имя кандидата и порука цеха или соседей.</li>
+          <li><b>Album</b> — объявления о гладиаторских играх: дата, место, число пар бойцов.</li>
+          <li><b>Вывески и знаки</b> лавок и терм; знаменитое «Cave canem» — «берегись собаки».</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Стена — первый массовый канал: сообщение видит каждый прохожий, авторство частично анонимно, размещение заказное. Обратите внимание на профессионализацию: уже есть отдельные люди, которые зарабатывают нанесением надписей.</aside>
+</section>
+
+<section class="slide compact" data-title="Печать и агентства">
+  <div class="kicker">XV–XIX века · реклама становится индустрией</div>
+  <h2>Печать, газеты, первые агентства</h2>
+  <div class="content">
+    <p style="font:400 18px/1.5 Manrope,sans-serif;color:#3A362C;margin:0 0 12px">Печатный станок сделал объявление тиражируемым. Первым печатным объявлением на английском считают листовку Уильяма Кэкстона (ок. 1477): он рекламировал собственную книгу и приглашал покупателей в Вестминстер — «по хорошей цене». Дальше логика индустрии разворачивается ступенями: сначала канал, потом посредник, потом технология носителя.</p>
+    <ol class="biglist" style="font-size:19px">
+      <li><b>XVII–XVIII вв.</b> — объявления в газетах; в германских землях издатель держит монополию на публикацию — она рухнет в революцию 1848 года.</li>
+      <li><b>1841</b> — Волни Палмер, Филадельфия: первый рекламный агент, зарабатывает комиссией за размещение.</li>
+      <li><b>1869</b> — N. W. Ayer &amp; Son: первое агентство полного цикла (планирование, тексты, размещение).</li>
+      <li><b>Середина XIX в.</b> — газовое освещение даёт световые вывески; лампа Эдисона (1879) открывает электрическую наружную рекламу.</li>
+    </ol>
+  </div>
+  <aside class="notes">Каждая ступень расширяет аудиторию и удешевляет контакт. Кэкстон рекламировал книгу о продаже книги — реклама сама становится товаром. Палмер продавал не текст, а место в газете; Ayer первым взял на себя весь цикл.</aside>
+</section>
+
+<section class="slide compact" data-title="Метцль">
+  <div class="kicker">Российская империя · 1878</div>
+  <h2>Людвиг Метцль и «Центральная контора объявлений»</h2>
+  <div class="content">
+    <div class="cols c2" style="align-items:start">
+      <figure class="imgframe">
+        <img src="assets/img/l5-02-metzl.jpg" alt="Страница рекламной конторы Метцля, 1884 год" style="object-fit:contain;background:#FFFDF5">
+        <figcaption><b>Страница конторы Метцля, 1884 г.</b>: адрес на Кузнецком Мосту, Москва. Источник: Wikimedia Commons, public domain.</figcaption>
+      </figure>
+      <div>
+        <p style="font:400 18px/1.5 Manrope,sans-serif;color:#3A362C;margin:0 0 12px">До Метцля купец сам обивал пороги редакций и торговался за каждую строку. Его контора на Кузнецком Мосту превратила это в систему: один адрес принимал объявления, рассылал их по газетам, держал единые тарифы и сроки. Реклама стала услугой с предсказуемой ценой.</p>
+        <ul class="biglist" style="font-size:19px">
+          <li><b>1878</b> — первое рекламное агентство России: приём, рассылка, тарифы, отчётность.</li>
+          <li>Метцлю приписывают фразу <b>«Объявление есть двигатель торговли»</b>.</li>
+          <li>После реформ 1860-х дешёвая пресса живёт объявлениями: газета «Голос» — лидер по рекламным полосам.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Метцль — российская точка отсчёта индустрии. Фраза про двигатель торговли — атрибуция из отраслевой литературы, не документ; так и говорите: «приписывается». Контора превращает разрозненные объявления в систему.</aside>
+</section>
+
+<section class="slide compact" data-title="Эйнем">
+  <div class="kicker">Российская империя · маркетинг до маркетинга</div>
+  <h2>«Эйнем»: упаковка, открытки, мелодии</h2>
+  <div class="content">
+    <p style="font:400 18px/1.5 Manrope,sans-serif;color:#3A362C;margin:0 0 12px">Фабрика «Эйнем» (будущий «Красный Октябрь») продавала не просто шоколад, а образ. Юлий Гейс сделал коробку носителем искусства: рисунки для упаковки создавали Врубель, Бакст, Билибин. Покупатель коллекционировал открытки, напевал «шоколадные» мелодии и вешал на стену фирменный календарь — бренд жил в доме, а не только в лавке.</p>
+    <div class="termgrid">
+      <div class="term"><div class="t">Упаковка как медиа</div><div class="d">Коробка — носитель образа; рисунки Врубеля, Бакста, Билибина превращают товар в предмет коллекции.</div></div>
+      <div class="term"><div class="t">Коллекционные открытки</div><div class="d">Подарок за полный набор: коллекция мотивирует повторные покупки — механика лояльности за сто лет до CRM.</div></div>
+      <div class="term"><div class="t">«Шоколадные» мелодии</div><div class="d">Карл Фельдман: «Кекс-галоп», «Танец какао», «Шоколадный вальс» — ноты с рекламой расходятся по домам.</div></div>
+      <div class="term"><div class="t">Бесплатные календари</div><div class="d">1893, «Ралле и Ко»: иллюстрированный календарь с рекламой на последней странице — полезность как троянский конь.</div></div>
+    </div>
+  </div>
+  <aside class="notes">Эйнем — готовый кейс интегрированных коммуникаций: продукт, упаковка, сувенир, событие и контент работают на один образ. Активно рекламировались также Брокар, Жуков, «Зингер», «Ундервуд», «Руссо-Балт»; каналы — афиши, расписания поездов, аэростаты, конки. Источник: пособие ВГУ, 2022. Спросите: какой приём вы видели сегодня в digital?</aside>
+</section>
+
+<section class="slide compact" data-title="Рождение брендов">
+  <div class="kicker">Рубеж XIX–XX веков · товар становится образом</div>
+  <h2>Coca-Cola и плакатный бум</h2>
+  <div class="content">
+    <div class="cols c2" style="align-items:start">
+      <figure class="imgframe">
+        <img src="assets/img/l5-05-cocacola.jpg" alt="Реклама Coca-Cola, около 1900 года" style="object-fit:contain;background:#FFFDF5">
+        <figcaption><b>«Drink Coca-Cola, 5¢»</b>: реклама через образ светской дамы, ок. 1900. Источник: Wikimedia Commons, public domain.</figcaption>
+      </figure>
+      <div>
+        <p style="font:400 18px/1.5 Manrope,sans-serif;color:#3A362C;margin:0 0 12px">Аптекарь Джон Пембертон сварил сироп в 1886-м, но бренд построил Аса Кэндлер: он продавал не состав, а образ жизни — элегантность, отдых, американскую мечту за пять центов. Одновременно улица стала галереей: Шере, Тулуз-Лотрек и Муха сделали плакат искусством, а рекламу — претендентом на него.</p>
+        <ul class="biglist" style="font-size:19px">
+          <li><b>1886</b> — сироп Пембертона; с 1889 Кэндлер строит массовый национальный бренд.</li>
+          <li>Реклама продаёт <b>образ жизни</b>, а не формулу напитка.</li>
+          <li>Массовая пресса + национальные бренды = первая <b>экономика внимания</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Переход от свойства к образу: товар становится знаком статуса и мечты. Плакатный бум впервые ставит вопрос «реклама — это искусство?». Мост к имиджевой парадигме (акт 3).</aside>
+</section>
+
+<section class="slide compact" data-title="Хопкинс и Pepsodent">
+  <div class="kicker">1900–1923 · научная реклама</div>
+  <h2>Хопкинс и Pepsodent: уникален рассказ, а не свойство</h2>
+  <div class="content">
+    <div class="cols c2" style="align-items:start">
+      <figure class="imgframe">
+        <img src="assets/img/l5-07-pepsodent.jpg" alt="Реклама зубной пасты Pepsodent, журнал Photoplay, 1929" style="object-fit:contain;background:#FFFDF5">
+        <figcaption><b>Реклама Pepsodent</b>, журнал Photoplay, 1929. Источник: Wikimedia Commons, public domain.</figcaption>
+      </figure>
+      <div>
+        <p style="font:400 18px/1.5 Manrope,sans-serif;color:#3A362C;margin:0 0 12px">Клод Хопкинс превратил рекламу в измеримую науку: купоны с кодом, тесты заголовков, цена одного контакта. В книге <b>«Scientific Advertising» (1923)</b> он сформулировал правило: продавать нужно не товар, а конкретную выгоду, подкреплённую фактом.</p>
+        <ul class="biglist" style="font-size:19px">
+          <li>Кейс <b>Pepsodent</b>: Хопкинс сделал чистку зубов массовой привычкой, дав аудитории <b>сигнал</b> — «плёнка на зубах» — и <b>награду</b> — красивую улыбку.</li>
+          <li>Свойство (паста чистит зубы) было у всех — <b>рассказ и привычка были только у одного бренда</b>.</li>
+          <li>Урок ведёт прямо к УТП: уникальность создаётся коммуникацией (акт 5).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Этот кейс — мост к акту 5: УСВ (свойство) может быть общим, а УТП (предложение) — уникальным, если первым назвал выгоду и рассказал о ней. Pepsodent — классический пример Хопкинса: сигнал «плёнка на зубах» + награда «улыбка» сформировали привычку. Пример неалкогольный, студенческий.</aside>
+</section>
+
+<section class="slide compact" data-title="1917 и НЭП">
+  <div class="kicker">Перелом · 1917–1920-е</div>
+  <h2>Монополия и НЭП: реклама между государством и рынком</h2>
+  <div class="content">
+    <div class="cols c2" style="align-items:start">
+      <div>
+        <p style="font:400 18px/1.5 Manrope,sans-serif;color:#3A362C;margin:0 0 12px">В ноябре 1917-го декрет «О введении государственной монополии на объявления» оставил право печатать платные объявления только государству. Коммерческая реклама сжалась, а её каналы и приёмы забрала агитация: плакаты ликбеза, кампании грамотности. НЭП вернул коммерцию — и государство заговорило языком рынка.</p>
+        <ul class="biglist" style="font-size:19px">
+          <li><b>НЭП</b> возвращает частную торговлю: Моссельпром (1923), слоганы Маяковского, конструктивизм Родченко.</li>
+          <li>В СССР вплоть до перестройки реклама — <b>государственная монополия</b>: новые товары, лотереи, сберкассы.</li>
+        </ul>
+      </div>
+      <div class="card yellow"><span class="ic">✦</span><h4>Моссельпром · 1923</h4><p>«Нигде кроме, как в Моссельпроме» — слоган Маяковского, плакаты Родченко. Государственная коммерческая реклама: приёмы агитации работают на продажу товаров. Конструктивизм становится языком советской рекламы.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Здесь реклама и пропаганда меняются местами — прямой мост к ЛК6. Декрет цитируется по отраслевой истории (МПА ЕврАзЭС, 2017) и пособию ВГУ; точную дату не называем, только ноябрь 1917. Примеры гражданские: ликбез и Моссельпром.</aside>
+</section>
+
+<section class="slide compact" data-title="Карточки · акт 2">
+  <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+  <h2>Акт 2 · проверь себя</h2>
+  <div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Протореклама</div><span class="hint">до печатного станка</span></div>
+        <div class="face back"><div class="a">Реклама до индустриальной эпохи: «антропотекст», коммуникация «один к одному», сообщение не отделено от ритуала и репутации. Четыре направления: сакральная, престижная, собственническая, демонстративная. Древнейшие образцы — египетские папирусы и вавилонские таблички. Периодизация ВГУ: III тыс. до н. э. — V в. н. э.</div><span class="src">пособие ВГУ, 2022</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Помпеи</div><span class="hint">стены как медиа</span></div>
+        <div class="face back"><div class="a">После извержения Везувия (79 г. н. э.) пепел сохранил фасады. Programmata — предвыборные надписи, их наносили профессиональные подписчики (scriptores) по заказу кандидатов; album — объявления о гладиаторских играх; вывески лавок и «Cave canem». Стена — первый массовый канал: видит каждый прохожий, размещение заказное.</div><span class="src">пособие ВГУ, 2022</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Контора Метцля</div><span class="hint">1878</span></div>
+        <div class="face back"><div class="a">«Центральная контора объявлений» Людвига Метцля на Кузнецком Мосту — первое рекламное агентство России: приём объявлений, рассылка по газетам, единые тарифы, сроки и отчётность. Превратила разрозненные объявления в систему. Метцлю приписывают фразу «Объявление есть двигатель торговли» (атрибуция, не документ).</div><span class="src">пособие ВГУ, 2022; отраслевая история</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">«Эйнем»</div><span class="hint">интегрированные коммуникации</span></div>
+        <div class="face back"><div class="a">Юлий Гейс: упаковка с рисунками Врубеля, Бакста, Билибина; коллекционные открытки за полный набор (лояльность до CRM); «шоколадные» мелодии Фельдмана («Кекс-галоп», «Шоколадный вальс»); бесплатные календари (1893, «Ралле и Ко»). Продукт, упаковка, сувенир и контент работают на один образ.</div><span class="src">пособие ВГУ, 2022</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Печатный станок</div><span class="hint">Кэкстон, ок. 1477</span></div>
+        <div class="face back"><div class="a">Первое печатное объявление на английском — листовка Уильяма Кэкстона: реклама собственной книги с приглашением в Вестминстер «по хорошей цене». Станок сделал объявление тиражируемым. Далее: газетные объявления XVII–XVIII вв., агент Волни Палмер (1841), агентство полного цикла N. W. Ayer &amp; Son (1869).</div><span class="src">отраслевая история рекламы</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Декрет 1917</div><span class="hint">монополия на объявления</span></div>
+        <div class="face back"><div class="a">Декрет «О введении государственной монополии на объявления» (ноябрь 1917): платные объявления в печати — только государству. Коммерческая реклама уступает каналы и приёмы агитации (ликбез, кампании грамотности). Возврат коммерции — НЭП 1920-х; затем государственная монополия вплоть до перестройки.</div><span class="src">пособие ВГУ, 2022</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<section class="slide compact" data-title="Карточки · акт 2 · ещё">
+  <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+  <h2>Акт 2 · проверь себя — продолжение</h2>
+  <div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Моссельпром</div><span class="hint">1923–1925</span></div>
+        <div class="face back"><div class="a">Государственный трест пищевой промышленности эпохи НЭПа: слоганы Маяковского («Нигде кроме, как в Моссельпроме»), плакаты Родченко. Конструктивистская реклама — конвейерное производство смысла, прообраз современного контент-маркетинга. Приёмы агитации работают на продажу товаров.</div><span class="src">пособие ВГУ, 2022</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Coca-Cola и бренды</div><span class="hint">1886 / 1889</span></div>
+        <div class="face back"><div class="a">Аптекарь Джон Пембертон создал сироп (1886), Аса Кэндлер с 1889 строил массовый национальный бренд. Реклама продаёт не состав, а образ жизни — элегантность и американскую мечту за 5 центов. Массовая пресса + национальные бренды = первая экономика внимания.</div><span class="src">отраслевая история; пособие ВГУ</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Плакатный бум</div><span class="hint">рубеж XIX–XX вв.</span></div>
+        <div class="face back"><div class="a">Шере, Тулуз-Лотрек, Муха превращают улицу в галерею: реклама впервые претендует на искусство. Товар становится образом и знаком статуса. Переход от свойства к имиджу — предвестие имиджевой парадигмы (Огилви) и позиционирования (акт 3).</div><span class="src">пособие ВГУ, 2022</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Хопкинс и Pepsodent</div><span class="hint">научная реклама, 1923</span></div>
+        <div class="face back"><div class="a">Клод Хопкинс, «Scientific Advertising» (1923): реклама измерима — купоны с кодом, тесты, цена контакта. Кейс Pepsodent: сигнал «плёнка на зубах» + награда «красивая улыбка» сделали чистку зубов массовой привычкой. Свойство общее — рассказ и привычка только у одного бренда. Мост к УТП.</div><span class="src">Hopkins, 1923; отраслевая история</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Световая реклама</div><span class="hint">XIX век</span></div>
+        <div class="face back"><div class="a">Газовое освещение середины XIX в. сделало возможными световые вывески; лампа Эдисона (1879) открыла электрическую наружную рекламу. Технология носителя расширяет аудиторию и удешевляет контакт — та же логика, что позже у радио, ТВ и digital.</div><span class="src">отраслевая история рекламы</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">НЭП и реклама</div><span class="hint">1920-е</span></div>
+        <div class="face back"><div class="a">Новая экономическая политика вернула частную торговлю и коммерческую рекламу: Моссельпром, слоганы Маяковского, конструктивистский дизайн Родченко. Государство говорит на языке рынка. Затем — государственная монополия на рекламу вплоть до перестройки.</div><span class="src">пособие ВГУ, 2022</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<!-- ═══════════ АКТ 3 ═══════════ -->
+
+<section class="slide s-section" data-num="03" data-title="Акт 3 · Функции и парадигмы">
+      <h2>Функции рекламы и смена парадигм</h2>
+<div class="content">
+    <p class="sub">Что реклама делает с рынком и культурой — и как менялся её язык.</p>
+</div>
+</section>
+
+<section class="slide" data-title="Четыре функции">
+      <div class="kicker">Функциональный взгляд</div>
+    <h2>Четыре функции рекламы</h2>
+<div class="content">
+    <div class="cols c4">
+      <div class="card blue"><span class="ic">ℹ</span><h4>Информационная</h4><p>Сообщает о существовании, свойствах, цене, месте продажи. Снижает издержки поиска покупателя.</p></div>
+      <div class="card yellow"><span class="ic">₽</span><h4>Экономическая</h4><p>Стимулирует спрос и оборот, финансирует медиа, ускоряет конкуренцию и обновление товаров.</p></div>
+      <div class="card red"><span class="ic">✦</span><h4>Эстетическая</h4><p>Производит визуальные образы эпохи: плакат, дизайн упаковки, фирменный стиль.</p></div>
+      <div class="card mint"><span class="ic">⚑</span><h4>Социокультурная</h4><p>Транслирует нормы, ценности, модели поведения и стиля жизни; участвует в социализации.</p></div>
+    </div>
+    <p style="font:600 17px/1.45 Manrope,sans-serif;color:#5C574B;margin-top:16px">Функции не сменяют друг друга: они работают одновременно, но в разных пропорциях. Парадигмы (далее) — про то, какая функция выходит на первый план.</p>
+</div>
+</section>
+
+<section class="slide" data-title="Эстетика и культура">
+      <div class="kicker">Функции крупным планом</div>
+    <h2>Реклама как искусство и как социализация</h2>
+<div class="content">
+    <div class="cols c2">
+      <div class="card red"><span class="ic">✦</span><h4>Эстетическая работа</h4><p>Муха и Тулуз-Лотрек делают плакат искусством; «Эйнем» зовёт Врубеля и Бакста рисовать упаковку. В 1931 Хэддон Сандблом рисует для Coca-Cola современного Санта-Клауса — рекламный образ становится общекультурным каноном.</p></div>
+      <div class="card mint"><span class="ic">⚑</span><h4>Социокультурная работа</h4><p>Реклама показывает, «как принято»: что есть, что дарить, как выглядеть, чего хотеть. Она закрепляет и меняет гендерные роли, стандарты красоты, ритуалы праздника. Обратная сторона — стереотипы и давление норм.</p></div>
+    </div>
+    <div class="quote" style="margin-top:18px">
+      «Реклама — это самая интересная и самая трудная форма современной литературы».
+      <span class="src">приписывается Олдосу Хаксли; тезис курса: реклама — текст культуры, а не только текст рынка</span>
+    </div>
+  </div>
+<aside class="notes">Цитата Хаксли — атрибуция из эссеистики о рекламе; если аудитория спросит источник, честно скажите «приписывается». Сандблом и Санта — документированный факт (архив Coca-Cola).</aside>
+</section>
+
+<section class="slide" data-title="Три парадигмы">
+      <div class="kicker">Эволюция языка рекламы</div>
+    <h2>Три парадигмы: от факта к ценности</h2>
+<div class="content">
+    <div class="diagram"><svg viewBox="0 0 1100 360" role="img" aria-label="Три ступени парадигм рекламы">
+      <g stroke="#16140F" stroke-width="3">
+        <rect x="30" y="240" width="320" height="90" fill="#E5EDF3"/>
+        <rect x="390" y="150" width="320" height="90" fill="#FBF3D2"/>
+        <rect x="750" y="60" width="320" height="90" fill="#FBE9E6"/>
+      </g>
+      <g class="draw" stroke="#C42B1C" stroke-width="4" fill="none">
+        <path d="M350 250 L390 200 m-14 2 l14 -2 l-4 14"/>
+        <path d="M710 160 L750 110 m-14 2 l14 -2 l-4 14"/>
+      </g>
+      <g fill="#16140F" font-weight="700" text-anchor="middle">
+        <text x="190" y="275" font-size="19">1 · ДОСТАВКА ИНФОРМАЦИИ</text>
+        <text x="190" y="302" font-size="14" fill="#5C574B">свойства и факты · Хопкинс, Ривз</text>
+        <text x="550" y="185" font-size="19">2 · ОБЪЯСНЕНИЕ ВЫГОДЫ</text>
+        <text x="550" y="212" font-size="14" fill="#5C574B">«зачем тебе это» · Огилви, образ марки</text>
+        <text x="910" y="95" font-size="19">3 · ЦЕННОСТИ И ИДЕИ</text>
+        <text x="910" y="122" font-size="14" fill="#5C574B">образ жизни, продажа идей · позиционирование</text>
+      </g>
+      <text x="550" y="350" font-size="16" font-weight="600" fill="#5C574B" text-anchor="middle">Парадигмы не вытесняют друг друга: они сосуществуют и выбираются под задачу и аудиторию.</text>
+    </svg></div>
+  </div>
+<aside class="notes">Третья парадигма — та самая «продажа идей»: граница с пропагандой становится тонкой, и в ЛК6 мы проведём её по инструментам и этике.</aside>
+</section>
+
+<section class="slide" data-title="Продажа идей">
+  <div class="kicker">Парадигма 3 · рекламные приёмы вне рынка</div>
+  <h2>Когда продают не товар, а идею</h2>
+  <div class="content">
+    <div class="cols c2" style="align-items:start">
+      <div class="card blue"><span class="ic">▤</span><h4>СССР · ликбез, 1920–30-е</h4><p>Грамотность как «продукт»: плакаты, агитпоезда, избы-читальни, буквари. Государство берёт рекламную форму — оплаченное убедительное сообщение — чтобы продать идею всеобщего обучения.</p></div>
+      <div class="card yellow"><span class="ic">✚</span><h4>США · гигиена, 1909–1913</h4><p>Rockefeller Sanitary Commission: кампания против анкилостомоза на Юге — плакаты, лекции, демонстрации. Благотворительность продаёт идею общественного здоровья теми же приёмами, что и товар.</p></div>
+    </div>
+    <p style="font:600 18px/1.45 Manrope,sans-serif;color:#2A271F;margin-top:14px">Государство и организации берут рекламную форму для непродажных целей: грамотность, здоровье, общественные кампании. Инструмент тот же; заказчик и этика — другие. Это мост к ЛК6.</p>
+  </div>
+  <aside class="notes">Гражданские примеры СССР и США до 1960-х: ликбез и кампания Rockefeller Sanitary Commission (1909–1913). Рекламная форма работает вне рынка — мост к пропаганде в ЛК6.</aside>
+</section>
+
+<section class="slide" data-title="Карточки · акт 3">
+      <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+    <h2>Акт 3 · проверь себя</h2>
+<div class="content">
+    <div class="flipgrid g2">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Информационная функция</div><span class="hint">что делает</span></div>
+        <div class="face back"><div class="a">Сообщает о существовании товара, свойствах, цене и месте продажи; снижает издержки поиска покупателя и неопределённость выбора. Базовая функция, без которой остальные не работают.</div><span class="src">пособие ВГУ, 2022; Ромат, Сендеров</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Экономическая функция</div><span class="hint">что делает</span></div>
+        <div class="face back"><div class="a">Стимулирует спрос и товарооборот, финансирует медиа (двойной рынок), ускоряет конкуренцию и обновление ассортимента. Критика: создаёт барьеры входа для малых фирм и разгоняет издержки на продвижение.</div><span class="src">Ромат, Сендеров; пособие ВГУ, 2022</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Эстетическая функция</div><span class="hint">что делает</span></div>
+        <div class="face back"><div class="a">Производит визуальный язык эпохи: плакат (Муха, Тулуз-Лотрек), упаковка («Эйнем» с Врубелем и Бакстом), фирменный стиль. Рекламный образ может стать культурным каноном (Санта-Клаус Сандблома, 1931).</div><span class="src">пособие ВГУ, 2022</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Социокультурная функция</div><span class="hint">что делает</span></div>
+        <div class="face back"><div class="a">Транслирует нормы, ценности и модели поведения: что есть, что дарить, как выглядеть. Участвует в социализации и закреплении стереотипов. Отсюда требование этики: реклама формирует не только спрос, но и культуру.</div><span class="src">пособие ВГУ, 2022; Гавра</span></div>
+      </div></div>
+    </div>
+</div>
+</section>
+
+<!-- ═══════════ АКТ 4 ═══════════ -->
+
+<section class="slide s-section" data-num="04" data-title="Акт 4 · Реклама в обществе">
+      <h2>Реклама в обществе</h2>
+<div class="content">
+    <p class="sub">Давление на аудиторию, избегание и правила игры.</p>
+</div>
+</section>
+
+<section class="slide compact" data-title="Давление на аудиторию">
+  <div class="kicker">Критика · экономика внимания</div>
+  <h2>Насилие над аудиторией: почему рекламы стало слишком много</h2>
+  <div class="content">
+    <div class="quote">«Изобилие информации порождает дефицит внимания». <span class="src">Герберт Саймон, 1971</span></div>
+    <p style="font:400 18px/1.5 Manrope,sans-serif;color:#3A362C;margin:12px 0">Нобелевский лауреат Герберт Саймон заметил: когда информации становится больше, чем человек способен переварить, дефицитом оказывается не информация, а внимание. Реклама живёт именно в этом дефиците: она врывается в чужой контент и требует долю внимания, которую аудитория не отдавала добровольно. Отсюда — раздражение и защитные реакции.</p>
+    <div class="cols c2">
+      <div class="card red"><span class="ic">⚡</span><h4>Прерывание</h4><p>Pre-roll перед видео, пауза в подкасте, баннер поверх текста. Аудитория платит вниманием за «бесплатный» доступ.</p></div>
+      <div class="card yellow"><span class="ic">▦</span><h4>Рекламный шум</h4><p>Сотни контактов в день по отраслевым оценкам. Сообщения конкурируют друг с другом и с контентом — и проигрывают ему по добровольности.</p></div>
+    </div>
+    <ul class="biglist" style="margin-top:12px;font-size:18px">
+      <li>Вторжение в личное пространство: таргетинг по чувствительным данным.</li>
+      <li>Манипуляция образами: эксплуатация страхов, стыда, стереотипов.</li>
+    </ul>
+  </div>
+  <aside class="notes">Саймон 1971 — формула внимания как дефицитного ресурса. Не называйте точное число контактов в день: оценки расходятся на порядок. Ключ: реклама берёт внимание без спроса, аудитория защищается (следующий слайд).</aside>
+</section>
+
+<section class="slide compact" data-title="Избегание рекламы">
+  <div class="kicker">Ответ аудитории · гонка вооружений</div>
+  <h2>Как аудитория защищается</h2>
+  <div class="content">
+    <p style="font:400 18px/1.5 Manrope,sans-serif;color:#3A362C;margin:0 0 8px">Чем агрессивнее формат, тем изощрённее избегание. Индустрия и аудитория ведут гонку вооружений: на каждый новый способ захватить внимание рождается способ его вернуть. Выигрывает сообщение, которое аудитория выбирает сама, — контент, польза, развлечение.</p>
+    <div class="diagram flow-diagram">
+      <svg viewBox="0 0 1000 300" font-family="Manrope, sans-serif" role="img" aria-label="Гонка вооружений: индустрия усиливает форматы, аудитория защищается">
+        <defs><marker id="ahS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16140F"/></marker></defs>
+        <text x="230" y="28" font-size="17" font-weight="900" text-anchor="middle" fill="#C13A2B">ИНДУСТРИЯ</text>
+        <text x="770" y="28" font-size="17" font-weight="900" text-anchor="middle" fill="#1D4ED8">АУДИТОРИЯ</text>
+        <rect x="40" y="45" width="380" height="62" fill="#F5C518" stroke="#16140F" stroke-width="3"/>
+        <text x="230" y="82" font-size="15" font-weight="700" text-anchor="middle">больше баннеров и попапов</text>
+        <rect x="580" y="45" width="380" height="62" fill="#BFE3D2" stroke="#16140F" stroke-width="3"/>
+        <text x="770" y="82" font-size="15" font-weight="700" text-anchor="middle">баннерная слепота (Бенуэй, Лейн, 1998)</text>
+        <rect x="40" y="125" width="380" height="62" fill="#F5C518" stroke="#16140F" stroke-width="3"/>
+        <text x="230" y="162" font-size="15" font-weight="700" text-anchor="middle">pre-roll, паузы, прерывания</text>
+        <rect x="580" y="125" width="380" height="62" fill="#BFE3D2" stroke="#16140F" stroke-width="3"/>
+        <text x="770" y="162" font-size="15" font-weight="700" text-anchor="middle">адблок (2006), заппинг и зиппинг</text>
+        <rect x="40" y="205" width="380" height="62" fill="#F5C518" stroke="#16140F" stroke-width="3"/>
+        <text x="230" y="242" font-size="15" font-weight="700" text-anchor="middle">нативная реклама, интеграции</text>
+        <rect x="580" y="205" width="380" height="62" fill="#BFE3D2" stroke="#16140F" stroke-width="3"/>
+        <text x="770" y="242" font-size="15" font-weight="700" text-anchor="middle">skip и premium-подписка без рекламы</text>
+        <g class="draw" stroke="#16140F" stroke-width="3" fill="none">
+          <path d="M420,76 L575,76" marker-end="url(#ahS)"/>
+          <path d="M420,156 L575,156" marker-end="url(#ahS)"/>
+          <path d="M420,236 L575,236" marker-end="url(#ahS)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <aside class="notes">Баннерная слепота — термин Бенуэя и Лейна (1998): взгляд игнорирует зоны, похожие на рекламу. Адблок (AdBlock Plus, 2006) — технический отказ; индустрия ответила нативом и подписками. Заппинг — переключение в паузу, зиппинг — промотка записи. Skip и premium — легальный выкуп внимания обратно: реклама сама продаёт отсутствие рекламы.</aside>
+</section>
+
+<section class="slide compact" data-title="Регулирование и этика">
+  <div class="kicker">Правила игры · Россия</div>
+  <h2>Регулирование: от закона до этики</h2>
+  <div class="content">
+    <p style="font:400 18px/1.5 Manrope,sans-serif;color:#3A362C;margin:0 0 8px">Реклама ограничена не только вкусом, но и правом. В России выстроена многоуровневая система: от федерального закона с надзором ФАС до отраслевых кодексов и личной этики рекламиста. Каждый слой закрывает то, что не удержал предыдущий.</p>
+    <div class="diagram flow-diagram">
+      <svg viewBox="0 0 1000 300" font-family="Manrope, sans-serif" role="img" aria-label="Пирамида регулирования: закон, маркировка, кодексы, этика">
+        <rect x="50" y="232" width="900" height="58" fill="#F5C518" stroke="#16140F" stroke-width="3"/>
+        <text x="500" y="258" font-size="15" font-weight="700" text-anchor="middle">ФЗ-38 «О рекламе» (2006): достоверность, этичность, запрет недобросовестной рекламы</text>
+        <text x="500" y="278" font-size="12.5" text-anchor="middle" fill="#5C574B">надзор — ФАС; отдельно запрет табака (ФЗ-15, 2013) и ограничения алкоголя (ст. 21)</text>
+        <rect x="120" y="166" width="760" height="58" fill="#BFE3D2" stroke="#16140F" stroke-width="3"/>
+        <text x="500" y="192" font-size="15" font-weight="700" text-anchor="middle">Маркировка интернет-рекламы (с 01.09.2022)</text>
+        <text x="500" y="212" font-size="12.5" text-anchor="middle" fill="#5C574B">пометка «реклама», рекламодатель, токен erid, передача в ЕРИР</text>
+        <rect x="190" y="100" width="620" height="58" fill="#1D4ED8" stroke="#16140F" stroke-width="3"/>
+        <text x="500" y="126" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFDF5">Отраслевые кодексы и саморегулирование</text>
+        <text x="500" y="146" font-size="12.5" text-anchor="middle" fill="#DCE6FF">рекламные ассоциации, стандарты площадок</text>
+        <rect x="210" y="34" width="580" height="58" fill="#C13A2B" stroke="#16140F" stroke-width="3"/>
+        <text x="500" y="60" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFDF5">Этика рекламиста</text>
+        <text x="500" y="80" font-size="12.5" text-anchor="middle" fill="#FFE2DC">честность · уважение к аудитории · соц. ответственность</text>
+      </svg>
+    </div>
+  </div>
+  <aside class="notes">Социальная реклама — отдельный правовой режим (ФЗ-38, ст. 3, 10): некоммерческая цель, льготы на размещение. Маркировка — самый свежий и спорный слой: кто считает блогера рекламодателем, что такое «органичная интеграция». Держите пример из практики ФАС наготове.</aside>
+</section>
+<section class="slide compact" data-title="Реклама и общество: два эффекта">
+  <div class="kicker">Инфографика · баланс эффектов</div>
+  <h2>Что реклама даёт обществу и чем обходится</h2>
+  <div class="content">
+    <p style="font:400 18px/1.5 Manrope,sans-serif;color:#3A362C;margin:0 0 8px">Реклама — не только двигатель торговли, но и социальный институт с двойственным эффектом. Она финансирует медиа и информирует, но одновременно создаёт шум и давит на аудиторию. Оценивать её нужно по обеим чашам весов.</p>
+    <div class="diagram flow-diagram">
+      <svg viewBox="0 0 1000 300" font-family="Manrope, sans-serif" role="img" aria-label="Плюсы и минусы рекламы для общества">
+        <rect x="30" y="20" width="450" height="260" fill="#BFE3D2" stroke="#16140F" stroke-width="3"/>
+        <text x="255" y="55" font-size="18" font-weight="900" text-anchor="middle" fill="#16140F">ЧТО РЕКЛАМА ДАЁТ</text>
+        <text x="55" y="100" font-size="15" font-weight="600">• информирует о товарах и услугах</text>
+        <text x="55" y="140" font-size="15" font-weight="600">• финансирует медиа и бесплатный контент</text>
+        <text x="55" y="180" font-size="15" font-weight="600">• поддерживает конкуренцию и спрос</text>
+        <text x="55" y="220" font-size="15" font-weight="600">• социальная реклама — общественно полезные цели</text>
+        <rect x="520" y="20" width="450" height="260" fill="#C13A2B" stroke="#16140F" stroke-width="3"/>
+        <text x="745" y="55" font-size="18" font-weight="900" text-anchor="middle" fill="#FFFDF5">ЧЕМ ОНА ОБХОДИТСЯ</text>
+        <text x="545" y="100" font-size="15" font-weight="600" fill="#FFFDF5">• рекламный шум и прерывание контента</text>
+        <text x="545" y="140" font-size="15" font-weight="600" fill="#FFFDF5">• манипуляция страхами, стыдом, стереотипами</text>
+        <text x="545" y="180" font-size="15" font-weight="600" fill="#FFFDF5">• таргетинг по чувствительным данным</text>
+        <text x="545" y="220" font-size="15" font-weight="600" fill="#FFFDF5">• навязчивость и давление на выбор</text>
+      </svg>
+    </div>
+  </div>
+  <aside class="notes">Двойственность рекламы — сквозная тема курса. Та же логика, что в ЛК6 у пропаганды: инструмент решает задачи, но цена для аудитории разная. Социальная реклама (ФЗ-38) — пример общественно полезного использования.</aside>
+</section>
+
+<section class="slide compact" data-title="Карточки · акт 4">
+  <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+  <h2>Акт 4 · проверь себя</h2>
+  <div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Экономика внимания</div><span class="hint">Саймон, 1971</span></div>
+        <div class="face back"><div class="a">Герберт Саймон: «изобилие информации порождает дефицит внимания». Когда информации больше, чем человек способен переварить, дефицитом становится внимание. Реклама живёт в этом дефиците: берёт внимание без спроса, отсюда раздражение и избегание.</div><span class="src">Simon, 1971</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Рекламный шум</div><span class="hint">clutter</span></div>
+        <div class="face back"><div class="a">Перенасыщение среды рекламными сообщениями: контакты конкурируют между собой и с контентом, эффективность каждого падает. Ответ индустрии — нативные форматы и таргетинг; ответ аудитории — избегание (слепота, адблок, skip).</div><span class="src">Гавра; Ромат, Сендеров</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Баннерная слепота</div><span class="hint">1998</span></div>
+        <div class="face back"><div class="a">Феномен Бенуэя и Лейна (1998): пользователи не фиксируют взглядом элементы, похожие на баннеры, даже если ищут информацию именно там. Мозг экономит внимание. Следствие: дизайн «под контент» и нативная реклама.</div><span class="src">Benway &amp; Lane, 1998</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Адблок</div><span class="hint">техническое избегание</span></div>
+        <div class="face back"><div class="a">Расширения-блокировщики рекламы (AdBlock Plus — 2006). Массовое распространение подтолкнуло индустрию к нативным форматам, paywall и подпискам «без рекламы». Избегание стало рыночной силой.</div><span class="src">отраслевая история digital</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Заппинг и зиппинг</div><span class="hint">пульт и DVR</span></div>
+        <div class="face back"><div class="a">Заппинг — переключение канала в рекламную паузу; зиппинг — промотка записанной рекламы. Пульт и DVR превратили паузу в выбор. Легальный выкуп внимания обратно — skip и premium-подписка: реклама сама продаёт отсутствие рекламы.</div><span class="src">отраслевая история ТВ и digital</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Маркировка рекламы</div><span class="hint">с 01.09.2022</span></div>
+        <div class="face back"><div class="a">Интернет-реклама в РФ должна иметь пометку «реклама», указание рекламодателя и токен erid; данные передаются в Единый реестр интернет-рекламы (ЕРИР) через операторов рекламных данных. Цель — прозрачность рынка.</div><span class="src">ФЗ-38, ст. 18.1</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<section class="slide compact" data-title="Карточки · акт 4 · ещё">
+  <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+  <h2>Акт 4 · проверь себя — продолжение</h2>
+  <div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Социальная реклама</div><span class="hint">некоммерческая цель</span></div>
+        <div class="face back"><div class="a">Информация, адресованная неопределённому кругу лиц и направленная на благотворительные и общественно полезные цели, а также обеспечение интересов государства. Отдельный режим ФЗ-38; заказчики — НКО, государство, бизнес в рамках КСО; льготы на размещение.</div><span class="src">ФЗ-38, ст. 3, 10</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Ненадлежащая реклама</div><span class="hint">виды и ответственность</span></div>
+        <div class="face back"><div class="a">Недобросовестная (некорректные сравнения, дискредитация конкурентов), недостоверная (ложные сведения о свойствах, цене, гарантиях), неэтичная (оскорбительные образы). Ответственность несут рекламодатель, производитель и распространитель.</div><span class="src">ФЗ-38, ст. 5, 38</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Нативная реклама</div><span class="hint">ответ на избегание</span></div>
+        <div class="face back"><div class="a">Формат, мимикрирующий под контент площадки: интеграции, спонсорские материалы, рекомендации блогеров. Ответ индустрии на баннерную слепоту и адблок. Спорный слой маркировки: что считать «органичной интеграцией».</div><span class="src">отраслевая практика digital</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Таргетинг и приватность</div><span class="hint">чувствительные данные</span></div>
+        <div class="face back"><div class="a">Адресная реклама по профилю пользователя: интересы, поведение, геолокация, чувствительные категории. Повышает релевантность, но вторгается в личное пространство. Регулируется законом о персональных данных и правилами площадок.</div><span class="src">ФЗ-152; отраслевые нормы</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Регулирование рекламы</div><span class="hint">многоуровневая система</span></div>
+        <div class="face back"><div class="a">ФЗ-38 «О рекламе» (2006, надзор ФАС) → маркировка интернет-рекламы (2022) → отраслевые кодексы и саморегулирование → этика рекламиста. Отдельно: запрет табака (ФЗ-15, 2013), ограничения алкоголя (ст. 21), режим социальной рекламы.</div><span class="src">ФЗ-38; ФЗ-15</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Двойственный эффект</div><span class="hint">институт общества</span></div>
+        <div class="face back"><div class="a">Реклама информирует, финансирует медиа и поддерживает конкуренцию — но создаёт шум, манипулирует образами и давит на выбор. Оценивать нужно по обеим чашам весов. Та же логика инструмента и цены, что у пропаганды в ЛК6.</div><span class="src">сквозная тема курса</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ АКТ 5 ═══════════ -->
+
+<section class="slide s-section" data-num="05" data-title="Акт 5 · Технология">
+      <h2>Технология рекламы</h2>
+<div class="content">
+    <p class="sub">Рынок, ниша, целевая группа, УСВ и УТП, пользовательские сценарии, каналы и воронка.</p>
+</div>
+</section>
+
+<section class="slide" data-title="Рынок и ниша">
+      <div class="kicker">Откуда берётся рекламная задача</div>
+    <h2>Спрос, предложение, рынок, ниша</h2>
+<div class="content">
+    <div class="diagram"><svg viewBox="0 0 1100 400" role="img" aria-label="Пересечение спроса и предложения образует рынок, внутри рынка ниша">
+      <g class="draw" stroke="#16140F" stroke-width="3" fill="none">
+        <circle cx="400" cy="200" r="170"/>
+        <circle cx="640" cy="200" r="170"/>
+      </g>
+      <circle cx="520" cy="200" r="52" fill="#FBF3D2" stroke="#C42B1C" stroke-width="3"/>
+      <g fill="#16140F" font-weight="700" text-anchor="middle">
+        <text x="300" y="120" font-size="22">СПРОС</text>
+        <text x="300" y="148" font-size="14" fill="#5C574B">боль + платёжеспособность</text>
+        <text x="740" y="120" font-size="22">ПРЕДЛОЖЕНИЕ</text>
+        <text x="740" y="148" font-size="14" fill="#5C574B">свойства товара + цена</text>
+        <text x="520" y="195" font-size="17" fill="#C42B1C">НИША</text>
+        <text x="520" y="218" font-size="12" fill="#5C574B">незакрытая боль ЦГ</text>
+        <text x="520" y="330" font-size="18">РЫНОК = пересечение спроса и предложения</text>
+      </g>
+    </svg></div>
+    <div class="chips" style="margin-top:10px">
+      <span class="chip red">ниша = боль конкретной ЦГ, которую никто не закрыл</span>
+      <span class="chip">реклама соединяет свойство товара с этой болью</span>
+    </div>
+  </div>
+<aside class="notes">Ниша — не «маленький рынок», а незакрытая боль. Отсюда вся технология: найти боль → найти свойство → собрать предложение.</aside>
+</section>
+
+<section class="slide" data-title="Целевая группа">
+      <div class="kicker">Сегментация → ЦГ → позиционирование</div>
+    <h2>Целевая группа: кому именно мы говорим</h2>
+<div class="content">
+    <div class="cols c2" style="align-items:start">
+      <div class="card yellow">
+        <span class="ic">☺</span><h4>Учебная персона (по методике ВГУ)</h4>
+        <p><b>Марина, 27</b>, маркетолог, доход средний+, живёт одна, работает 10 часов в день. <b>Боль:</b> «нет времени готовить полезно, а фастфуд надоел». <b>Триггер:</b> доставка готовых рационов с понятным составом. Говорить с ней о «выгоде семьи» бессмысленно — её боль другая.</p>
+      </div>
+      <div>
+        <div class="termgrid" style="grid-template-columns:1fr">
+          <div class="term"><div class="t">География</div><div class="d">страна, город, климат, плотность населения.</div></div>
+          <div class="term"><div class="t">Демография</div><div class="d">возраст, пол, доход, образование, семья.</div></div>
+          <div class="term"><div class="t">Психография</div><div class="d">ценности, стиль жизни, интересы, страхи.</div></div>
+          <div class="term"><div class="t">Поведение</div><div class="d">повод покупки, лояльность, интенсивность использования.</div></div>
+        </div>
+      </div>
+    </div>
+    <p style="font:600 17px/1.45 Manrope,sans-serif;color:#5C574B;margin-top:14px">Сегментация делит рынок на группы с похожими болями; ЦГ — выбранная группа; позиционирование — место товара в её голове. Персона — рабочий портрет ЦГ, а не реальный человек.</p>
+</div>
+</section>
+
+<section class="slide" data-title="УТП Ривза">
+  <div class="kicker">1940–1950-е · рационалистическая парадигма</div>
+  <h2>УТП: три критерия Россера Ривза</h2>
+  <div class="content">
+    <ol class="biglist">
+      <li><b>Конкретное предложение.</b> Не «качество» и «стиль», а выгода: купи этот товар — получишь вот это конкретное благо.</li>
+      <li><b>Уникальность.</b> Предложение таково, что конкуренты не могут его дать — или ещё не заявляли его. Уникален может быть и рассказ о свойстве (кейс Pepsodent).</li>
+      <li><b>Сила.</b> Предложение достаточно весомо, чтобы привести к товару новые массы людей.</li>
+    </ol>
+    <div class="quote" style="margin-top:18px">
+      M&amp;M’s: «Тает во рту, а не в руках» — УТП самого Ривза: конкретная выгода (не пачкает руки), уникальная (шоколад в сахарной оболочке), массовая.
+      <span class="src">классический пример УТП; реклама M&amp;M’s, 1954</span>
+    </div>
+  </div>
+  <aside class="notes">Ривз, «Reality in Advertising» (1961). Ключевой сдвиг: уникальность может жить не в товаре, а в коммуникации — свойство общее, но первым о нём заявил ты. M&amp;M's — хрестоматийное УТП, созданное самим Ривзом. Мост к формуле УСВ + боль = УТП.</aside>
+</section>
+
+<section class="slide compact" data-title="УСВ + боль = УТП" style="background-image:none">
+  <div class="kicker anim">// Формула курса · центральная схема лекции</div>
+  <h2 class="anim">Как из свойства рождается предложение</h2>
+  <div class="content" style="justify-content:flex-start;align-items:stretch">
+    <svg viewBox="0 0 1100 300" font-family="Manrope, sans-serif" style="width:100%;height:auto;max-height:300px;display:block" role="img" aria-label="Одно УСВ камеры — разные УТП для разных ЦГ; оптика и алгоритмы — разные УСВ, одно УТП">
+      <defs><marker id="ah5d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16140F"/></marker></defs>
+      <text x="30" y="20" font-size="18" font-weight="900" fill="#C13A2B">ОДНО УСВ → РАЗНЫЕ УТП</text>
+      <rect x="30" y="32" width="260" height="110" fill="#FFFDF5" stroke="#16140F" stroke-width="3"/>
+      <text x="160" y="56" font-size="15" font-weight="900" text-anchor="middle">КАМЕРА ТЕЛЕФОНА</text>
+      <text x="160" y="78" font-size="12" text-anchor="middle" fill="#5C574B">УСВ: продвинутая оптика</text>
+      <text x="160" y="97" font-size="12" text-anchor="middle" fill="#5C574B">+ алгоритмы обработки</text>
+      <text x="160" y="116" font-size="12" text-anchor="middle" fill="#5C574B">снимает в темноте</text>
+      <g stroke="#16140F" stroke-width="3" fill="none">
+        <path d="M290,70 L555,54" marker-end="url(#ah5d)"/>
+        <path d="M290,87 L555,102" marker-end="url(#ah5d)"/>
+        <path d="M290,104 L555,150" marker-end="url(#ah5d)"/>
+      </g>
+      <rect x="560" y="32" width="510" height="44" fill="#BFE3D2" stroke="#16140F" stroke-width="3"/>
+      <text x="575" y="50" font-size="13" font-weight="700">ЦГ «снимают для себя»</text>
+      <text x="575" y="68" font-size="12">УТП: «красивое фото на автомате — достал и снял»</text>
+      <rect x="560" y="80" width="510" height="44" fill="#BFE3D2" stroke="#16140F" stroke-width="3"/>
+      <text x="575" y="98" font-size="13" font-weight="700">ЦГ «видеографы и блогеры»</text>
+      <text x="575" y="116" font-size="12">УТП: «стабилизация 4K — профессиональное видео без штатива»</text>
+      <rect x="560" y="128" width="510" height="44" fill="#BFE3D2" stroke="#16140F" stroke-width="3"/>
+      <text x="575" y="146" font-size="13" font-weight="700">ЦГ «студенты и деловые»</text>
+      <text x="575" y="164" font-size="12">УТП: «чёткий скан документа — сфоткал и отправил»</text>
+      <text x="30" y="195" font-size="18" font-weight="900" fill="#C13A2B">НЕСКОЛЬКО УСВ → ОДНО УТП</text>
+      <rect x="30" y="207" width="260" height="40" fill="#F5C518" stroke="#16140F" stroke-width="3"/>
+      <text x="160" y="232" font-size="13" font-weight="700" text-anchor="middle">УСВ: продвинутая оптика</text>
+      <rect x="30" y="252" width="260" height="40" fill="#BFE3D2" stroke="#16140F" stroke-width="3"/>
+      <text x="160" y="277" font-size="12.5" font-weight="700" text-anchor="middle">УСВ: алгоритмы обработки</text>
+      <g stroke="#16140F" stroke-width="3" fill="none">
+        <path d="M290,227 L555,242" marker-end="url(#ah5d)"/>
+        <path d="M290,272 L555,252" marker-end="url(#ah5d)"/>
+      </g>
+      <rect x="560" y="207" width="510" height="85" fill="#FFFDF5" stroke="#C13A2B" stroke-width="4"/>
+      <text x="575" y="232" font-size="13" font-weight="900" fill="#C13A2B">ЦГ «мобильные фотографы»</text>
+      <text x="575" y="253" font-size="12">УТП: «ночной режим — чистый кадр в темноте без штатива»</text>
+      <text x="575" y="273" font-size="11.5" fill="#5C574B">оптика собирает свет, алгоритмы убирают шум — одно обещание</text>
+    </svg>
+    <div style="display:flex;gap:14px;justify-content:center;align-items:center;margin:8px 0;flex-wrap:nowrap"><div style="background:#F5C518;border:3px solid #16140F;padding:8px 16px;text-align:center;color:#16140F"><div style="font:900 24px/1.1 Unbounded,sans-serif">УСВ</div><div style="font:700 10px/1.2 'JetBrains Mono',monospace;opacity:.8;margin-top:3px">свойство товара</div></div><div style="font:900 26px/1 Unbounded,sans-serif;color:#16140F">+</div><div style="background:#BFE3D2;border:3px solid #16140F;padding:8px 16px;text-align:center;color:#16140F"><div style="font:900 24px/1.1 Unbounded,sans-serif">БОЛЬ ЦГ</div><div style="font:700 10px/1.2 'JetBrains Mono',monospace;opacity:.8;margin-top:3px">задача аудитории</div></div><div style="font:900 26px/1 Unbounded,sans-serif;color:#16140F">=</div><div style="background:#C13A2B;border:3px solid #16140F;padding:8px 16px;text-align:center;color:#FFFDF5"><div style="font:900 24px/1.1 Unbounded,sans-serif">УТП</div><div style="font:700 10px/1.2 'JetBrains Mono',monospace;opacity:.8;margin-top:3px">торговое предложение</div></div></div>
+    <p class="lead anim" style="font-size:16px">Слева направо: одно свойство камеры адресуется боли конкретной ЦГ (снять без настроек / смонтировать видео / оцифровать документ). Справа налево: оптика и алгоритмы — разные УСВ, но вместе дают одно обещание для одной ЦГ.</p>
+  </div>
+  <aside class="notes">Главная схема лекции. Проговорите обе стрелки: УСВ→УТП через боль ЦГ (одно свойство — три разных обещания трём группам) и несколько УСВ→одно УТП (оптика+алгоритмы дают одно обещание «ночной режим»). Напомните: УТП Ривза — про товар, позиционирование — про место в голове; здесь мы строим сообщение из свойства и боли.</aside>
+</section>
+
+<section class="slide" data-title="Пользовательские сценарии">
+      <div class="kicker">Когда продукт используют не по назначению</div>
+    <h2>Пользовательские сценарии рождают новые продукты</h2>
+<div class="content">
+    <div class="cols c3">
+      <div class="card yellow"><span class="ic">▣</span><h4>Сода Arm &amp; Hammer</h4><p>Задумана для выпечки. Покупатели ставят открытую коробку в холодильник — от запаха. Компания замечает сценарий и выпускает линейку дезодорантов для холодильника, продвигая новое применение.</p></div>
+      <div class="card blue"><span class="ic">◌</span><h4>Пупырчатая плёнка</h4><p>1957: изобретена как фактурные обои. Провал. Потом — утеплитель теплиц. В 1960 IBM использует её для защиты компьютера 1401 при перевозке. Так рождается упаковочная индустрия.</p></div>
+      <div class="card mint"><span class="ic">✎</span><h4>Play-Doh</h4><p>Средство для чистки обоев от копоти (Kutol). Воспитательницы детских садов лепят из него фигурки. В 1956 продукт перезапускают как пластилин: убрали моющее, добавили цвет и запах.</p></div>
+    </div>
+    <div class="formula" style="margin-top:18px;font-size:24px">Сценарий → новая боль → новое УСВ-обещание → новый продукт<small>Наблюдайте, как люди используют продукт на самом деле: «неправильное» применение показывает боль, которую производитель не закладывал. Реклама нового продукта = УСВ + эта новая боль.</small></div>
+  </div>
+<aside class="notes">Метод: полевое наблюдение и анализ отзывов вместо опросов «что бы вы хотели». Пользователь уже голосует поведением. Свяжите с JTBD-логикой: покупают не товар, а решение задачи.</aside>
+</section>
+
+<section class="slide" data-title="Виды и типы рекламы">
+      <div class="kicker">Классификация</div>
+    <h2>Виды и типы рекламы</h2>
+<div class="content">
+    <table class="vstab">
+      <tr><th>Критерий</th><th>Виды</th><th>Пример</th></tr>
+      <tr><td class="k">По цели</td><td>коммерческая · социальная · политическая</td><td>скидка на кроссовки · «пристегнись» · агитация перед выборами</td></tr>
+      <tr><td class="k">По адресату</td><td>B2C · B2B</td><td>йогурт в супермаркете · станки для завода</td></tr>
+      <tr><td class="k">По каналу</td><td>ATL (медиа) · BTL (ниже линии) · digital</td><td>ТВ-ролик · промо в магазине · таргет в соцсети</td></tr>
+      <tr><td class="k">По охвату</td><td>массовая · нишевая · персональная</td><td>федеральный ролик · журнал для рыбаков · письмо по имени</td></tr>
+      <tr><td class="k">По задаче в воронке</td><td>имиджевая · продуктовая · стимулирующая</td><td>«мы — про спорт» · «вот эта модель» · «купи сегодня −30%»</td></tr>
+    </table>
+  </div>
+<aside class="notes">ATL/BTL — отраслевой жаргон: «выше/ниже линии» бюджета. Не путайте политическую рекламу и пропаганду: первая регулируется выборным законом, вторая — нет (ЛК6).</aside>
+</section>
+
+<section class="slide" data-title="Каналы и воронка">
+      <div class="kicker">AIDA (Льюис, 1898) · DAGMAR (Колли, 1961) · Lavidge–Steiner (1961)</div>
+    <h2>Воронка: от внимания к действию</h2>
+<div class="content">
+    <div class="diagram"><svg viewBox="0 0 1100 400" role="img" aria-label="Воронка AIDA и современная воронка с каналами">
+      <g class="draw" stroke="#16140F" stroke-width="3" fill="none">
+        <path d="M60 30 H460 L400 110 H120 Z"/>
+        <path d="M120 110 H400 L360 190 H160 Z"/>
+        <path d="M160 190 H360 L330 270 H190 Z"/>
+        <path d="M190 270 H330 L310 350 H210 Z"/>
+      </g>
+      <g fill="#16140F" font-weight="700" text-anchor="middle" font-size="18">
+        <text style="font-size:18px;font-weight:700;fill:#16140F;" x="260" y="78">ВНИМАНИЕ</text>
+        <text style="font-size:18px;font-weight:700;fill:#16140F;" x="260" y="158">ИНТЕРЕС</text>
+        <text style="font-size:18px;font-weight:700;fill:#16140F;" x="260" y="238">ЖЕЛАНИЕ</text>
+        <text style="font-size:18px;font-weight:700;fill:#16140F;" x="260" y="318">ДЕЙСТВИЕ</text>
+      </g>
+      <g stroke="#16140F" stroke-width="3" fill="#FFFDF5">
+        <rect x="640" y="25" width="420" height="52" fill="#E5EDF3"/>
+        <rect x="640" y="95" width="420" height="52" fill="#FBF3D2"/>
+        <rect x="640" y="165" width="420" height="52" fill="#E7F0E4"/>
+        <rect x="640" y="235" width="420" height="52" fill="#FBE9E6"/>
+        <rect x="640" y="305" width="420" height="52"/>
+      </g>
+      <g fill="#16140F" font-size="15" font-weight="700">
+        <text style="font-size:15px;font-weight:700;fill:#16140F;" x="655" y="47">ОХВАТ — наружка, ТВ, видео</text>
+        <text style="font-size:15px;font-weight:700;fill:#16140F;" x="655" y="117">ВОВЛЕЧЕНИЕ — контент, обзоры</text>
+        <text style="font-size:15px;font-weight:700;fill:#16140F;" x="655" y="187">КОНВЕРСИЯ — контекст, ретаргетинг</text>
+        <text style="font-size:15px;font-weight:700;fill:#16140F;" x="655" y="257">УДЕРЖАНИЕ — CRM, рассылки</text>
+        <text style="font-size:15px;font-weight:700;fill:#16140F;" x="655" y="327">АДВОКАЦИЯ — отзывы, рекомендации</text>
+      </g>
+      <g fill="#5C574B" font-size="13" font-weight="600">
+        <text style="font-size:13px;font-weight:600;fill:#5C574B;" x="655" y="66">задача: заметить</text>
+        <text style="font-size:13px;font-weight:600;fill:#5C574B;" x="655" y="136">задача: понять выгоду (УТП)</text>
+        <text style="font-size:13px;font-weight:600;fill:#5C574B;" x="655" y="206">задача: снять барьер покупки</text>
+        <text style="font-size:13px;font-weight:600;fill:#5C574B;" x="655" y="276">задача: повторная покупка</text>
+        <text style="font-size:13px;font-weight:600;fill:#5C574B;" x="655" y="346">задача: привести других</text>
+      </g>
+      <text x="260" y="385" font-size="15" font-weight="700" fill="#C42B1C" text-anchor="middle">AIDA · 1898</text>
+      <text x="850" y="385" font-size="15" font-weight="700" fill="#C42B1C" text-anchor="middle">СОВРЕМЕННАЯ ВОРОНКА</text>
+    </svg></div>
+  </div>
+<aside class="notes">Каждой стадии — свой канал и своё действие. Ошибка новичка: требовать продажи от охватного ролика. DAGMAR Колли добавляет измеримость целей: awareness → comprehension → conviction → action.</aside>
+</section>
+
+<section class="slide" data-title="Карточки · акт 5">
+      <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+    <h2>Акт 5 · проверь себя</h2>
+<div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">УТП</div><span class="hint">Ривз</span></div>
+        <div class="face back"><div class="a">Уникальное торговое предложение. Три условия Ривза: конкретная выгода покупателю; уникальность (конкуренты не могут или не заявляли); сила, достаточная для привлечения масс. Книга «Reality in Advertising», 1961.</div><span class="src">Ривз; Ромат, Сендеров</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">УСВ</div><span class="hint">свойство товара</span></div>
+        <div class="face back"><div class="a">Уникальное свойство товара — объективная характеристика: ингредиент, технология, конструкция, срок. УСВ само по себе не продаёт: оно становится обещанием только в связке с болью аудитории. Формула курса: УСВ + боль аудитории = УТП.</div><span class="src">рабочая формула курса</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">УСВ ↔ УТП</div><span class="hint">mapping</span></div>
+        <div class="face back"><div class="a">Одно УСВ даёт несколько УТП для разных ЦГ (веер): камера смартфона — бытовое фото, профвидео, скан документов. Несколько УСВ собираются в одно УТП для конкретной ЦГ (воронка): продвинутая оптика + алгоритмы обработки — одно обещание для мобильных фотографов. УТП всегда адресно, УСВ — нет.</div><span class="src">рабочая формула курса</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Целевая группа</div><span class="hint">ЦГ</span></div>
+        <div class="face back"><div class="a">Сегмент рынка, выбранный для коммуникации: общие боли, ценности и поведение. Критерии сегментации: география, демография, психография, поведение. Персона — учебный портрет ЦГ. Без ЦГ невозможно УТП: выгода всегда «для кого-то».</div><span class="src">пособие ВГУ, 2022; Котлер</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Ниша</div><span class="hint">не «маленький рынок»</span></div>
+        <div class="face back"><div class="a">Незакрытая боль конкретной ЦГ на пересечении спроса и предложения. Ниша задаёт рекламную задачу: соединить свойство товара с этой болью. Малый размер рынка — следствие, а не определение.</div><span class="src">рабочая рамка курса</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Пользовательский сценарий</div><span class="hint">не по назначению</span></div>
+        <div class="face back"><div class="a">Наблюдение за реальным использованием продукта, в том числе «неправильным»: сода в холодильнике, плёнка как упаковка, очиститель обоев как пластилин. Сценарий показывает новую боль → новое УСВ-обещание → новый продукт.</div><span class="src">кейсы Arm &amp; Hammer, Sealed Air, Kutol</span></div>
+      </div></div>
+    </div>
+</div>
+</section>
+<!-- ═══════════ АКТ 6 ═══════════ -->
+
+<section class="slide s-section" data-num="06" data-title="Акт 6 · Реклама и медиа">
+      <h2>Реклама и медиа</h2>
+<div class="content">
+    <p class="sub">Как реклама кормит медиа и губит их; интернет и аукцион за ваше внимание.</p>
+</div>
+</section>
+
+<section class="slide" data-title="Двойной рынок">
+      <div class="kicker">Экономика медиа</div>
+    <h2>Двойной рынок: аудитория — тоже товар</h2>
+<div class="content">
+    <div class="diagram"><svg viewBox="0 0 1100 380" role="img" aria-label="Треугольник двойного рынка медиа">
+      <g stroke="#16140F" stroke-width="3" fill="#FFFDF5">
+        <rect x="420" y="20" width="260" height="80" fill="#FBF3D2"/>
+        <rect x="60" y="260" width="280" height="80" fill="#E5EDF3"/>
+        <rect x="760" y="260" width="280" height="80" fill="#FBE9E6"/>
+      </g>
+      <g class="draw" stroke="#C42B1C" stroke-width="4" fill="none">
+        <path d="M470 100 L240 260 m16 -4 l-16 4 l6 -16"/>
+        <path d="M340 300 H760 m-14 -8 l14 8 l-14 8"/>
+        <path d="M860 260 L640 100 m4 16 l-4 -16 l16 6"/>
+      </g>
+      <g fill="#16140F" font-weight="700" text-anchor="middle">
+        <text x="550" y="55" font-size="20">СМИ</text>
+        <text x="550" y="82" font-size="14" fill="#5C574B">производят контент</text>
+        <text x="200" y="295" font-size="20">АУДИТОРИЯ</text>
+        <text x="200" y="322" font-size="14" fill="#5C574B">платит вниманием и данными</text>
+        <text x="900" y="295" font-size="20">РЕКЛАМОДАТЕЛЬ</text>
+        <text x="900" y="322" font-size="14" fill="#5C574B">платит деньгами</text>
+      </g>
+      <g fill="#5C574B" font-size="15" font-weight="600">
+        <text style="font-size:15px;font-weight:600;fill:#5C574B;" x="250" y="170">контент бесплатно/дёшево</text>
+        <text style="font-size:15px;font-weight:600;fill:#5C574B;" x="470" y="285">внимание и данные аудитории</text>
+        <text style="font-size:15px;font-weight:600;fill:#5C574B;" x="700" y="170">деньги за доступ к аудитории</text>
+      </g>
+    </svg></div>
+    <p style="font:600 18px/1.45 Manrope,sans-serif;color:#2A271F;margin-top:10px">Медиа продают не контент читателю, а внимание читателя рекламодателю. Отсюда «джинса» — оплаченные материалы под видом редакционных: граница рекламы и информации стирается за деньги.</p>
+  </div>
+<aside class="notes">Двойной рынок (dual product market) — базовая модель медиаэкономики. Спросите: кто платит за ваш любимый бесплатный сервис — и что он продаёт вместо вас?</aside>
+</section>
+
+<section class="slide" data-title="Как реклама губит медиа">
+      <div class="kicker">Обратная сторона зависимости</div>
+    <h2>Кормит — и губит</h2>
+<div class="content">
+    <ol class="biglist">
+      <li><b>Деньги уходят платформам.</b> Основная часть прироста рекламных бюджетов — у поисковиков и соцсетей: там таргетинг точнее и дешевле. Медиа теряют доход, сохраняя зависимость.</li>
+      <li><b>Эффект Craigslist.</b> Газеты жили на платных объявлениях; бесплатные онлайн-доски обрушили этот доход — и редакционные бюджеты вместе с ним.</li>
+      <li><b>Давление рекламодателя.</b> «Не пишите про наш бренд» — и редакция выбирает между принципами и платежом. Джинса и самоцензура — симптомы.</li>
+      <li><b>Контент под кликбейт.</b> Если доход зависит от показов, выигрывает заголовок, а не текст. Качество проигрывает метрике.</li>
+      <li><b>Контртренд — подписка.</b> Медиа возвращают прямую оплату читателем: меньше рекламы, больше зависимости от аудитории. Маятник качнулся обратно.</li>
+    </ol>
+  </div>
+<aside class="notes">Свяжите с ЛК4: PR-давление и рекламное давление — разные механизмы одной проблемы независимости. Подписка не панацея: она тоже фильтрует аудиторию по доходу.</aside>
+</section>
+
+<section class="slide" data-title="Digital: аукцион внимания">
+      <div class="kicker">Интернет · программатик</div>
+    <h2>Реклама в интернете: аукцион за 100 миллисекунд</h2>
+<div class="content">
+    <div class="diagram"><svg viewBox="0 0 1100 300" role="img" aria-label="Схема RTB-аукциона">
+      <g stroke="#16140F" stroke-width="3" fill="#FFFDF5">
+        <rect x="20" y="90" width="180" height="90" fill="#E5EDF3"/>
+        <rect x="250" y="90" width="180" height="90"/>
+        <rect x="480" y="90" width="200" height="90" fill="#FBF3D2"/>
+        <rect x="730" y="90" width="180" height="90"/>
+        <rect x="950" y="90" width="130" height="90" fill="#FBE9E6"/>
+      </g>
+      <g class="draw" stroke="#C42B1C" stroke-width="4" fill="none">
+        <path d="M200 135 h45 m-12 -8 l12 8 l-12 8"/>
+        <path d="M430 135 h45 m-12 -8 l12 8 l-12 8"/>
+        <path d="M680 135 h45 m-12 -8 l12 8 l-12 8"/>
+        <path d="M910 135 h35 m-12 -8 l12 8 l-12 8"/>
+      </g>
+      <g fill="#16140F" font-weight="700" text-anchor="middle" font-size="16">
+        <text style="font-size:16px;font-weight:700;fill:#16140F;" x="110" y="125">ПОЛЬЗОВАТЕЛЬ</text>
+        <text style="font-size:16px;font-weight:700;fill:#16140F;" x="110" y="150" font-size="12" fill="#5C574B">открывает страницу</text>
+        <text style="font-size:16px;font-weight:700;fill:#16140F;" x="340" y="125">SSP</text>
+        <text style="font-size:16px;font-weight:700;fill:#16140F;" x="340" y="150" font-size="12" fill="#5C574B">сторона площадки</text>
+        <text style="font-size:16px;font-weight:700;fill:#16140F;" x="580" y="125">БИРЖА</text>
+        <text style="font-size:16px;font-weight:700;fill:#16140F;" x="580" y="150" font-size="12" fill="#5C574B">аукцион ~100 мс</text>
+        <text style="font-size:16px;font-weight:700;fill:#16140F;" x="820" y="125">DSP</text>
+        <text style="font-size:16px;font-weight:700;fill:#16140F;" x="820" y="150" font-size="12" fill="#5C574B">ставки рекламодателей</text>
+        <text style="font-size:16px;font-weight:700;fill:#16140F;" x="1015" y="125">ПОКАЗ</text>
+        <text style="font-size:16px;font-weight:700;fill:#16140F;" x="1015" y="150" font-size="12" fill="#5C574B">победивший баннер</text>
+      </g>
+      <text x="550" y="240" font-size="16" font-weight="600" fill="#5C574B" text-anchor="middle">Пока страница грузится, рекламные системы торгуются за право показать вам сообщение.</text>
+    </svg></div>
+    <div class="chips" style="margin-top:12px">
+      <span class="chip red">контекст — ловит намерение («купить кроссовки»)</span>
+      <span class="chip">таргетинг — ловит профиль (интересы, поведение)</span>
+      <span class="chip">программатик — автоматизирует закупку</span>
+    </div>
+  </div>
+<aside class="notes">RTB (real-time bidding) — индустриальный стандарт с начала 2010-х. Ключевой сдвиг: покупают не место в газете, а конкретного человека с конкретным намерением.</aside>
+</section>
+
+<section class="slide" data-title="Цена персонализации">
+      <div class="kicker">Обратная сторона точности</div>
+    <h2>Цена персонализации: данные, пузыри, надзор</h2>
+<div class="content">
+    <div class="cols c2">
+      <div class="card blue"><span class="ic">◉</span><h4>Данные как сырьё</h4><p>Таргетинг работает на профилях: cookies, идентификаторы устройств, история покупок и геолокация. Персонализация требует слежения; согласие пользователя часто формально.</p></div>
+      <div class="card yellow"><span class="ic">◯</span><h4>Пузырь фильтров</h4><p>Элай Паризер (2011): алгоритмы показывают то, с чем вы уже согласны. Реклама усиливает эффект: вам продают то, что вы уже хотели, — мир сужается до профиля.</p></div>
+      <div class="card red"><span class="ic">▤</span><h4>Надзорный капитализм</h4><p>Шошана Зубофф (2019): поведенческие данные становятся сырьём для предсказания и модификации поведения. Реклама — ранний и самый массовый пример этой логики.</p></div>
+      <div class="card mint"><span class="ic">⚖</span><h4>Правовой ответ</h4><p>152-ФЗ о персональных данных, маркировка интернет-рекламы (erid, ЕРИР), GDPR в ЕС. Регулирование догоняет технологию: прозрачность становится требованием закона.</p></div>
+    </div>
+  </div>
+<aside class="notes">Зубофф и Паризер — обязательные имена для экзамена по критике digital-рекламы. Не демонизируйте таргетинг: он же снижает шум и делает рекламу релевантнее. Вопрос — в согласии и прозрачности.</aside>
+</section>
+
+<section class="slide" data-title="Метрики рекламы">
+      <div class="kicker">Язык digital-рекламы</div>
+    <h2>Метрики: как считают эффективность</h2>
+<div class="content">
+    <div class="termgrid">
+      <div class="term"><div class="t">CTR — click-through rate</div><div class="d">Клики ÷ показы. Доля тех, кто кликнул. Меряет привлекательность сообщения, не продажи.</div></div>
+      <div class="term"><div class="t">CPM — cost per mille</div><div class="d">Цена за 1000 показов. Базовая единица закупки охвата.</div></div>
+      <div class="term"><div class="t">CPC — cost per click</div><div class="d">Цена за клик. Оплата за переход, а не за показ.</div></div>
+      <div class="term"><div class="t">CPA — cost per action</div><div class="d">Цена за целевое действие: заявку, покупку, установку. Ближе к бизнес-результату.</div></div>
+      <div class="term"><div class="t">CR — conversion rate</div><div class="d">Конверсии ÷ клики (или визиты). Доля дошедших до действия.</div></div>
+      <div class="term"><div class="t">ROMI — return on marketing investment</div><div class="d">(Доход от маркетинга − затраты) ÷ затраты. Итоговая окупаемость.</div></div>
+    </div>
+    <p style="font:600 17px/1.45 Manrope,sans-serif;color:#5C574B;margin-top:14px">Метрика — не цель: высокий CTR при нулевой конверсии означает, что сообщение обещает не то, что даёт продукт. Воронка (акт 5) связывает метрики со стадиями.</p>
+</div>
+</section>
+
+<section class="slide" data-title="Карточки · акт 6">
+      <div class="kicker">Экзаменационные карточки · клик — переворот</div>
+    <h2>Акт 6 · проверь себя</h2>
+<div class="content">
+    <div class="flipgrid g3">
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Двойной рынок медиа</div><span class="hint">аудитория — товар</span></div>
+        <div class="face back"><div class="a">Медиа работают на двух рынках: продают контент аудитории (часто бесплатно) и внимание аудитории рекламодателю. Следствия: зависимость от рекламных бюджетов, джинса, кликбейт; контртренд — платная подписка.</div><span class="src">медиаэкономика; Гавра</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Нативная реклама</div><span class="hint">мимикрия под контент</span></div>
+        <div class="face back"><div class="a">Реклама, совпадающая с формой и функцией площадки: статья «под редакцию», интеграция в ленту, продакт-плейсмент. Ответ на баннерную слепоту и адблок. В РФ подлежит маркировке; граница с «органичной интеграцией» — предмет споров.</div><span class="src">ФЗ-38, ст. 2, 18.1</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Программатик и RTB</div><span class="hint">аукцион ~100 мс</span></div>
+        <div class="face back"><div class="a">Автоматизированная закупка рекламы: SSP (площадка) выставляет показ на биржу, DSP (рекламодатели) торгуются в реальном времени, побеждает лучшая ставка. Покупают не место, а контакт с конкретным пользователем.</div><span class="src">индустриальный стандарт digital</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Таргетинг</div><span class="hint">и контекст</span></div>
+        <div class="face back"><div class="a">Нацеливание рекламы по данным о пользователе: интересы, поведение, гео, демография. Контекстная реклама ловит намерение (поисковый запрос), таргетированная — профиль. Точность снижает шум, но требует данных и согласия.</div><span class="src">практика digital-рекламы</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Пузырь фильтров</div><span class="hint">Паризер, 2011</span></div>
+        <div class="face back"><div class="a">Элай Паризер: алгоритмическая персонализация изолирует пользователя от несозвучной информации. Реклама усиливает эффект, замыкая желания на уже известном профиле. Критика: сужение публичной сферы и манипулируемость.</div><span class="src">Pariser, The Filter Bubble, 2011</span></div>
+      </div></div>
+      <div class="flip"><div class="flip-in">
+        <div class="face"><div class="q">Метрики рекламы</div><span class="hint">CTR, CPM, CPC, CPA, CR, ROMI</span></div>
+        <div class="face back"><div class="a">CTR — клики/показы; CPM — цена 1000 показов; CPC — цена клика; CPA — цена целевого действия; CR — конверсии/клики; ROMI — окупаемость маркетинга. Метрика стадии воронки не равна бизнес-результату: высокий CTR возможен при нулевых продажах.</div><span class="src">практика digital-рекламы</span></div>
+      </div></div>
+    </div>
+</div>
+</section>
+
+<!-- ═══════════ ФИНАЛ ═══════════ -->
+
+<section class="slide" data-title="Ответ на сквозной вопрос">
+      <div class="kicker">Возврат к началу</div>
+    <h2>Где кончается информация и начинается управление желаниями?</h2>
+<div class="content">
+    <div class="cols c3">
+      <div class="card blue"><span class="ic">§</span><h4>По закону</h4><p>Там, где появляется цель продвижения и оплаченный интерес: ФЗ-38 требует маркировки и достоверности. Информация нейтральна — реклама заинтересована.</p></div>
+      <div class="card yellow"><span class="ic">⇄</span><h4>По коммуникации</h4><p>Там, где сообщение становится убеждающим: идентифицированный спонсор платит за изменение установок и поведения, а не за снижение неопределённости.</p></div>
+      <div class="card red"><span class="ic">⚖</span><h4>По этике</h4><p>Там, где мотив скрыт: управление желаниями начинается, когда аудитория не знает, кто и зачем говорит. Прозрачность мотива — главная этическая граница.</p></div>
+    </div>
+    <div class="quote" style="margin-top:18px">
+      Реклама честна, когда её выгода открыта. Опасна не реклама, а замаскированное управление.
+      <span class="src">вывод курса · проверьте его на кейсах ЛК4 и ЛК6</span>
+    </div>
+</div>
+</section>
+
+<section class="slide compact" data-title="Литература · российская">
+      <div class="kicker">Рекомендуемая литература · упор на воронежскую и петербургскую школы</div>
+    <h2>Литература: новые российские учебники</h2>
+<div class="content">
+    <ol class="biglist refs" style="font-size:19px">
+      <li><b>Теория и практика рекламы и связей с общественностью</b> : учебное пособие / под ред. В. В. Тулупова. — Воронеж : Издательский дом ВГУ, 2022. — 364 с. — ISBN 978-5-9273-3514-5. <i>Воронежская школа, журфак ВГУ; основной источник фактуры лекции.</i></li>
+      <li><b>Ромат Е. В., Сендеров Д. В.</b> Реклама : учебник для вузов. — 9-е изд. — СПб. : Питер, 2022. — 544 с. — ISBN 978-5-4461-1947-9.</li>
+      <li><b>Гавра Д. П.</b> Основы теории коммуникации : учебник. — СПб. : Питер, 2011. — 288 с.; 2-е изд. — М. : Юрайт, 2025. — 231 с. — ISBN 978-5-534-06317-2. <i>Петербургская школа.</i></li>
+      <li><b>Лебедев-Любимов А. Н.</b> Психология рекламы. — СПб. : Питер, 2006 (серия «Мастера психологии»). <i>Петербургская школа психологии рекламы.</i></li>
+      <li><b>Евстафьев В. А., Пасютина Е. В.</b> Реклама: теория и практика. — М. : Дашков и К°, 2016.</li>
+      <li><b>Шарков Ф. И.</b> Реклама и PR : учебник. — М. : Дашков и К°, 2022.</li>
+      <li><b>Панкратов А. С.</b> Реклама в системе маркетинговых коммуникаций. — М. : Дашков и К°, 2022.</li>
+      <li><b>Яковлев И. П.</b> Основы теории коммуникаций : электронное учебное пособие. — СПб. : ИЭО СПбУТУиЭ, 2009. — ISBN 978-5-94047-549-1. — <b>ЭБС «Лань»: e.lanbook.com/book/63829</b> (доступ проверен).</li>
+    </ol>
+    <p style="font:600 16px/1.45 Manrope,sans-serif;color:#5C574B;margin-top:12px">О наличии остальных книг в ЭБС «Лань»: каталог системы закрыт для внешнего поиска, подтвердить не удалось — проверяйте через доступ вашего вуза. В «Айбукс» подтверждён Ромат/Сендеров (ibooks.ru/bookshelf/382434).</p>
+</div>
+</section>
+
+<section class="slide compact" data-title="Литература · классика">
+      <div class="kicker">Классика профессии · для углублённого чтения</div>
+    <h2>Литература: классика рекламы</h2>
+<div class="content">
+    <ol class="biglist refs" style="font-size:19px">
+      <li><b>Хопкинс К.</b> Scientific Advertising (1923); рус. изд. «Научная реклама». Манифест измеримой рекламы.</li>
+      <li><b>Ривз Р.</b> Reality in Advertising (1961). Первоисточник концепции УТП.</li>
+      <li><b>Огилви Д.</b> Confessions of an Advertising Man (1963); рус. «Откровения рекламиста». Образ марки и этика профессии.</li>
+      <li><b>Рис А., Траут Дж.</b> Positioning: The Battle for Your Mind (1981); рус. «Позиционирование: битва за умы». Место товара в голове потребителя.</li>
+      <li><b>Уэллс У., Мориарти С., Бернетт Дж.</b> Реклама: принципы и практика. — СПб. : Питер. Систематический учебник индустрии.</li>
+    </ol>
+    <div class="quote" style="margin-top:16px">
+      Продолжение — ЛК6 «Пропаганда»: те же задачи влияния, другие инструменты и другая этика. Литература: Почепцов, Доценко, Кара-Мурза, Эллюль.
+      <span class="src">сквозная линия курса</span>
+    </div>
+</div>
+</section>
+
+<section class="slide" data-title="Тайминг">
+      <div class="kicker">180 минут · план занятия</div>
+    <h2>Тайминг лекции</h2>
+<div class="content">
+    <ol class="biglist">
+      <li><b>Введение + акт 1</b> — 30 мин: определения, признаки, место в маркетинге.</li>
+      <li><b>Акт 2</b> — 30 мин: история от Помпей до НЭПа; разбор иллюстраций.</li>
+      <li><b>Акт 3</b> — 25 мин: функции и парадигмы; обсуждение «продажи идей».</li>
+      <li><b>Акт 4</b> — 25 мин: давление, избегание, регулирование; кейс из ленты студентов.</li>
+      <li><b>Акт 5</b> — 40 мин: технология; практикум «собери УТП для Марины».</li>
+      <li><b>Акт 6</b> — 25 мин: медиа и digital; дискуссия о цене персонализации.</li>
+      <li><b>Финал</b> — 5 мин: ответ на сквозной вопрос, литература, мост к ЛК6.</li>
+    </ol>
+  </div>
+<aside class="notes">Практикум акта 5: дайте УСВ (например, «двойная камера смартфона») и три ЦГ — студенты собирают три УТП; затем наоборот: три свойства → одно УТП для одной ЦГ.</aside>
+</section>
+
+<section class="slide s-title" data-title="Финал">
+      <div class="kicker">Лекция 05 завершена</div>
+    <h2>Реклама закончилась.<br>Вопросы — нет.</h2>
+<div class="content">
+    <p class="sub">Дальше — ЛК6: пропаганда как массовая коммуникация. Те же задачи влияния, но другие инструменты и полное игнорирование нравственных ограничений.</p>
+    <div class="chips">
+      <span class="chip red">44 карточки — для повторения</span>
+      <span class="chip">заметки — S</span>
+      <span class="chip">обзор — O</span>
+      <span class="chip">следующая лекция — ЛК6</span>
+    </div>
+</div>
+</section>
+
+</div></div><!-- /stage /viewport -->
+
+<script src="js/core.js"></script>
+<div id="deckctl" role="toolbar" aria-label="Управление лекцией">
+  <button type="button" data-k="ArrowLeft" title="Назад (стрелка влево)" onmousedown="event.preventDefault()">&#8249;</button>
+  <button type="button" data-k="ArrowRight" title="Вперёд (стрелка вправо)" onmousedown="event.preventDefault()">&#8250;</button>
+  <span class="sep"></span>
+  <span class="track"><span class="fill" id="ctlFill"></span></span>
+  <span class="cnt" id="ctlCnt">01 / 01</span>
+  <span class="sep"></span>
+  <button type="button" data-k="o" title="Обзор (O)" onmousedown="event.preventDefault()">&#9776;</button>
+  <button type="button" data-k="s" title="Заметки (S)" onmousedown="event.preventDefault()">&#182;</button>
+  <button type="button" data-k="p" title="Пауза (P)" onmousedown="event.preventDefault()">&#10074;&#10074;</button>
+  <button type="button" data-k="f" title="Полный экран (F)" onmousedown="event.preventDefault()">&#9974;</button>
+  <button type="button" id="ctlHelp" title="Справка" onmousedown="event.preventDefault()">?</button>
+</div>
+<div id="deckhelp"><b>&#8592; &#8594;</b> / пробел — навигация<br><b>O</b> — обзор · <b>S</b> — заметки<br><b>P</b> — пауза · <b>F</b> — полный экран<br><b>Esc</b> — закрыть · клик по карточке — ответ</div>
+<script>
+(function(){
+  function fire(key){document.dispatchEvent(new KeyboardEvent('keydown',{key:key,bubbles:true,cancelable:true}));}
+  var ctl=document.getElementById('deckctl'); if(!ctl)return;
+  ctl.querySelectorAll('button[data-k]').forEach(function(b){b.addEventListener('click',function(){fire(b.getAttribute('data-k'));});});
+  var help=document.getElementById('deckhelp'),hb=document.getElementById('ctlHelp');
+  hb.addEventListener('click',function(){help.style.display=help.style.display==='block'?'none':'block';});
+  document.addEventListener('click',function(e){if(help&&!help.contains(e.target)&&e.target!==hb)help.style.display='none';});
+  var fill=document.getElementById('ctlFill'),cnt=document.getElementById('ctlCnt');
+  function pad(n){return String(n).padStart(2,'0');}
+  function upd(){
+    var slides=document.querySelectorAll('#stage section.slide, #stage section.s-section');
+    var act=document.querySelector('#stage section.is-active');
+    var i=Array.prototype.indexOf.call(slides,act); if(i<0)i=0;
+    var total=slides.length;
+    if(fill)fill.style.width=(total>1?(i/(total-1)*100):100)+'%';
+    if(cnt)cnt.textContent=pad(i+1)+' / '+pad(total);
+  }
+  var stage=document.getElementById('stage');
+  if(stage&&window.MutationObserver){new MutationObserver(upd).observe(stage,{subtree:true,attributes:true,attributeFilter:['class']});}
+  window.addEventListener('hashchange',upd); upd();
+})();
+</script>
+</body>
+</html>

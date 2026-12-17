@@ -1,0 +1,191 @@
+{
+ "l7-01-sputnik.jpg": {
+  "title": "File:Первый в мире искусственный спутник Земли.jpg",
+  "caption": "Спу́тник-1 — первый искусственный спутник Земли, 1957",
+  "license": "CC BY-SA 3.0",
+  "artist": "Andrey Butko",
+  "page": "https://commons.wikimedia.org/wiki/File%3A%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bytes": 416801
+ },
+ "l7-02-baran.jpg": {
+  "title": "File:Paul Baran.jpg",
+  "caption": "Пол Бэран, сотрудник RAND",
+  "license": "CC BY-SA 3.0",
+  "artist": "Andreu Veà, WiWiW.org",
+  "page": "https://commons.wikimedia.org/wiki/File%3APaul_Baran.jpg",
+  "w": 175,
+  "h": 237,
+  "bytes": 60100
+ },
+ "l7-03-arpanet-1969.jpg": {
+  "title": "File:A sketch of the ARPANET in December 1969.png",
+  "caption": "Схема ARPANET, декабрь 1969",
+  "license": "Public domain",
+  "artist": "DARPA",
+  "page": "https://commons.wikimedia.org/wiki/File%3AA_sketch_of_the_ARPANET_in_December_1969.png",
+  "w": 2057,
+  "h": 3003,
+  "bytes": 4007005
+ },
+ "l7-04-arpanet-1977.png": {
+  "title": "File:Arpanet logical map, march 1977.png",
+  "caption": "Логическая карта ARPANET, март 1977",
+  "license": "Public domain",
+  "artist": "ARPANET",
+  "page": "https://commons.wikimedia.org/wiki/File%3AArpanet_logical_map%2C_march_1977.png",
+  "w": 1000,
+  "h": 716,
+  "bytes": 39563
+ },
+ "l7-05-licklider.jpg": {
+  "title": "File:Portrait of J. C. R. Licklider.jpg",
+  "caption": "Дж. К. Р. Ликлайдер",
+  "license": "Public domain",
+  "artist": "Unknown authorUnknown author",
+  "page": "https://commons.wikimedia.org/wiki/File%3APortrait_of_J._C._R._Licklider.jpg",
+  "w": 661,
+  "h": 882,
+  "bytes": 89046
+ },
+ "l7-06-kleinrock.jpg": {
+  "title": "File:Kleinrock headshot.png",
+  "caption": "Леонард Клейнрок",
+  "license": "CC BY-SA 4.0",
+  "artist": "TippyZora",
+  "page": "https://commons.wikimedia.org/wiki/File%3AKleinrock_headshot.png",
+  "w": 710,
+  "h": 700,
+  "bytes": 1006811
+ },
+ "l7-07-minitel.jpg": {
+  "title": "File:Minitel1.jpg",
+  "caption": "Терминал Minitel",
+  "license": "CC BY-SA 3.0",
+  "artist": "Tieum",
+  "page": "https://commons.wikimedia.org/wiki/File%3AMinitel1.jpg",
+  "w": 600,
+  "h": 707,
+  "bytes": 118249
+ },
+ "l7-08-fido.png": {
+  "title": "File:FidoNet dog-and-diskette logo.png",
+  "caption": "Логотип FidoNet",
+  "license": "CC BY 4.0",
+  "artist": "John Madill",
+  "page": "https://commons.wikimedia.org/wiki/File%3AFidoNet_dog-and-diskette_logo.png",
+  "w": 520,
+  "h": 444,
+  "bytes": 28605
+ },
+ "l7-09-berners-lee.jpg": {
+  "title": "File:Sir Tim Berners-Lee (cropped).jpg",
+  "caption": "Тим Бернерс-Ли",
+  "license": "CC BY-SA 4.0",
+  "artist": "Paul Clarke",
+  "page": "https://commons.wikimedia.org/wiki/File%3ASir_Tim_Berners-Lee_%28cropped%29.jpg",
+  "w": 570,
+  "h": 713,
+  "bytes": 182263
+ },
+ "l7-10-mosaic.png": {
+  "title": "File:NCSA Mosaic Browser Screenshot.png",
+  "caption": "Скриншот NCSA Mosaic",
+  "license": "CC0",
+  "artist": "Charles Severance",
+  "page": "https://commons.wikimedia.org/wiki/File%3ANCSA_Mosaic_Browser_Screenshot.png",
+  "w": 772,
+  "h": 668,
+  "bytes": 227256
+ },
+ "l7-11-oreilly.jpg": {
+  "title": "File:Tim O'Reilly - 2017 (38700700672) (cropped).jpg",
+  "caption": "Тим О’Рейли",
+  "license": "CC BY 2.0",
+  "artist": "Christopher Michel from San Francisco, USA",
+  "page": "https://commons.wikimedia.org/wiki/File%3ATim_O%27Reilly_-_2017_%2838700700672%29_%28cropped%29.jpg",
+  "w": 2718,
+  "h": 3351,
+  "bytes": 724320
+ },
+ "l7-12-iphone.png": {
+  "title": "File:IPhone 1st Gen.svg",
+  "caption": "iPhone первого поколения",
+  "license": "CC BY-SA 4.0",
+  "artist": "Rafael Fernandez",
+  "page": "https://commons.wikimedia.org/wiki/File%3AIPhone_1st_Gen.svg",
+  "w": 209,
+  "h": 399,
+  "bytes": 276587
+ },
+ "l7-13-5g.jpg": {
+  "title": "File:02024 5G in Bielsko-Biała.jpg",
+  "caption": "Антенна 5G, Польша, 2024",
+  "license": "CC BY-SA 4.0",
+  "artist": "Silar",
+  "page": "https://commons.wikimedia.org/wiki/File%3A02024_5G_in_Bielsko-Bia%C5%82a.jpg",
+  "w": 4928,
+  "h": 3264,
+  "bytes": 804321
+ },
+ "l7-16-datacenter.jpg": {
+  "title": "File:Utah Data Center Panorama (cropped).jpg",
+  "caption": "Центр обработки данных",
+  "license": "CC BY-SA 3.0",
+  "artist": "Swilsonmc",
+  "page": "https://commons.wikimedia.org/wiki/File%3AUtah_Data_Center_Panorama_%28cropped%29.jpg",
+  "w": 5193,
+  "h": 2280,
+  "bytes": 281610
+ },
+ "l7-17-gibson.jpg": {
+  "title": "File:William Gibson 60th birthday portrait (3x4 cropped).jpg",
+  "caption": "Уильям Гибсон",
+  "license": "CC BY-SA 2.0",
+  "artist": "Gonzo Bonzo",
+  "page": "https://commons.wikimedia.org/wiki/File%3AWilliam_Gibson_60th_birthday_portrait_%283x4_cropped%29.jpg",
+  "w": 1287,
+  "h": 1719,
+  "bytes": 297744
+ },
+ "l7-18-castells.jpg": {
+  "title": "File:Manuel Castells 2020b (cropped).jpg",
+  "caption": "Мануэль Кастельс",
+  "license": "Attribution",
+  "artist": "La Moncloa - Gobierno de España",
+  "page": "https://commons.wikimedia.org/wiki/File%3AManuel_Castells_2020b_%28cropped%29.jpg",
+  "w": 730,
+  "h": 1092,
+  "bytes": 125436
+ },
+ "l7-19-soldatov.jpg": {
+  "title": "File:Alexey Soldatov1.jpg",
+  "caption": "Алексей Солдатов, соучредитель RELCOM",
+  "license": "CC BY-SA 3.0",
+  "artist": "Dmitry Rozhkov",
+  "page": "https://commons.wikimedia.org/wiki/File%3AAlexey_Soldatov1.jpg",
+  "w": 839,
+  "h": 670,
+  "bytes": 148551
+ },
+ "l7-22-netmap.jpg": {
+  "title": "File:Internet map 1024 - transparent, inverted.png",
+  "caption": "Карта маршрутизации интернета (Opte Project)",
+  "license": "CC BY 2.5",
+  "artist": " The Opte Project",
+  "page": "https://commons.wikimedia.org/wiki/File%3AInternet_map_1024_-_transparent%2C_inverted.png",
+  "w": 1280,
+  "h": 1280,
+  "bytes": 2337360
+ },
+ "l7-23-web20map.png": {
+  "title": "File:Web 2.0 Map.svg",
+  "caption": "Карта Web 2.0 (Маркус Ангермайер, 2005; векторная версия Луки Кремонини)",
+  "license": "CC BY-SA 2.5",
+  "artist": "Markus Angermeier; vector by Luca Cremonini",
+  "page": "https://commons.wikimedia.org/wiki/File:Web_2.0_Map.svg",
+  "w": 1920,
+  "h": 1440
+ }
+}

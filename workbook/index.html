@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Коммуникационный практикум — рабочая тетрадь</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="wb.css">
+</head>
+<body class="wb-body">
+<header class="wb-top no-print">
+  <div class="wb-top-in">
+    <div class="wb-brand">
+      <b>Коммуникационный практикум</b>
+      <span>Рабочая тетрадь · Общая теория коммуникации</span>
+    </div>
+    <div id="routePill" class="wb-route-pill" hidden></div>
+    <div class="wb-top-actions">
+      <button type="button" class="btn small" id="btnLoad" hidden>Загрузить JSON</button>
+      <input type="file" id="fileLoad" accept=".json,application/json" hidden>
+      <button type="button" class="btn small primary" id="btnExport" hidden>Сохранить JSON</button>
+      <button type="button" class="btn small" id="btnPrint" hidden>PDF / печать</button>
+      <button type="button" class="btn small ghost" id="btnChange" hidden>Сменить маршрут</button>
+    </div>
+  </div>
+</header>
+
+<main class="wb-wrap notebook-bg" id="app">
+  <!-- СТАРТ -->
+  <section id="screenStart" class="screen">
+    <div class="start-hero">
+      <div class="kicker">Самостоятельное практическое занятие · подготовка к экзамену</div>
+      <h1>Коммуникационный практикум</h1>
+      <p>Выберите один из четырёх маршрутов, заполните рабочую тетрадь и сохраните её в JSON. Тетрадь сдаётся преподавателю и становится основой третьего вопроса на экзамене.</p>
+      <p>Срок — 2–3 дня. Везде работаете с внешним объектом: событием, кампанией, медиа или публичной лентой.</p>
+      <div class="hero-note">Черновик сохраняется в этом браузере автоматически</div>
+      <div class="id-block">
+        <div>
+          <label for="studentName">Фамилия и имя</label>
+          <input id="studentName" type="text" autocomplete="name" placeholder="Иванова Мария">
+        </div>
+        <div>
+          <label for="studentGroup">Группа</label>
+          <input id="studentGroup" type="text" placeholder="М-ФЛ-21">
+        </div>
+      </div>
+    </div>
+
+    <h2 class="start-block-title">Выберите маршрут</h2>
+    <p class="start-block-desc">Маршрут выбирается один. Внутри — общая рамка, задания по теме и лист защиты. Заполняйте кратко и по делу: важна аргументация, а не объём.</p>
+    <div class="routes" id="routeCards"></div>
+    <div class="draft-note" id="draftNote"></div>
+    <div class="start-actions">
+      <button type="button" class="btn primary" id="btnStart" disabled>Открыть тетрадь →</button>
+      <span class="start-hint" id="startHint">Сначала укажите имя, группу и выберите маршрут.</span>
+    </div>
+  </section>
+
+  <!-- ТЕТРАДЬ -->
+  <section id="screenWork" class="screen hidden">
+    <div class="wb-headline">
+      <div>
+        <div class="kicker" style="font:700 10px/1.3 var(--font-m);letter-spacing:.09em;text-transform:uppercase;color:var(--red-deep)">Рабочая тетрадь · маршрут <span id="routeCodeLabel"></span></div>
+        <h2 id="routeNameLabel"></h2>
+        <p id="routeSummaryLabel"></p>
+      </div>
+      <div class="progress-box">
+        <div class="progress-label">Заполнено: <b id="progressText">0 из 0</b></div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="saved-indicator" id="savedIndicator">черновик</div>
+      </div>
+    </div>
+    <div id="wbContent"></div>
+    <div class="wb-actions-bottom">
+      <p class="tiny-note">Не закрывайте страницу, пока не скачаете JSON: черновик хранится только в этом браузере. Экспортированный файл можно загрузить обратно и продолжить.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn small" id="btnExportBottom">Сохранить JSON</button>
+        <button type="button" class="btn small" id="btnPrintBottom">PDF / печать</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wb-foot no-print">
+  <div class="wb-foot-in">
+    <span>Общая теория коммуникации · рабочая тетрадь v1</span>
+    <span>Маршруты: A · B · C · D <a class="teacher-dot" href="../prepod/" title="Служебный вход" aria-label="Служебный вход">·</a></span>
+  </div>
+</footer>
+
+<div id="printView" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="schema.js"></script>
+<script src="wb.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "l5-01-pompeii",
+    "file": "l5-01-pompeii.jpg",
+    "caption": "Предвыборные programmata на фасаде мастерской Вереcунда, Помпеи, I в. н. э. Музейный фрагмент",
+    "commons": "File:Electoral Inscription - Pompeii Antiquarium.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Electoral_Inscription_-_Pompeii_Antiquarium.jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "MumblerJamie",
+    "bytes": 751171
+  },
+  {
+    "id": "l5-02-metzl",
+    "file": "l5-02-metzl.jpg",
+    "caption": "«Минские губернские ведомости», 1884: объявления; приём через контору Л. Метцль (Москва, Кузнецкий мост)",
+    "commons": "File:Minskie-gubernskie-vedomosti--1884-21-12.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Minskie-gubernskie-vedomosti--1884-21-12.jpg",
+    "license": "Public domain",
+    "artist": "Minsk provincial printing office; notices issued by the named public authorities and advertisers. Digital reproduction: Museum of the National Bank of the Republic of Belarus.",
+    "bytes": 1292279
+  },
+  {
+    "id": "l5-05-cocacola",
+    "file": "l5-05-cocacola.jpg",
+    "caption": "«Drink Coca-Cola, 5¢»: реклама через образ светской дамы, ок. 1900",
+    "commons": "File:Cocacola-5cents-1900 edit1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cocacola-5cents-1900_edit1.jpg",
+    "license": "Public domain",
+    "artist": "Artist not credited.\n\nderivative work (restoration): Victorrocha (talk)\nCocacola-5cents-1900.jpg: '",
+    "bytes": 1507085
+  },
+  {
+    "id": "l5-07-pepsodent",
+    "file": "l5-07-pepsodent.jpg",
+    "caption": "Реклама зубной пасты Pepsodent, Photoplay, август 1929, с. 7 (кейс Клода Хопкинса)",
+    "commons": "File:Photoplay - 1929.08 - 7 - Pepsodent.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Photoplay_-_1929.08_-_7_-_Pepsodent.png",
+    "license": "Public domain",
+    "artist": "Photoplay magazine (1929); PD-US (published before 1930)",
+    "bytes": 216456
+  }
+]

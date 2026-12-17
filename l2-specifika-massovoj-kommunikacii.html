@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Лекция L2 «Массовая коммуникация»: определение и признаки, система, массовая аудитория и её параметры, функции, модели, эффекты, вызовы цифровой эпохи.">
+<title>Массовая коммуникация — лекция L2</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F4EFE2'/%3E%3Crect x='8' y='8' width='48' height='48' fill='%23FFE500' stroke='%2316140F' stroke-width='4'/%3E%3Crect x='12' y='0' width='6' height='64' fill='%23FF3A22' opacity='.8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/unbounded/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono/index.css">
+<style>
+/* ============ ТОКЕНЫ (base.css) ============ */
+:root{
+  --paper:#F4EFE2; --paper-2:#EDE6D3; --card:#FBF8EF; --card-solid:#FFFDF5;
+  --ink:#16140F; --ink-2:#3A362C; --muted:#6B6455;
+  --yellow:#FFE500; --red:#FF3A22; --red-deep:#C8260F; --blue:#1E3BFF; --mint:#00D99A;
+  --grid:rgba(30,59,255,.07); --margin:rgba(255,58,34,.4);
+  --shadow:6px 6px 0 rgba(22,20,15,.14);
+  --table:#14110C;
+  --f-disp:'Unbounded Variable','Unbounded',system-ui,sans-serif;
+  --f-body:'Manrope Variable','Manrope',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono Variable','JetBrains Mono',ui-monospace,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--table);font-family:var(--f-body);color:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent}
+html.mobile-flow body{overflow:auto;height:auto}
+body::before{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='170' height='170' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font-family:inherit;touch-action:manipulation}
+
+/* ============ ФОН: сеть + ризо-пятна ============ */
+#bgnet{position:fixed;inset:0;z-index:0}
+.spots{position:fixed;inset:0;z-index:1;pointer-events:none}
+.spot{position:absolute;opacity:.15}
+.spot.y{width:430px;height:430px;left:-130px;top:-150px;background:var(--yellow);border-radius:48% 52% 40% 60%/55% 45% 60% 40%;transform:rotate(-8deg)}
+.spot.r{width:370px;height:310px;right:-100px;bottom:-90px;background:var(--red);border-radius:56% 44% 50% 50%/40% 60% 55% 45%;transform:rotate(6deg)}
+.spot.b{width:250px;height:250px;right:9%;top:-120px;background:var(--blue);border-radius:44% 56% 60% 40%/50% 50% 45% 55%;transform:rotate(12deg)}
+.spot.m{width:210px;height:270px;left:5%;bottom:-130px;background:var(--mint);border-radius:52% 48% 42% 58%/60% 40% 55% 45%;transform:rotate(-10deg)}
+
+/* ============ КАНВАС 1280×720 ============ */
+#deckwrap{position:fixed;inset:0;z-index:2;overflow:hidden}
+html.mobile-flow #deckwrap{position:static;overflow:visible}
+#stage{position:absolute;left:50%;top:50%;margin:0;width:1280px;height:720px;
+  transform:translate(-50%,-50%) scale(1);
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:48px 48px;
+  border:3px solid var(--ink);box-shadow:14px 14px 0 rgba(0,0,0,.45)}
+#stage::after{content:"";position:absolute;left:56px;top:0;bottom:0;width:2px;background:var(--margin);z-index:0;pointer-events:none}
+html.mobile-flow #stage{position:static;width:auto;height:auto;transform:none;background:none;border:none;box-shadow:none}
+html.mobile-flow #stage::after{display:none}
+
+/* ============ СЛАЙД ============ */
+.slide{position:absolute;inset:0;z-index:1;padding:50px 60px 90px 96px;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease}
+.slide.active{opacity:1;visibility:visible;pointer-events:auto}
+html.mobile-flow .slide{position:relative;inset:auto;opacity:1;visibility:visible;pointer-events:auto;
+  width:min(1180px,calc(100% - 28px));height:auto;min-height:400px;margin:26px auto;padding:42px 38px 78px 62px;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:48px 48px;border:3px solid var(--ink);box-shadow:var(--shadow);transition:none;scroll-margin-top:18px;overflow:hidden}
+html.mobile-flow .slide::after{content:"";position:absolute;left:32px;top:0;bottom:0;width:2px;background:var(--margin);pointer-events:none}
+
+.kicker{font-family:var(--f-mono);font-weight:700;font-size:13.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kicker::before{content:"";width:26px;height:8px;background:var(--red);display:inline-block;transform:rotate(-1.5deg);flex:none}
+h2{font-family:var(--f-disp);font-weight:800;font-size:37px;line-height:1.07;text-transform:uppercase;margin-bottom:6px}
+.h2sub{font-size:14.5px;color:var(--muted);margin-bottom:16px;max-width:960px;line-height:1.4}
+.content{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
+.sframe{position:absolute;left:96px;right:60px;bottom:24px;display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);z-index:4;pointer-events:none}
+.sframe .snum b{color:var(--red-deep)}
+html.mobile-flow .sframe{left:62px;right:38px}
+
+/* ============ КОМПОНЕНТЫ (ui.css) ============ */
+.card{background:var(--card);border:3px solid var(--ink);box-shadow:var(--shadow);padding:16px 18px;position:relative}
+.card.yellow{background:var(--yellow)} .card.red{background:var(--red-deep);color:#fff}
+.card.blue{background:var(--blue);color:#fff} .card.mint{background:var(--mint)}
+.card.red p,.card.red li,.card.blue p,.card.blue li{color:rgba(255,255,255,.93)}
+.card.red .mini,.card.blue .mini{color:rgba(255,255,255,.72)}
+.card h3{font-family:var(--f-disp);font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:.01em;line-height:1.15;margin-bottom:8px}
+.card p{font-size:13.5px;line-height:1.45}
+.card ul{list-style:none}
+.card li{position:relative;padding-left:16px;font-size:13px;line-height:1.4;margin-bottom:5px}
+.card li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;background:var(--red);transform:rotate(45deg)}
+.card.red li::before,.card.blue li::before{background:var(--yellow)}
+.mini{font-family:var(--f-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:9px 0 4px;font-weight:700}
+.chips{margin-top:8px}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
+  border:2px solid var(--ink);background:var(--card-solid);padding:3px 8px;margin:2px 3px 2px 0;transform:rotate(-.7deg);color:var(--ink)}
+.chip:nth-child(even){transform:rotate(.8deg)}
+.chip.yellow{background:var(--yellow)} .chip.red{background:var(--red-deep);color:#fff}
+.chip.blue{background:var(--blue);color:#fff} .chip.mint{background:var(--mint)} .chip.ink{background:var(--ink);color:var(--paper)}
+.cols{display:grid;gap:16px}
+.cols.c2{grid-template-columns:1fr 1fr} .cols.c3{grid-template-columns:repeat(3,1fr)} .cols.c4{grid-template-columns:repeat(4,1fr)}
+.cols.fill{flex:1;min-height:0;align-content:stretch}
+.cols.fill .card{display:flex;flex-direction:column}
+.cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+.cardhead h3{margin-bottom:0}
+.fs13{font-size:13px}.fs12{font-size:12px;line-height:1.4}
+.quote{font-weight:800;font-size:20px;line-height:1.42}
+.uline{background:linear-gradient(transparent 55%,var(--yellow) 55% 92%,transparent 92%);padding:0 2px}
+.mono{font-family:var(--f-mono)} .muted{color:var(--muted)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{background:var(--ink);color:var(--paper);font-family:var(--f-mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;padding:8px 10px;text-align:left;border:2px solid var(--ink)}
+.tbl td{border:2px solid var(--ink);padding:7px 10px;background:var(--card-solid);line-height:1.35;vertical-align:top}
+.tbl tr:nth-child(even) td{background:var(--paper-2)}
+.tbl td b{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--red-deep)}
+
+.statrow{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.statbox{background:var(--card);border:3px solid var(--ink);box-shadow:var(--shadow);padding:0 12px 16px;text-align:center;overflow:hidden}
+.statbox::before{content:"";display:block;height:12px;background:var(--yellow);margin:0 -12px 14px;border-bottom:3px solid var(--ink)}
+.statbox:nth-child(2)::before{background:var(--red-deep)} .statbox:nth-child(3)::before{background:var(--blue)}
+.statbox:nth-child(4)::before{background:var(--mint)} .statbox:nth-child(5)::before{background:var(--red)}
+.statbox:nth-child(6)::before{background:var(--ink)}
+.stat b{font-family:var(--f-disp);font-weight:900;font-size:46px;display:block;line-height:1}
+.stat span{font-family:var(--f-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);display:block;margin-top:10px;line-height:1.35}
+
+.biglist{counter-reset:bl;list-style:none}
+.biglist li{counter-increment:bl;display:flex;gap:16px;align-items:flex-start;background:var(--card);border:3px solid var(--ink);
+  box-shadow:var(--shadow);padding:13px 16px;margin-bottom:11px;font-size:14.5px;line-height:1.42}
+.biglist li::before{content:counter(bl,decimal-leading-zero);font-family:var(--f-disp);font-weight:900;font-size:20px;color:#fff;
+  background:var(--red-deep);border:3px solid var(--ink);padding:5px 9px;line-height:1;flex:none;transform:rotate(-1.5deg)}
+.biglist li:nth-child(even)::before{transform:rotate(1.5deg);background:var(--blue)}
+
+.fliprow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1;min-height:0}
+.flip{height:100%;min-height:330px;cursor:pointer;outline:none}
+.flip:focus-visible{outline:4px dashed var(--blue);outline-offset:5px}
+.flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.4,1.3,.5,1)}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);
+  border:3px solid var(--ink);box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;overflow:hidden}
+.face.back{transform:rotateY(180deg);background:var(--card-solid)}
+.face .giant{font-family:var(--f-disp);font-weight:900;font-size:58px;line-height:1;margin-bottom:8px}
+.face h3{font-family:var(--f-disp);font-weight:800;text-transform:uppercase;font-size:15.5px;line-height:1.15;margin-bottom:8px}
+.face p{font-size:12.5px;line-height:1.42}
+.face .hint{margin-top:auto;font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.face.fy{background:var(--yellow)} .face.fr{background:var(--red-deep);color:#fff}
+.face.fb{background:var(--blue);color:#fff} .face.fm{background:var(--mint)}
+.face.fr p,.face.fb p{color:rgba(255,255,255,.92)} .face.fr .hint,.face.fb .hint{color:rgba(255,255,255,.7)}
+
+.termgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-content:start}
+.term{background:var(--card);border:3px solid var(--ink);padding:11px 14px;cursor:pointer;box-shadow:4px 4px 0 rgba(22,20,15,.14);outline:none}
+.term:focus-visible{outline:4px dashed var(--blue);outline-offset:3px}
+.term.open{background:var(--yellow)}
+.term-t{font-family:var(--f-disp);font-weight:800;font-size:13.5px;text-transform:uppercase;line-height:1.2}
+.term-t::after{content:" [+]";font-family:var(--f-mono);color:var(--red-deep);font-size:11px}
+.term.open .term-t::after{content:" [–]"}
+.term-d{display:none;margin-top:7px;font-size:12.5px;line-height:1.42;color:var(--ink-2)}
+.term.open .term-d{display:block}
+
+.dirrow{display:grid;grid-template-columns:56px 250px 1fr;gap:14px;align-items:center;background:var(--card);
+  border:3px solid var(--ink);box-shadow:var(--shadow);padding:9px 14px;margin-bottom:9px}
+.dirico{width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;
+  border:3px solid var(--ink);background:var(--yellow);font-family:var(--f-mono)}
+.dirname{font-family:var(--f-disp);font-weight:800;font-size:14px;text-transform:uppercase;line-height:1.15}
+.dirname small{display:block;font-family:var(--f-mono);font-weight:700;font-size:9.5px;letter-spacing:.08em;color:var(--muted);margin-top:3px;text-transform:uppercase}
+.dirbody{font-size:12.5px;line-height:1.4;color:var(--ink-2)}
+
+.fragment{opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+.fragment.visible{opacity:1;transform:none}
+html.mobile-flow .fragment{opacity:1;transform:none;transition:none}
+
+.diagram{width:100%;display:block}
+.draw{stroke-dasharray:1;stroke-dashoffset:1}
+.slide.active .draw{animation:draw 1.1s ease forwards;animation-delay:var(--d,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pop{opacity:0;transform:scale(.5);transform-box:fill-box;transform-origin:center}
+.slide.active .pop{animation:pop .5s cubic-bezier(.34,1.56,.64,1) forwards;animation-delay:var(--d,0s)}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+.fadein{opacity:0}
+.slide.active .fadein{animation:fi .6s ease forwards;animation-delay:var(--d,0s)}
+@keyframes fi{to{opacity:1}}
+html.mobile-flow .draw{stroke-dashoffset:0;animation:none}
+html.mobile-flow .pop{opacity:1;transform:none;animation:none}
+html.mobile-flow .fadein{opacity:1;animation:none}
+.svgname{font-family:var(--f-body);font-weight:800;font-size:14px;fill:var(--ink);letter-spacing:.04em}
+.svgsub{font-family:var(--f-mono);font-size:10px;fill:var(--muted);letter-spacing:.06em}
+.svgnum{font-family:var(--f-mono);font-weight:700;font-size:11px;fill:var(--red-deep);letter-spacing:.1em}
+.svglabel{font-family:var(--f-mono);font-weight:700;font-size:11.5px;fill:var(--red-deep);letter-spacing:.14em}
+.svgw{fill:#fff}
+
+.s-section{justify-content:center}
+.s-section .ghost{position:absolute;right:34px;bottom:-80px;font-family:var(--f-disp);font-weight:900;font-size:440px;line-height:.8;
+  color:transparent;-webkit-text-stroke:3px rgba(22,20,15,.12);pointer-events:none;user-select:none;z-index:0}
+.s-section .content{position:relative;z-index:1}
+.secnum{font-family:var(--f-mono);font-weight:700;color:var(--red-deep);letter-spacing:.22em;font-size:14px;text-transform:uppercase;margin-bottom:14px}
+.s-section h2{font-size:60px;max-width:920px}
+.secchips{margin-top:26px;max-width:860px}
+.s-title{justify-content:center}
+.s-title h1{font-family:var(--f-disp);font-weight:900;font-size:74px;line-height:1;text-transform:uppercase;max-width:1020px}
+.s-title h1 .accent{color:transparent;-webkit-text-stroke:3px var(--red-deep)}
+.s-title .lead{margin-top:20px;font-size:16px;color:var(--ink-2);max-width:820px;line-height:1.5}
+.title-meta{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+.lasswell-strip{position:absolute;left:96px;right:60px;bottom:70px;font-family:var(--f-mono);font-size:12px;font-weight:700;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2);border-top:3px solid var(--ink);padding-top:11px;z-index:2}
+.stamp{position:absolute;top:52px;right:66px;border:3px dashed var(--red-deep);color:var(--red-deep);font-family:var(--f-mono);
+  font-weight:700;font-size:11px;letter-spacing:.18em;padding:9px 13px;transform:rotate(6deg);text-transform:uppercase;opacity:.9;z-index:2;text-align:center;line-height:1.5}
+html.mobile-flow .lasswell-strip{left:62px;right:38px;position:relative;bottom:auto;margin-top:26px}
+html.mobile-flow .stamp{top:34px;right:34px}
+html.mobile-flow .s-section .ghost{font-size:220px;right:10px;bottom:-30px}
+html.mobile-flow .s-title h1{font-size:40px}
+html.mobile-flow .s-section h2{font-size:32px}
+html.mobile-flow h2{font-size:26px}
+html.mobile-flow .statrow{grid-template-columns:repeat(2,1fr)}
+html.mobile-flow .cols.c2,html.mobile-flow .cols.c3,html.mobile-flow .cols.c4,
+html.mobile-flow .fliprow,html.mobile-flow .termgrid{grid-template-columns:1fr}
+html.mobile-flow .flip{min-height:260px}
+html.mobile-flow .dirrow{grid-template-columns:48px 1fr;grid-template-rows:auto auto}
+html.mobile-flow .dirbody{grid-column:1/-1}
+html.mobile-flow .diagram{overflow-x:auto}
+
+/* ============ HUD / ОВЕРЛЕИ ============ */
+#topbar{position:fixed;top:0;left:0;right:0;height:5px;background:rgba(22,20,15,.55);z-index:85}
+#topbar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s ease}
+#brand{position:fixed;top:16px;left:18px;z-index:80;font-family:var(--f-mono);font-size:10.5px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--paper);border:2px solid rgba(244,239,226,.4);padding:7px 10px}
+#hud{position:fixed;z-index:80;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:var(--paper);
+  border:3px solid var(--ink);box-shadow:var(--shadow);padding:8px 10px}
+#hud button{min-width:44px;height:44px;background:var(--card-solid);border:3px solid var(--ink);font-family:var(--f-disp);
+  font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);padding:0 8px}
+#hud button:hover{background:var(--yellow)}
+#hud button.on{background:var(--red-deep);color:#fff}
+#hud button:disabled{opacity:.35;cursor:default}
+#hudctr{font-family:var(--f-mono);font-weight:700;font-size:12.5px;min-width:74px;text-align:center}
+#dots{display:flex;gap:4px;align-items:center;max-width:330px;overflow:hidden}
+.dot{width:12px;height:12px;padding:0;border:2px solid var(--ink);background:transparent;cursor:pointer;flex:none}
+.dot.on{background:var(--red-deep);transform:scale(1.2)}
+.dot.secdot{border-radius:50%}
+@media (max-width:900px){
+  #brand{display:none} #dots{display:none}
+  #hud{left:10px;right:10px;bottom:10px;justify-content:center;flex-wrap:wrap}
+}
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(14,11,8,.9);display:none;overflow:auto;padding:38px 22px}
+.overlay.open{display:block}
+.ov-inner{max-width:1100px;margin:0 auto}
+.ov-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}
+.ov-head h3{font-family:var(--f-disp);font-weight:900;font-size:26px;text-transform:uppercase;color:var(--paper)}
+.ovclose{width:44px;height:44px;background:var(--paper);border:3px solid var(--ink);cursor:pointer;font-size:17px;font-weight:800}
+.ovclose:hover{background:var(--yellow)}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:11px}
+.ovitem{background:var(--paper);border:3px solid var(--ink);box-shadow:var(--shadow);padding:11px 13px;text-align:left;cursor:pointer}
+.ovitem:hover{background:var(--yellow)}
+.ovitem.cur{background:var(--mint)}
+.ovitem b{font-family:var(--f-mono);font-size:10px;color:var(--red-deep);display:block;letter-spacing:.1em;text-transform:uppercase}
+.ovitem span{font-size:13.5px;font-weight:700;line-height:1.3;display:block;margin-top:4px}
+.ovhint{margin-top:18px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,239,226,.65)}
+.helpcard{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 rgba(0,0,0,.4);padding:22px 26px;max-width:760px;margin:0 auto}
+.helpcard h4{font-family:var(--f-disp);font-weight:800;text-transform:uppercase;font-size:17px;margin:16px 0 8px}
+.helpcard p,.helpcard li{font-size:14px;line-height:1.55;color:var(--ink-2)}
+.helpcard ul{list-style:none}
+.helpcard li{margin-bottom:6px}
+kbd{font-family:var(--f-mono);font-weight:700;border:2px solid var(--ink);background:var(--card-solid);padding:2px 8px;font-size:12px;box-shadow:2px 2px 0 rgba(22,20,15,.3);margin-right:6px;display:inline-block}
+#notes{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);width:min(920px,94vw);z-index:95;background:var(--paper);
+  border:3px solid var(--ink);box-shadow:8px 8px 0 rgba(0,0,0,.45);display:none}
+#notes.open{display:block}
+#notes header{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:var(--paper);
+  font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:9px 13px}
+#notes header button{background:var(--red-deep);color:#fff;border:2px solid var(--paper);min-width:32px;height:32px;cursor:pointer;font-weight:700}
+#notesText{padding:13px 16px;font-size:14px;line-height:1.55;color:var(--ink-2);max-height:26vh;overflow:auto}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-18px);z-index:120;background:var(--ink);color:var(--paper);
+  border:3px solid var(--paper);font-family:var(--f-mono);font-size:12px;padding:10px 16px;max-width:92vw;opacity:0;pointer-events:none;
+  transition:opacity .3s ease,transform .3s ease}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .slide.active .pop{opacity:1;transform:none}
+  .draw{stroke-dashoffset:0!important}
+  .fadein{opacity:1!important}
+}
+@media print{
+  body{overflow:visible;background:#fff}
+  #bgnet,.spots,#hud,#topbar,#brand,#notes,#toast,.overlay{display:none!important}
+  #deckwrap{position:static;overflow:visible}
+  #stage{position:static;transform:none;width:auto;height:auto;border:none;box-shadow:none;background:#fff}
+  #stage::after{display:none}
+  .slide{position:relative;opacity:1;visibility:visible;width:100%;height:auto;min-height:0;padding:26px 30px;page-break-after:always;border-bottom:2px solid #000}
+  .fragment{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bgnet" aria-hidden="true"></canvas>
+<div class="spots" aria-hidden="true"><i class="spot y"></i><i class="spot r"></i><i class="spot b"></i><i class="spot m"></i></div>
+
+<div id="deckwrap">
+<div id="stage">
+
+<!-- 01 ТИТУЛ -->
+<section class="slide s-title" data-title="Титул">
+  <div class="stamp">Печатный цех<br>Ризограф · зин</div>
+  <div class="content">
+    <div class="kicker">Лекция 02 · курс «Теория коммуникации» · 2 академические пары</div>
+    <h1>Массовая <span class="accent">коммуникация</span></h1>
+    <p class="lead">Система, институты, массовая аудитория и её параметры, функции, модели и эффекты. От классических формул — к цифровой эпохе алгоритмической медиации.</p>
+    <div class="title-meta">
+      <span class="chip yellow">180 минут</span>
+      <span class="chip red">41 слайд</span>
+      <span class="chip blue">заметки докладчика: S</span>
+      <span class="chip mint">обзор: O</span>
+      <span class="chip">управление: ← → · F · P · H</span>
+    </div>
+  </div>
+  <div class="lasswell-strip">Кто · Что · Кому · Как · Почему · С помощью чего · Что мешало · С каким результатом</div>
+  <aside class="notes">Приветствие. Связка с L1: напомнить, что массовая коммуникация — один из типов по критерию «число участников» из первой лекции. Сегодня разбираем её как систему: источник, канал, аудитория, эффекты. Напомнить клавиши: стрелки, O — обзор, S — заметки, F — полный экран.</aside>
+</section>
+
+<!-- 02 В ЦИФРАХ -->
+<section class="slide" data-title="Лекция в цифрах">
+  <div class="kicker">Карта лекции</div>
+  <h2>Лекция в цифрах</h2>
+  <p class="h2sub">Шесть чисел, на которых держится вторая лекция курса.</p>
+  <div class="content">
+    <div class="statrow">
+      <div class="statbox fragment"><div class="stat"><b data-count="5">0</b><span>признаков массовой коммуникации</span></div></div>
+      <div class="statbox fragment"><div class="stat"><b data-count="5">0</b><span>базовых параметров аудитории</span></div></div>
+      <div class="statbox fragment"><div class="stat"><b data-count="6">0</b><span>функций журналистики</span></div></div>
+      <div class="statbox fragment"><div class="stat"><b data-count="6">0</b><span>моделей массовой коммуникации</span></div></div>
+      <div class="statbox fragment"><div class="stat"><b data-count="4">0</b><span>поколения теорий эффектов</span></div></div>
+      <div class="statbox fragment"><div class="stat"><b data-count="180">0</b><span>минут · две пары</span></div></div>
+    </div>
+  </div>
+  <aside class="notes">Дать структуру: определение и признаки → система и аудитория → сознание и культура → функции → модели → эффекты → вызовы. Счётчики — ритмическая пауза для входа в тему.</aside>
+</section>
+
+<!-- 03 РАЗДЕЛ 01 -->
+<section class="slide s-section" data-num="01" data-sec="01 · Что такое МК" data-title="Раздел 01 — Что такое массовая коммуникация">
+  <div class="ghost" aria-hidden="true">01</div>
+  <div class="content">
+    <div class="secnum">Раздел 01</div>
+    <h2>Что такое массовая коммуникация</h2>
+    <div class="secchips">
+      <span class="chip yellow">определение</span>
+      <span class="chip blue">пять признаков</span>
+      <span class="chip red">массовая ≠ межличностная</span>
+      <span class="chip mint">массовая информация ≠ МК</span>
+    </div>
+  </div>
+  <aside class="notes">Переход к определениям. Подчеркнуть: термин «массовая» относится не к содержанию, а к масштабу и способу распространения.</aside>
+</section>
+
+<!-- 04 ОПРЕДЕЛЕНИЕ -->
+<section class="slide" data-title="Определение массовой коммуникации">
+  <div class="kicker">1. Определение</div>
+  <h2>Массовая коммуникация</h2>
+  <div class="content">
+    <div class="card yellow fragment" style="margin-bottom:16px">
+      <p class="quote">«Массовая коммуникация — это процесс производства и распространения информации в масштабах общества посредством <span class="uline">технических каналов</span> в адрес <span class="uline">дисперсной, статистически описываемой аудитории</span>».</p>
+      <div class="chips"><span class="chip">лат. massa — «кусок, глыба»</span><span class="chip">communicatio — «сделаю общим»</span></div>
+    </div>
+    <div class="cols c2">
+      <div class="card fragment">
+        <h3>Как процесс</h3>
+        <p>Систематическая трансляция сообщений через технические каналы — печать, радио, телевидение, интернет — в направлении <b>«один источник — множество получателей»</b>.</p>
+      </div>
+      <div class="card fragment">
+        <h3>Как система</h3>
+        <p>Устойчивая совокупность элементов: <b>институты</b> (редакции, вещатели, платформы), <b>каналы</b>, <b>коды</b>, <b>аудитория</b>, <b>обратная связь</b>, <b>регуляция</b> — всё, что производит массовую информацию.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Ключевое: источник институционален, канал технический, аудитория дисперсна. Все три условия должны выполняться одновременно — иначе это не массовая коммуникация.</aside>
+</section>
+
+<!-- 05 ПРИЗНАКИ -->
+<section class="slide" data-title="Пять признаков МК">
+  <div class="kicker">1. Определение · дифференциальные признаки</div>
+  <h2>Пять признаков массовой коммуникации</h2>
+  <p class="h2sub">По ним массовую коммуникацию отличают от межличностной и групповой.</p>
+  <div class="content">
+    <table class="tbl fragment">
+      <tr><th style="width:300px">Признак</th><th>Содержание</th></tr>
+      <tr><td><b>Публичность</b></td><td>сообщения доступны любому, а не только адресному кругу</td></tr>
+      <tr><td><b>Тиражирование</b></td><td>сообщение воспроизводится в массовом количестве экземпляров</td></tr>
+      <tr><td><b>Опосредованность техникой</b></td><td>канал требует технических средств: печати, эфира, сети</td></tr>
+      <tr><td><b>Дисперсность аудитории</b></td><td>получатели пространственно рассредоточены, не знакомы друг с другом</td></tr>
+      <tr><td><b>Однонаправленность</b></td><td>обратная связь ослаблена и отсрочена; источник доминирует</td></tr>
+    </table>
+  </div>
+  <aside class="notes">Пройти по строкам с примерами-проверками: лекция в аудитории проваливает признак дисперсности; личное письмо — признак публичности; разговор по телефону — тиражирования.</aside>
+</section>
+
+<!-- 06 МК vs МЕЖЛИЧНОСТНАЯ -->
+<section class="slide" data-title="Массовая ≠ межличностная">
+  <div class="kicker">1. Определение · разграничение</div>
+  <h2>Массовая ≠ межличностная</h2>
+  <p class="h2sub">Карточки переворачиваются — клик или Enter.</p>
+  <div class="content">
+    <div class="fliprow">
+      <div class="flip fragment"><div class="flip-in">
+        <div class="face fy"><div class="giant">≠</div><h3>Миф: МК — это просто большой разговор</h3><p class="hint">перевернуть →</p></div>
+        <div class="face back"><h3>На самом деле</h3><p>В МК источник <b>институционален</b>, а аудитория статистична. В межличностной коммуникации стороны уникальны и взаимозаменяемы в ролях отправителя и получателя.</p></div>
+      </div></div>
+      <div class="flip fragment"><div class="flip-in">
+        <div class="face fr"><div class="giant">?</div><h3>Лекция в аудитории — это МК?</h3><p class="hint">перевернуть →</p></div>
+        <div class="face back"><h3>Гибрид</h3><p>Это <b>публичная коммуникация</b>: аудитория собрана физически (не дисперсна), но источник доминирует, а обратная связь асимметрична — как в МК.</p></div>
+      </div></div>
+      <div class="flip fragment"><div class="flip-in">
+        <div class="face fb"><div class="giant">→</div><h3>Следствие для анализа</h3><p class="hint">перевернуть →</p></div>
+        <div class="face back"><h3>Две разные оптики</h3><p>МК описывается через <b>институты, каналы и эффекты</b>; межличностная — через психологию контакта и взаимопонимания. Методы изучения не совпадают.</p></div>
+      </div></div>
+    </div>
+  </div>
+  <aside class="notes">Интерактив: сначала спросить аудиторию, потом переворачивать. Третья карточка объясняет, почему у МК своя методология: контент-анализ, рейтинги, опросы вместо наблюдения за диалогом.</aside>
+</section>
+
+<!-- 07 МИ vs МК -->
+<section class="slide" data-title="Массовая информация ≠ МК">
+  <div class="kicker">1. Определение · разграничение содержания и института</div>
+  <h2>Массовая информация ≠ массовая коммуникация</h2>
+  <p class="h2sub">Различие содержания и института, принятое в отечественной школе журналистики.</p>
+  <div class="content">
+    <div class="cols c3 fill">
+      <div class="card yellow fragment">
+        <h3>Массовая информация (МИ)</h3>
+        <p><b>Содержание</b>, рассчитанное на массу: смыслы, символы, нарративы, идеологемы, мифы. МИ может существовать и вне институтов: слух, фольклор, мем.</p>
+      </div>
+      <div class="card fragment">
+        <h3>Массовая коммуникация (МК)</h3>
+        <p><b>Институциональный процесс</b> производства и распространения МИ через технические каналы к дисперсной аудитории.</p>
+      </div>
+      <div class="card mint fragment">
+        <h3>Соотношение</h3>
+        <p>МИ — «что», МК — «как». Один и тот же сюжет (миф о герое) живёт в фольклоре, печати, радио и соцсетях — через <b>разные МК-системы</b>.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Пример для закрепления: сюжет о «маленьком человеке» — массовая информация; он проходит через повесть XIX века, советскую газету, телесериал и паблик — это разные массовые коммуникации.</aside>
+</section>
+
+<!-- 08 РАЗДЕЛ 02 -->
+<section class="slide s-section" data-num="02" data-sec="02 · Система МК" data-title="Раздел 02 — Система массовой коммуникации">
+  <div class="ghost" aria-hidden="true">02</div>
+  <div class="content">
+    <div class="secnum">Раздел 02</div>
+    <h2>Система массовой коммуникации</h2>
+    <div class="secchips">
+      <span class="chip yellow">субъекты и привратники</span>
+      <span class="chip blue">каналы и СМИ</span>
+      <span class="chip red">массовая аудитория и её параметры</span>
+      <span class="chip mint">обратная связь</span>
+    </div>
+  </div>
+  <aside class="notes">Ядро лекции: разбираем систему по элементам формулы Лассуэлла, но применительно к массовому масштабу.</aside>
+</section>
+
+<!-- 09 СУБЪЕКТЫ -->
+<section class="slide" data-title="Субъекты МК">
+  <div class="kicker">2. Система · «Кто?»</div>
+  <h2>Кто производит массовую коммуникацию</h2>
+  <p class="h2sub">В МК «кто» — это не человек, а институт и роли внутри него.</p>
+  <div class="content">
+    <div class="cols c2 fill">
+      <div class="card fragment">
+        <h3>Институциональный источник</h3>
+        <p>Редакция, вещатель, министерство, партия, платформа. Индивид внутри института — лишь <b>функция</b>: уйдёт журналист — линия издания сохранится.</p>
+      </div>
+      <div class="card fragment">
+        <h3>Профессиональные роли</h3>
+        <p>Журналист, редактор, продюсер, модератор, алгоритм-рекомендатель: каждый вносит вклад в «Кто?» — от выбора темы до ранжирования выдачи.</p>
+      </div>
+      <div class="card red fragment">
+        <h3>Gatekeeper'ы (привратники)</h3>
+        <p>Те, кто решает, что пройдёт в канал: выпускающий редактор, модератор, алгоритм ранжирования. Классика: К. Левин, Д. Уайт.</p>
+      </div>
+      <div class="card fragment">
+        <h3>Вторичные интерпретаторы</h3>
+        <p>Лидеры мнений, обозреватели, блогеры: транслируют и <b>преломляют</b> первичное сообщение — без них эффект МК не понять (П. Лазарсфельд).</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Спросить: кто «кто» в этом самом показе? (Автор лекции + платформа + алгоритм выдачи ссылки.) Привратников подробнее разберём в моделях — слайд 27.</aside>
+</section>
+
+<!-- 10 КАНАЛЫ И СМИ -->
+<section class="slide" data-title="Каналы и СМИ">
+  <div class="kicker">2. Система · «С помощью чего?»</div>
+  <h2>Каналы и средства массовой информации</h2>
+  <div class="content">
+    <svg class="diagram fragment" viewBox="0 0 1120 240" role="img" aria-label="Смена доминирующих каналов массовой коммуникации: печать, эфир, цифра, конвергенция">
+      <line class="draw" x1="140" y1="100" x2="980" y2="100" pathLength="1" stroke="#16140F" stroke-width="3"/>
+      <g class="pop" style="--d:.3s"><circle cx="140" cy="100" r="15" fill="#FFE500" stroke="#16140F" stroke-width="3"/><text class="svgsub" x="140" y="60" text-anchor="middle">XV–XX ВВ.</text><text class="svgname" x="140" y="142" text-anchor="middle">ПЕЧАТНЫЕ СМИ</text><text class="svgsub" x="140" y="162" text-anchor="middle">газета · журнал · книга</text></g>
+      <g class="pop" style="--d:.6s"><circle cx="420" cy="100" r="15" fill="#FF3A22" stroke="#16140F" stroke-width="3"/><text class="svgsub" x="420" y="60" text-anchor="middle">XX ВЕК</text><text class="svgname" x="420" y="142" text-anchor="middle">ЭФИРНЫЕ СМИ</text><text class="svgsub" x="420" y="162" text-anchor="middle">радио · телевидение</text></g>
+      <g class="pop" style="--d:.9s"><circle cx="700" cy="100" r="15" fill="#1E3BFF" stroke="#16140F" stroke-width="3"/><text class="svgsub" x="700" y="60" text-anchor="middle">С 1990-Х</text><text class="svgname" x="700" y="142" text-anchor="middle">ЦИФРОВЫЕ СМИ</text><text class="svgsub" x="700" y="162" text-anchor="middle">сайты · соцсети · подкасты</text></g>
+      <g class="pop" style="--d:1.2s"><circle cx="980" cy="100" r="15" fill="#00D99A" stroke="#16140F" stroke-width="3"/><text class="svgsub" x="980" y="60" text-anchor="middle">СЕЙЧАС</text><text class="svgname" x="980" y="142" text-anchor="middle">КОНВЕРГЕНТНЫЕ</text><text class="svgsub" x="980" y="162" text-anchor="middle">платформы · трансмедиа</text></g>
+      <text class="svgsub fadein" x="560" y="212" text-anchor="middle" style="--d:1.6s;font-size:11.5px">Каналы не сменяют, а наслаиваются друг на друга: конвергенция медиа</text>
+    </svg>
+    <div class="card fragment" style="margin-top:12px">
+      <p class="fs13"><b>СМИ</b> — технически-организационная оболочка канала; <b>канал</b> — физическое и технологическое русло. Одно СМИ работает в нескольких каналах: газета + сайт + телеграм-канал + подкаст.</p>
+    </div>
+  </div>
+  <aside class="notes">Подчеркнуть разницу СМИ/канал: «Российская газета» как СМИ и бумага/интернет как каналы. Конвергенция — норма: редакция производит контент сразу под несколько каналов.</aside>
+</section>
+
+<!-- 11 АУДИТОРИЯ: ПРИЗНАКИ -->
+<section class="slide" data-title="Массовая аудитория: признаки">
+  <div class="kicker">2. Система · «Кому?»</div>
+  <h2>Массовая аудитория: признаки</h2>
+  <p class="h2sub">Масса — не толпа: это статистический феномен, описываемый социологически.</p>
+  <div class="content">
+    <div class="cols c3 fill">
+      <div class="card fragment">
+        <h3>Масштаб и статистичность</h3>
+        <p>Численно велика; описывается не именами, а <b>числами</b>: охват, рейтинг, доля, ядро аудитории.</p>
+      </div>
+      <div class="card yellow fragment">
+        <h3>Раскидана в пространстве</h3>
+        <p><span class="uline">Ареал обитания</span> аудитории — от района и города до страны и планеты: получатели физически рассеяны и не образуют единого места.</p>
+      </div>
+      <div class="card fragment">
+        <h3>Анонимность и слабые связи</h3>
+        <p>Члены аудитории не знакомы друг с другом; источник тоже не знает их лично. Устойчивой внутренней структуры нет.</p>
+      </div>
+      <div class="card fragment">
+        <h3>Неустойчивость и разнородность</h3>
+        <p>Масса собирается вокруг темы или события и рассеивается после; внутри одного потока — разные слои, профессии, культуры.</p>
+      </div>
+      <div class="card red fragment">
+        <h3>Сложно стимулируется к действию</h3>
+        <p>Масса охотно <b>воспринимает</b> информацию, но неохотно превращает её в организованное действие: для действия нужны лидеры, организация и сильная мотивация.</p>
+      </div>
+      <div class="card mint fragment">
+        <h3>Типы по вовлечённости</h3>
+        <div class="chips"><span class="chip">потенциальная</span><span class="chip">реальная</span><span class="chip">активная</span></div>
+        <p class="fs12" style="margin-top:8px">кто может получить → кто фактически получил → кто отреагировал действием или откликом.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Два признака-«боли» для практика: ареал обитания (невозможно собрать всех в одном месте) и трудность стимулирования к действию (просмотры ≠ поведение). Пример: вирусный ролик собирает миллионы просмотров, но на мероприятие приходят единицы.</aside>
+</section>
+
+<!-- 12 АУДИТОРИЯ: БАЗОВЫЕ ПАРАМЕТРЫ -->
+<section class="slide" data-title="Аудитория: 5 базовых параметров">
+  <div class="kicker">2. Система · портрет аудитории</div>
+  <h2>Аудитория: пять базовых параметров</h2>
+  <p class="h2sub">Социально-демографический каркас портрета: с этих вопросов начинается любое исследование аудитории.</p>
+  <div class="content">
+    <div class="cols c3" style="margin-bottom:14px">
+      <div class="card fragment">
+        <h3>Пол</h3>
+        <div class="chips"><span class="chip blue">мужской</span><span class="chip blue">женский</span></div>
+      </div>
+      <div class="card fragment">
+        <h3>Возраст</h3>
+        <div class="chips"><span class="chip">до 14</span><span class="chip">14–18</span><span class="chip">18–25</span><span class="chip">25–35</span><span class="chip">35–45</span><span class="chip">и т. д.</span></div>
+      </div>
+      <div class="card fragment">
+        <h3>Уровень доходов</h3>
+        <div class="chips"><span class="chip mint">низкий</span><span class="chip mint">средний</span><span class="chip mint">высокий</span></div>
+      </div>
+    </div>
+    <div class="cols c2">
+      <div class="card fragment">
+        <h3>Уровень образования</h3>
+        <div class="chips"><span class="chip">получ. среднее</span><span class="chip">среднее (+спец)</span><span class="chip">получ. высшее</span><span class="chip">высшее</span><span class="chip">два и более</span></div>
+      </div>
+      <div class="card fragment">
+        <h3>Место проживания</h3>
+        <div class="chips"><span class="chip yellow">мегаполис</span><span class="chip yellow">город</span><span class="chip yellow">регион</span><span class="chip yellow">периферия</span></div>
+      </div>
+    </div>
+    <div class="card yellow fragment" style="margin-top:14px">
+      <p class="fs13"><b>Базовые параметры</b> отвечают на вопрос «кто они в социуме?». <b>Дополнительные</b> (следующий слайд) — «каковы они как читатели, зрители, слушатели?».</p>
+    </div>
+  </div>
+  <aside class="notes">Разобрать на живом примере: каков социально-демографический портрет аудитории этой лекции? Пусть группа сама проставит параметры по себе — быстрый самоопрос.</aside>
+</section>
+
+<!-- 13 АУДИТОРИЯ: ДОПОЛНИТЕЛЬНЫЕ ПАРАМЕТРЫ -->
+<section class="slide" data-title="Аудитория: дополнительные параметры">
+  <div class="kicker">2. Система · портрет аудитории</div>
+  <h2>Дополнительные параметры аудитории</h2>
+  <p class="h2sub">Пять характеристик, определяющих, как аудитория декодирует сообщение.</p>
+  <div class="content">
+    <div class="dirrow fragment"><div class="dirico" style="background:var(--yellow)">1</div><div class="dirname">Знания и опыт<small>что аудитория уже знает</small></div><div class="dirbody">Предшествующие знания и прожитый опыт определяют допустимую сложность кода: термины, отсылки, глубину погружения в тему.</div></div>
+    <div class="dirrow fragment"><div class="dirico" style="background:var(--mint)">2</div><div class="dirname">Интересы и потребности<small>зачем пришла</small></div><div class="dirbody">Ориентация в среде, польза, развлечение, принадлежность к сообществу — разные потребности дают разное внимание одному сообщению.</div></div>
+    <div class="dirrow fragment"><div class="dirico" style="background:var(--blue);color:#fff">3</div><div class="dirname">Культурные особенности<small>код культуры</small></div><div class="dirbody">Язык, традиции, контекстность, табу: одно и то же сообщение читается по-разному в разных культурах и субкультурах.</div></div>
+    <div class="dirrow fragment"><div class="dirico" style="background:var(--red-deep);color:#fff">4</div><div class="dirname">Уровень экспертизы<small>профан → специалист</small></div><div class="dirbody">От него зависят терминология, доказательность и скорость изложения: сообщение для экспертов и для широкой публики — два разных сообщения.</div></div>
+    <div class="dirrow fragment"><div class="dirico" style="background:var(--ink);color:var(--paper)">5</div><div class="dirname">Ожидания<small>жанровый контракт</small></div><div class="dirbody">Что аудитория ждёт от сообщения и канала: тон, формат, степень серьёзности. Нарушение ожиданий читается как сбой коммуникации.</div></div>
+  </div>
+  <aside class="notes">Связка с L1: дополнительные параметры — это фактически прогноз стадии «раскодирование и освоение». Ожидания = жанровый контракт: новость ждут сухой, стендап — смешным.</aside>
+</section>
+
+<!-- 14 ОБРАТНАЯ СВЯЗЬ -->
+<section class="slide" data-title="Обратная связь в МК">
+  <div class="kicker">2. Система · «С каким результатом?»</div>
+  <h2>Обратная связь в массовой коммуникации</h2>
+  <p class="h2sub">Исторически — слабое место МК; сегодня — поле её главной трансформации.</p>
+  <div class="content">
+    <div class="cols c2 fill">
+      <div class="card fragment">
+        <h3>Отсроченная классическая</h3>
+        <p>Письма в редакцию, опросы, рейтинги, тиражи и продажи: источник узнаёт о реакции спустя дни и недели, в агрегированном виде.</p>
+      </div>
+      <div class="card mint fragment">
+        <h3>Немедленная цифровая</h3>
+        <p>Лайки, комментарии, репосты, просмотры, удержание, клики: реакция видна в реальном времени и поимённо обезличена в статистике.</p>
+      </div>
+      <div class="card fragment">
+        <h3>Институциональная</h3>
+        <p>Петиции, жалобы, суды, общественные слушания: обратная связь через смежные институты, а не через сам канал.</p>
+      </div>
+      <div class="card blue fragment">
+        <h3>Алгоритмическая</h3>
+        <p>Поведенческий сигнал: прокрутка, пауза, дочитывание, повтор. Платформа считывает его непрерывно и перестраивает выдачу без участия человека.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Вопрос для дискуссии: делает ли цифровая обратная связь массовую коммуникацию диалогом? Нет: источник по-прежнему институционален, а «диалог» опосредован метрикой.</aside>
+</section>
+
+<!-- 15 РАЗДЕЛ 03 -->
+<section class="slide s-section" data-num="03" data-sec="03 · Сознание и культура" data-title="Раздел 03 — Массовое сознание и массовая культура">
+  <div class="ghost" aria-hidden="true">03</div>
+  <div class="content">
+    <div class="secnum">Раздел 03</div>
+    <h2>Массовое сознание и массовая культура</h2>
+    <div class="secchips">
+      <span class="chip yellow">массовое сознание</span>
+      <span class="chip blue">общественное мнение</span>
+      <span class="chip red">индустрия культуры</span>
+      <span class="chip mint">апокалиптики и интегрированные</span>
+    </div>
+  </div>
+  <aside class="notes">Переход от «железа» системы к её содержательным эффектам: что МК делает с сознанием и культурой общества.</aside>
+</section>
+
+<!-- 16 МАССОВОЕ СОЗНАНИЕ -->
+<section class="slide" data-title="Массовое сознание">
+  <div class="kicker">3. Содержание · массовое сознание</div>
+  <h2>Массовое сознание</h2>
+  <p class="h2sub">Форма коллективного сознания, возникающая в условиях массового общества и опосредованная массовой коммуникацией.</p>
+  <div class="content">
+    <div class="cols fill" style="grid-template-columns:1fr 1.2fr">
+      <div class="card yellow fragment">
+        <h3>Сущность</h3>
+        <p>Совокупность идей, установок, настроений и образов, которыми живёт масса как социальный субъект. Оно <b>не равно сумме индивидуальных сознаний</b>: у него своя логика, своя инерция, своя амбивалентность.</p>
+      </div>
+      <div class="cols c2" style="gap:13px;align-content:stretch">
+        <div class="card fragment" style="padding:13px"><h3 style="font-size:14px">Амбивалентность</h3><p class="fs12">одновременно рациональное и мифологическое, критическое и доверчивое</p></div>
+        <div class="card fragment" style="padding:13px"><h3 style="font-size:14px">Нестабильность</h3><p class="fs12">настроения сменяются быстрее, чем устойчивые установки</p></div>
+        <div class="card fragment" style="padding:13px"><h3 style="font-size:14px">Суггестивность</h3><p class="fs12">склонность к внушению, особенно в кризисных ситуациях</p></div>
+        <div class="card fragment" style="padding:13px"><h3 style="font-size:14px">Опосредованность</h3><p class="fs12">формируется в значительной мере через МК, а не только через личный опыт</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Пример амбивалентности: одна и та же аудитория может требовать «фактов» и верить яркой легенде. Суггестивность растёт в кризис — отсюда уязвимость общества к панике и пропаганде (см. L6).</aside>
+</section>
+
+<!-- 17 ОБЩЕСТВЕННОЕ МНЕНИЕ -->
+<section class="slide" data-title="Общественное мнение">
+  <div class="kicker">3. Содержание · формы</div>
+  <h2>Общественное мнение</h2>
+  <div class="content">
+    <div class="cols c2" style="margin-bottom:14px">
+      <div class="card fragment">
+        <h3>Определение</h3>
+        <p>Состояние массового сознания по поводу конкретного предмета — события, лица, закона, проблемы. Предмет должен быть <b>общественно значим и спорен</b>: иначе мнение не формируется.</p>
+      </div>
+      <div class="card fragment">
+        <h3>Свойства</h3>
+        <div class="chips"><span class="chip">масштабность</span><span class="chip">интенсивность</span><span class="chip">устойчивость</span><span class="chip">направленность</span><span class="chip red">поляризация</span></div>
+      </div>
+    </div>
+    <div class="cols c4">
+      <div class="card fragment" style="padding:12px"><h3 style="font-size:13px">Формирует</h3><p class="fs12">задаёт темы, о которых общество начинает думать (agenda-setting)</p></div>
+      <div class="card fragment" style="padding:12px"><h3 style="font-size:13px">Артикулирует</h3><p class="fs12">озвучивает то, что уже смутно ощущается массой</p></div>
+      <div class="card fragment" style="padding:12px"><h3 style="font-size:13px">Поляризует</h3><p class="fs12">усиливает крайние позиции; меньшинство замолкает (спираль молчания)</p></div>
+      <div class="card fragment" style="padding:12px"><h3 style="font-size:13px">Измеряется</h3><p class="fs12">опросы, электоральные исследования, соцмедиа-аналитика</p></div>
+    </div>
+  </div>
+  <aside class="notes">Важно: МК не только формирует мнение, но и обслуживает его циркуляцию. Измерение мнения — отдельная индустрия социологических служб; её данные сами становятся новостью.</aside>
+</section>
+
+<!-- 18 МАССОВАЯ КУЛЬТУРА -->
+<section class="slide" data-title="Массовая культура и индустрия культуры">
+  <div class="kicker">3. Содержание · контекст</div>
+  <h2>Массовая культура и индустрия культуры</h2>
+  <div class="content">
+    <div class="cols c2" style="margin-bottom:14px">
+      <div class="card fragment">
+        <h3>Массовая культура</h3>
+        <p>Стандартизированные культурные продукты, рассчитанные на усреднённый вкус и потребляемые массой: поп-музыка, сериалы, бестселлеры, блокбастеры. Не «низкая», а <b>типажная</b> культура.</p>
+      </div>
+      <div class="card red fragment">
+        <h3>Индустрия культуры</h3>
+        <p>Критическое понятие Франкфуртской школы (Адорно, Хоркхаймер): культура, превращённая в товар, производимый по законам рынка и подчинённый логике тиража, а не смысла.</p>
+      </div>
+    </div>
+    <div class="cols c2">
+      <div class="card fragment">
+        <h3>Апокалиптики</h3>
+        <p>МК оглупляет, стандартизирует, манипулирует: аудитория — пассивный потребитель готовых смыслов (Адорно; отдельные тексты Маклюэна).</p>
+      </div>
+      <div class="card mint fragment">
+        <h3>Интегрированные</h3>
+        <p>Масса — активный читатель: декодирует сообщения по-своему. Ст. Холл: предпочтительное, переговорное и оппозиционное прочтения одного текста.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Спор апокалиптиков и интегрированных — удобный мост к теориям эффектов: пассивная аудитория «магической пули» vs активный декодёр культурных исследований.</aside>
+</section>
+
+<!-- 19 РАЗДЕЛ 04 -->
+<section class="slide s-section" data-num="04" data-sec="04 · Функции МК" data-title="Раздел 04 — Функции массовой коммуникации">
+  <div class="ghost" aria-hidden="true">04</div>
+  <div class="content">
+    <div class="secnum">Раздел 04</div>
+    <h2>Функции массовой коммуникации</h2>
+    <div class="secchips">
+      <span class="chip yellow">Лассуэлл · Райт</span>
+      <span class="chip blue">Лазарсфельд · Мертон</span>
+      <span class="chip red">шесть функций журналистики</span>
+      <span class="chip mint">дисфункции</span>
+    </div>
+  </div>
+  <aside class="notes">Функции — ответ на вопрос «зачем обществу МК». Дисфункции — плата за неё.</aside>
+</section>
+
+<!-- 20 ФУНКЦИИ: КЛАССИКА -->
+<section class="slide" data-title="Функции МК: три классических подхода">
+  <div class="kicker">4. Функции · классика</div>
+  <h2>Функции МК: три классических подхода</h2>
+  <div class="content">
+    <div class="cols c3 fill">
+      <div class="card fragment">
+        <h3>Г. Лассуэлл (1948)</h3>
+        <ul>
+          <li><b>наблюдение за миром</b> (surveillance): информирование об угрозах и возможностях</li>
+          <li><b>редактирование</b> (correlation): интерпретация, согласование реакций общества</li>
+          <li><b>передача наследия</b> (transmission): трансляция культуры поколениям</li>
+        </ul>
+      </div>
+      <div class="card yellow fragment">
+        <h3>Ч. Райт (1960)</h3>
+        <p>Добавил к канону Лассуэлла четвёртую функцию — <b>развлечение</b> (entertainment): досуг, эмоциональная разрядка, игра.</p>
+        <div class="chips"><span class="chip">surveillance</span><span class="chip">correlation</span><span class="chip">transmission</span><span class="chip mint">+ entertainment</span></div>
+      </div>
+      <div class="card fragment">
+        <h3>П. Лазарсфельд, Р. Мертон (1948)</h3>
+        <ul>
+          <li><b>присвоение статуса</b>: о ком говорят СМИ — тот значим</li>
+          <li><b>принуждение к нормам</b>: публичное осуждение возвращает к норме</li>
+          <li><b>наркотизирующая дисфункция</b>: знание о проблеме заменяет действие</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">«Присвоение статуса» показать на примере: упоминание в федеральном эфире мгновенно делает эксперта «федеральным». Наркотизирующая дисфункция вернётся в дисфункциях (слайд 22).</aside>
+</section>
+
+<!-- 21 ШЕСТЬ ФУНКЦИЙ ЖУРНАЛИСТИКИ -->
+<section class="slide" data-title="Шесть функций журналистики">
+  <div class="kicker">4. Функции · канон отечественной школы</div>
+  <h2>Шесть функций журналистики в системе МК</h2>
+  <div class="content">
+    <div class="cols c3 fill">
+      <div class="card fragment"><h3>Информационная</h3><p>Передача сведений о действительности, удовлетворение потребности общества в ориентации: что произошло и что это значит.</p></div>
+      <div class="card fragment"><h3>Образовательная</h3><p>Передача знаний, навыков, моделей поведения — формальное и неформальное просвещение аудитории.</p></div>
+      <div class="card fragment"><h3>Социализации</h3><p>Усвоение индивидом социальных ролей, норм и ценностей через МК: человек учится быть гражданином, профессионалом, родителем.</p></div>
+      <div class="card red fragment"><h3>Критики и контроля</h3><p>Общественный контроль за властью, бизнесом, институтами — «четвёртая власть», public watchdog.</p></div>
+      <div class="card fragment"><h3>Формирования общественного мнения</h3><p>Артикуляция, кристаллизация и поляризация позиций по общественно значимым вопросам.</p></div>
+      <div class="card mint fragment"><h3>Гедонистическая (досуговая)</h3><p>Развлечение, эмоциональная разрядка, удовольствие от потребления контента.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Быстрая проверка на примерах: расследование = критика и контроль + информация; сериал = гедонистическая + социализация; ликбез = образовательная. Одна публикация обычно несёт несколько функций сразу.</aside>
+</section>
+
+<!-- 22 ДИСФУНКЦИИ -->
+<section class="slide" data-title="Дисфункции МК">
+  <div class="kicker">4. Функции · обратная сторона</div>
+  <h2>Дисфункции массовой коммуникации</h2>
+  <p class="h2sub">То, что МК делает вопреки собственным заявленным функциям.</p>
+  <div class="content">
+    <div class="cols c2 fill">
+      <div class="card fragment">
+        <h3>Наркотизирующая</h3>
+        <p>Избыток информации создаёт иллюзию участия: вместо действия — потребление новостей (Лазарсфельд, Мертон).</p>
+      </div>
+      <div class="card fragment">
+        <h3>Стереотипизация</h3>
+        <p>МК закрепляет упрощённые образы — «картинки в головах», заменяющие прямое знание (У. Липпман).</p>
+      </div>
+      <div class="card fragment">
+        <h3>Спираль молчания</h3>
+        <p>Меньшинство, чувствуя несоответствие «доминирующему» мнению, замолкает — и это читается как всеобщее согласие (Э. Ноэль-Нойман).</p>
+      </div>
+      <div class="card red fragment">
+        <h3>Инфотейнмент</h3>
+        <p>Сращивание информации и развлечения: серьёзное подаётся в лёгкой упаковке, развлекательное — с претензией на значимость.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Дисфункции — зеркало функций: информирование вырождается в наркотизацию, социализация — в стереотип, формирование мнения — в спираль молчания, досуг — в инфотейнмент.</aside>
+</section>
+
+<!-- 23 РАЗДЕЛ 05 -->
+<section class="slide s-section" data-num="05" data-sec="05 · Модели МК" data-title="Раздел 05 — Модели массовой коммуникации">
+  <div class="ghost" aria-hidden="true">05</div>
+  <div class="content">
+    <div class="secnum">Раздел 05</div>
+    <h2>Модели массовой коммуникации</h2>
+    <div class="secchips">
+      <span class="chip yellow">Лассуэлл</span>
+      <span class="chip yellow">Шеннон—Уивер</span>
+      <span class="chip blue">двухступенчатая</span>
+      <span class="chip blue">gatekeeping</span>
+      <span class="chip red">спираль молчания</span>
+      <span class="chip mint">культивация</span>
+    </div>
+  </div>
+  <aside class="notes">Шесть моделей — шесть ответов на вопрос «как именно МК работает». Каждая родилась из своего исследовательского случая.</aside>
+</section>
+
+<!-- 24 ЛАССУЭЛЛ В МК -->
+<section class="slide" data-title="Формула Лассуэлла в МК">
+  <div class="kicker">5. Модели · база (1948)</div>
+  <h2>Формула Лассуэлла в применении к МК</h2>
+  <div class="content">
+    <div class="cols c4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:13px">
+      <div class="card fragment" style="padding:13px"><div style="font-family:var(--f-disp);font-weight:900;font-size:16px;text-transform:uppercase;margin-bottom:5px">Кто?</div><p class="fs12">институциональный источник: редакция, вещатель, платформа</p></div>
+      <div class="card fragment" style="padding:13px"><div style="font-family:var(--f-disp);font-weight:900;font-size:16px;text-transform:uppercase;margin-bottom:5px">Что?</div><p class="fs12">контент: новость, репортаж, комментарий, развлекательный формат</p></div>
+      <div class="card fragment" style="padding:13px"><div style="font-family:var(--f-disp);font-weight:900;font-size:16px;text-transform:uppercase;margin-bottom:5px">В каком канале?</div><p class="fs12">печать / радио / ТВ / интернет</p></div>
+      <div class="card fragment" style="padding:13px"><div style="font-family:var(--f-disp);font-weight:900;font-size:16px;text-transform:uppercase;margin-bottom:5px">Кому?</div><p class="fs12">массовая аудитория: дисперсная, анонимная, статистичная</p></div>
+      <div class="card fragment" style="padding:13px"><div style="font-family:var(--f-disp);font-weight:900;font-size:16px;text-transform:uppercase;margin-bottom:5px">С каким эффектом?</div><p class="fs12">изменение знания, установок, поведения</p></div>
+      <div class="card fragment" style="padding:13px"><div style="font-family:var(--f-disp);font-weight:900;font-size:16px;text-transform:uppercase;margin-bottom:5px">Почему?</div><p class="fs12">информировать, убедить, развлечь, контролировать</p></div>
+      <div class="card blue fragment" style="padding:13px"><div style="font-family:var(--f-disp);font-weight:900;font-size:16px;text-transform:uppercase;margin-bottom:5px">С помощью чего?</div><p class="fs12">коды: жанры, стилистика, визуальные системы</p></div>
+      <div class="card red fragment" style="padding:13px"><div style="font-family:var(--f-disp);font-weight:900;font-size:16px;text-transform:uppercase;margin-bottom:5px">Что мешало?</div><p class="fs12">шумы: технические, семантические, цензурные, алгоритмические</p></div>
+    </div>
+    <div class="card yellow fragment" style="margin-top:12px"><p class="fs13">Лассуэлл писал свою формулу <b>именно о массовой коммуникации</b>: его статья 1948 года называлась «Структура и функция коммуникации в обществе».</p></div>
+  </div>
+  <aside class="notes">Связка с L1: в первой лекции формула была аналитическим каркасом вообще; здесь показываем, что родилась она из изучения МК. Разобрать на примере вчерашней новости.</aside>
+</section>
+
+<!-- 25 ШЕННОН—УИВЕР -->
+<section class="slide" data-title="Модель Шеннона—Уивера">
+  <div class="kicker">5. Модели · техническая (1949)</div>
+  <h2>Модель Шеннона—Уивера и МК</h2>
+  <div class="content">
+    <svg class="diagram fragment" viewBox="0 0 1120 260" role="img" aria-label="Схема Шеннона—Уивера: источник, кодировщик, канал с шумом, декодировщик, получатель и обратная связь">
+      <defs>
+        <marker id="arw2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16140F"/></marker>
+        <marker id="arwR2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C8260F"/></marker>
+      </defs>
+      <line class="draw" x1="196" y1="120" x2="244" y2="120" pathLength="1" stroke="#16140F" stroke-width="3" style="--d:.4s" marker-end="url(#arw2)"/>
+      <line class="draw" x1="406" y1="120" x2="454" y2="120" pathLength="1" stroke="#16140F" stroke-width="3" style="--d:.6s" marker-end="url(#arw2)"/>
+      <line class="draw" x1="646" y1="120" x2="694" y2="120" pathLength="1" stroke="#16140F" stroke-width="3" style="--d:.8s" marker-end="url(#arw2)"/>
+      <line class="draw" x1="856" y1="120" x2="904" y2="120" pathLength="1" stroke="#16140F" stroke-width="3" style="--d:1s" marker-end="url(#arw2)"/>
+      <path class="draw" x1="0" y1="0" d="M560 34 L560 84" pathLength="1" fill="none" stroke="#C8260F" stroke-width="3" style="--d:1.2s" marker-end="url(#arwR2)"/>
+      <text class="svglabel fadein" x="572" y="30" style="--d:1.3s">ШУМ</text>
+      <path class="draw" d="M980 156 C980 226, 120 226, 120 156" pathLength="1" fill="none" stroke="#C8260F" stroke-width="3" stroke-dasharray="1" stroke-dashoffset="1" style="--d:1.5s" marker-end="url(#arwR2)"/>
+      <text class="svglabel fadein" x="560" y="248" text-anchor="middle" style="--d:1.9s">ОБРАТНАЯ СВЯЗЬ (ДОБАВЛЕНА ПОЗДНЕЕ)</text>
+      <g class="pop" style="--d:.1s"><rect x="40" y="90" width="156" height="60" fill="#FFE500" stroke="#16140F" stroke-width="3"/><text class="svgname" x="118" y="125" text-anchor="middle">ИСТОЧНИК</text></g>
+      <g class="pop" style="--d:.3s"><rect x="248" y="90" width="156" height="60" fill="#FBF8EF" stroke="#16140F" stroke-width="3"/><text class="svgname" x="326" y="125" text-anchor="middle">КОДИРОВЩИК</text></g>
+      <g class="pop" style="--d:.5s"><rect x="458" y="90" width="186" height="60" fill="#1E3BFF" stroke="#16140F" stroke-width="3"/><text class="svgname svgw" x="551" y="125" text-anchor="middle">КАНАЛ</text></g>
+      <g class="pop" style="--d:.7s"><rect x="698" y="90" width="156" height="60" fill="#FBF8EF" stroke="#16140F" stroke-width="3"/><text class="svgname" x="776" y="125" text-anchor="middle">ДЕКОДИРОВЩИК</text></g>
+      <g class="pop" style="--d:.9s"><rect x="908" y="90" width="156" height="60" fill="#00D99A" stroke="#16140F" stroke-width="3"/><text class="svgname" x="986" y="125" text-anchor="middle">ПОЛУЧАТЕЛЬ</text></g>
+    </svg>
+    <div class="cols c3" style="margin-top:12px">
+      <div class="card fragment" style="padding:12px"><p class="fs12">Изначально модель <b>техническая</b> (теория связи); к МК применима лишь в первом приближении.</p></div>
+      <div class="card fragment" style="padding:12px"><p class="fs12">Главный подарок МК-теории — понятие <b>шума</b>: технического, семантического, институционального (цензура, gatekeeping).</p></div>
+      <div class="card fragment" style="padding:12px"><p class="fs12">Без блока обратной связи модель линейна и не описывает МК адекватно — обратную связь добавила кибернетика (Винер).</p></div>
+    </div>
+  </div>
+  <aside class="notes">Показать, куда «падает» каждый шум из таблицы барьеров L1: помеха эфира — в канал, разночтение термина — в декодировщик, цензура — между источником и каналом.</aside>
+</section>
+
+<!-- 26 ДВУХСТУПЕНЧАТАЯ -->
+<section class="slide" data-title="Двухступенчатая модель">
+  <div class="kicker">5. Модели · социальная (1944)</div>
+  <h2>Двухступенчатая модель Лазарсфельда</h2>
+  <p class="h2sub">«People's Choice»: исследование выборов 1940 года показало — МК работает не напрямую.</p>
+  <div class="content">
+    <svg class="diagram fragment" viewBox="0 0 1120 250" role="img" aria-label="Схема: СМИ передают сообщение лидерам мнений, лидеры мнений — массовой аудитории">
+      <defs><marker id="arw3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16140F"/></marker></defs>
+      <line class="draw" x1="216" y1="110" x2="392" y2="52" pathLength="1" stroke="#16140F" stroke-width="3" style="--d:.4s" marker-end="url(#arw3)"/>
+      <line class="draw" x1="216" y1="125" x2="392" y2="125" pathLength="1" stroke="#16140F" stroke-width="3" style="--d:.5s" marker-end="url(#arw3)"/>
+      <line class="draw" x1="216" y1="140" x2="392" y2="198" pathLength="1" stroke="#16140F" stroke-width="3" style="--d:.6s" marker-end="url(#arw3)"/>
+      <line class="draw" x1="462" y1="52" x2="700" y2="60" pathLength="1" stroke="#16140F" stroke-width="2" style="--d:.9s" marker-end="url(#arw3)"/>
+      <line class="draw" x1="462" y1="60" x2="700" y2="120" pathLength="1" stroke="#16140F" stroke-width="2" style="--d:1s" marker-end="url(#arw3)"/>
+      <line class="draw" x1="462" y1="125" x2="700" y2="120" pathLength="1" stroke="#16140F" stroke-width="2" style="--d:1.1s" marker-end="url(#arw3)"/>
+      <line class="draw" x1="462" y1="132" x2="700" y2="180" pathLength="1" stroke="#16140F" stroke-width="2" style="--d:1.2s" marker-end="url(#arw3)"/>
+      <line class="draw" x1="462" y1="198" x2="700" y2="180" pathLength="1" stroke="#16140F" stroke-width="2" style="--d:1.3s" marker-end="url(#arw3)"/>
+      <line class="draw" x1="462" y1="205" x2="700" y2="235" pathLength="1" stroke="#16140F" stroke-width="2" style="--d:1.4s" marker-end="url(#arw3)"/>
+      <g class="pop" style="--d:.1s"><rect x="40" y="95" width="176" height="60" fill="#FFE500" stroke="#16140F" stroke-width="3"/><text class="svgname" x="128" y="130" text-anchor="middle">СМИ</text></g>
+      <g class="pop" style="--d:.5s"><circle cx="430" cy="52" r="28" fill="#1E3BFF" stroke="#16140F" stroke-width="3"/></g>
+      <g class="pop" style="--d:.6s"><circle cx="430" cy="125" r="28" fill="#1E3BFF" stroke="#16140F" stroke-width="3"/></g>
+      <g class="pop" style="--d:.7s"><circle cx="430" cy="198" r="28" fill="#1E3BFF" stroke="#16140F" stroke-width="3"/></g>
+      <text class="svgname fadein" x="430" y="16" text-anchor="middle" style="--d:.9s">ЛИДЕРЫ МНЕНИЙ</text>
+      <g class="pop" style="--d:1.1s"><circle cx="720" cy="60" r="12" fill="#00D99A" stroke="#16140F" stroke-width="2"/><circle cx="790" cy="60" r="12" fill="#00D99A" stroke="#16140F" stroke-width="2"/><circle cx="860" cy="60" r="12" fill="#00D99A" stroke="#16140F" stroke-width="2"/><circle cx="930" cy="60" r="12" fill="#00D99A" stroke="#16140F" stroke-width="2"/><circle cx="1000" cy="60" r="12" fill="#00D99A" stroke="#16140F" stroke-width="2"/></g>
+      <g class="pop" style="--d:1.3s"><circle cx="720" cy="120" r="12" fill="#00D99A" stroke="#16140F" stroke-width="2"/><circle cx="790" cy="120" r="12" fill="#00D99A" stroke="#16140F" stroke-width="2"/><circle cx="860" cy="120" r="12" fill="#00D99A" stroke="#16140F" stroke-width="2"/><circle cx="930" cy="120" r="12" fill="#00D99A" stroke="#16140F" stroke-width="2"/><circle cx="1000" cy="120" r="12" fill="#00D99A" stroke="#16140F" stroke-width="2"/></g>
+      <g class="pop" style="--d:1.5s"><circle cx="720" cy="180" r="12" fill="#00D99A" stroke="#16140F" stroke-width="2"/><circle cx="790" cy="180" r="12" fill="#00D99A" stroke="#16140F" stroke-width="2"/><circle cx="860" cy="180" r="12" fill="#00D99A" stroke="#16140F" stroke-width="2"/><circle cx="930" cy="180" r="12" fill="#00D99A" stroke="#16140F" stroke-width="2"/><circle cx="1000" cy="180" r="12" fill="#00D99A" stroke="#16140F" stroke-width="2"/></g>
+      <text class="svgname fadein" x="860" y="232" text-anchor="middle" style="--d:1.7s">МАССОВАЯ АУДИТОРИЯ</text>
+      <text class="svgnum fadein" x="300" y="80" style="--d:.8s">СТУПЕНЬ 1</text>
+      <text class="svgnum fadein" x="580" y="160" style="--d:1.5s">СТУПЕНЬ 2</text>
+    </svg>
+    <div class="cols c3" style="margin-top:10px">
+      <div class="card fragment" style="padding:12px"><p class="fs12"><b>Ступень 1:</b> СМИ достигают сначала активных читателей — лидеров мнений.</p></div>
+      <div class="card fragment" style="padding:12px"><p class="fs12"><b>Ступень 2:</b> лидеры пересказывают и интерпретируют сообщение в личном общении — эта ступень и решает исход.</p></div>
+      <div class="card red fragment" style="padding:12px"><p class="fs12"><b>Следствие:</b> эффекты МК ограничены; межличностное общение сильнее массовой трансляции.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Живой пример: новость о лекции большинство узнало не из анонса, а от одногруппника. Это и есть ступень 2. Отсюда — парадигма ограниченных эффектов (поколение 2).</aside>
+</section>
+
+<!-- 27 GATEKEEPING -->
+<section class="slide" data-title="Модель gatekeeping">
+  <div class="kicker">5. Модели · институциональная (1947/1950)</div>
+  <h2>Модель gatekeeping: привратники слова</h2>
+  <p class="h2sub">К. Левин, Д. Уайт: не всё сообщение попадает в канал — его фильтруют.</p>
+  <div class="content">
+    <div class="cols c3 fill">
+      <div class="card fragment">
+        <h3>Идея</h3>
+        <p>В каждом звене редакционного конвейера стоит <b>привратник</b>, решающий: пропускать / не пропускать / править / откладывать.</p>
+      </div>
+      <div class="card fragment">
+        <h3>Классические привратники</h3>
+        <div class="chips"><span class="chip">репортёр</span><span class="chip">выпускающий редактор</span><span class="chip">главный редактор</span><span class="chip">рекламодатель</span><span class="chip">регулятор</span></div>
+      </div>
+      <div class="card blue fragment">
+        <h3>Новые привратники</h3>
+        <div class="chips"><span class="chip mint">алгоритм ленты</span><span class="chip mint">поисковый алгоритм</span><span class="chip mint">модератор платформы</span><span class="chip mint">рекомендательная система</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Вопрос аудитории: кто привратник в телеграм-канале? (Автор + алгоритм выдачи + модератор жалоб.) Привратник не всегда человек — это ключевая перемена цифровой эпохи.</aside>
+</section>
+
+<!-- 28 СПИРАЛЬ МОЛЧАНИЯ -->
+<section class="slide" data-title="Спираль молчания">
+  <div class="kicker">5. Модели · социально-психологическая (1974)</div>
+  <h2>Спираль молчания Ноэль-Нойман</h2>
+  <div class="content">
+    <div class="cols fill" style="grid-template-columns:1.15fr 1fr">
+      <svg class="diagram fragment" viewBox="0 0 620 300" role="img" aria-label="Спираль: СМИ озвучивают большинство, индивид оценивает климат мнений, боится изоляции и замолкает">
+        <path class="draw" d="M310 30 C 470 30 560 90 560 150 C 560 220 440 270 310 270 C 180 270 80 220 80 150 C 80 95 180 60 310 60 C 410 60 480 95 480 150 C 480 195 400 230 310 230 C 230 230 160 195 160 150 C 160 115 230 90 310 90" pathLength="1" fill="none" stroke="#C8260F" stroke-width="4"/>
+        <g class="pop" style="--d:1s"><circle cx="310" cy="30" r="10" fill="#FFE500" stroke="#16140F" stroke-width="3"/></g>
+        <g class="pop" style="--d:1.3s"><circle cx="80" cy="150" r="10" fill="#1E3BFF" stroke="#16140F" stroke-width="3"/></g>
+        <g class="pop" style="--d:1.6s"><circle cx="310" cy="230" r="10" fill="#00D99A" stroke="#16140F" stroke-width="3"/></g>
+        <g class="pop" style="--d:1.9s"><circle cx="310" cy="90" r="8" fill="#C8260F" stroke="#16140F" stroke-width="3"/></g>
+        <text class="svgsub fadein" x="330" y="24" style="--d:1.1s">СМИ озвучивают «большинство»</text>
+        <text class="svgsub fadein" x="96" y="140" style="--d:1.4s">индивид оценивает климат мнений</text>
+        <text class="svgsub fadein" x="330" y="252" style="--d:1.7s">страх изоляции → молчание</text>
+        <text class="svgsub fadein" x="330" y="86" style="--d:2s">спираль усиливается</text>
+      </svg>
+      <div class="cols" style="gap:13px;align-content:stretch">
+        <div class="card fragment"><h3>Квазистатистическое чувство</h3><p class="fs13">Индивид интуитивно оценивает распределение мнений в обществе — и часто ошибается, опираясь на громкость, а не на числа.</p></div>
+        <div class="card fragment"><h3>Страх изоляции</h3><p class="fs13">Главный мотив молчания — социальная принадлежность, а не слабость аргументов.</p></div>
+        <div class="card red fragment"><h3>МК как усилитель</h3><p class="fs13">Показывая «доминирующее» мнение, СМИ ускоряют спираль — даже если реальное большинство иное.</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Современное прочтение: в соцсетях спираль видна как соотношение постов и молчаливых читателей; алгоритм дополнительно усиливает «громких». Связать с поляризацией общественного мнения (слайд 17).</aside>
+</section>
+
+<!-- 29 КУЛЬТИВАЦИЯ -->
+<section class="slide" data-title="Культивация Герберта">
+  <div class="kicker">5. Модели · долгосрочные эффекты (1970-е)</div>
+  <h2>Культивация Герберта</h2>
+  <p class="h2sub">Телевидение как рассказчик культуры: эффект долгий, кумулятивный, мировоззренческий.</p>
+  <div class="content">
+    <div class="cols c2" style="margin-bottom:14px">
+      <div class="card fragment">
+        <h3>Идея</h3>
+        <p>Длительное потребление МК «выращивает» у аудитории картину мира, <b>не совпадающую со статистической реальностью</b>: мир из экрана заменяет мир из опыта.</p>
+      </div>
+      <div class="card red fragment">
+        <h3>Синдром «злого мира»</h3>
+        <p>Mean world syndrome: зрители криминальных новостей и сериалов оценивают мир как более опасный, чем он есть на самом деле.</p>
+      </div>
+    </div>
+    <div class="cols c2">
+      <div class="card fragment"><h3>Mainstreaming</h3><p class="fs13">МК стирает различия между группами, формируя общий «мейнстрим» восприятия: разные люди начинают видеть мир одинаково.</p></div>
+      <div class="card fragment"><h3>Resonance</h3><p class="fs13">Эффект усиливается, когда медиасообщение совпадает с реальным опытом зрителя: экран «подтверждает» улицу.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Проверка на аудитории: кто считает свой город опаснее, чем пишет статистика? Обсудить, откуда берётся эта оценка — из личного опыта или из ленты новостей.</aside>
+</section>
+
+<!-- 30 РАЗДЕЛ 06 -->
+<section class="slide s-section" data-num="06" data-sec="06 · Эффекты: 4 поколения" data-title="Раздел 06 — Эффекты: четыре поколения теорий">
+  <div class="ghost" aria-hidden="true">06</div>
+  <div class="content">
+    <div class="secnum">Раздел 06</div>
+    <h2>Эффекты МК: четыре поколения теорий</h2>
+    <div class="secchips">
+      <span class="chip red">магическая пуля</span>
+      <span class="chip yellow">ограниченные эффекты</span>
+      <span class="chip blue">повестка дня · фрейминг</span>
+      <span class="chip mint">алгоритмическая эпоха</span>
+    </div>
+  </div>
+  <aside class="notes">История теорий эффектов — это история того, как наука постепенно отказывалась от идеи всемогущества СМИ и открывала новых посредников.</aside>
+</section>
+
+<!-- 31 ПОКОЛЕНИЕ 1 -->
+<section class="slide" data-title="Поколение 1: магическая пуля">
+  <div class="kicker">6. Эффекты · 1920–1930-е</div>
+  <h2>Поколение 1. «Магическая пуля»</h2>
+  <p class="h2sub">Ранние теории: сообщение — пуля, попадающая в пассивную аудиторию; эффект неизбежен.</p>
+  <div class="content">
+    <div class="cols c3 fill">
+      <div class="card fragment">
+        <h3>Контекст</h3>
+        <p>Пропаганда Первой мировой, взлёт радиовещания и кинематографа: общество впервые столкнулось с общенациональными каналами воздействия.</p>
+      </div>
+      <div class="card yellow fragment">
+        <h3>Классический кейс</h3>
+        <p>Радиопостановка Орсона Уэллса «Война миров» (1938): часть слушателей поверила в марсианское вторжение. Масштабы паники преувеличены, но миф живуч.</p>
+      </div>
+      <div class="card red fragment">
+        <h3>Логика модели</h3>
+        <p>Стимул → реакция. Масса однородна, пассивна, внушаема; сопротивление не предполагается.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Подчеркнуть: модель родилась из страха перед новыми медиа. Параллель сегодня — панические тексты о «влиянии соцсетей на детей» без данных.</aside>
+</section>
+
+<!-- 32 ПОКОЛЕНИЕ 2 -->
+<section class="slide" data-title="Поколение 2: ограниченные эффекты">
+  <div class="kicker">6. Эффекты · 1940–1960-е</div>
+  <h2>Поколение 2. Ограниченные эффекты</h2>
+  <p class="h2sub">Лазарсфельд, Мертон, Берельсон, Кац: МК влияет не напрямую и не на всех.</p>
+  <div class="content">
+    <div class="cols c3 fill">
+      <div class="card fragment">
+        <h3>Избирательное восприятие</h3>
+        <p>Аудитория выбирает подтверждающее её взгляды (selective exposure) и запоминает в удобной форме (selective retention).</p>
+      </div>
+      <div class="card fragment">
+        <h3>Межличностная опосредованность</h3>
+        <p>Двухступенчатая модель: установка формируется в беседах с лидерами мнений, а не прямо из СМИ.</p>
+      </div>
+      <div class="card mint fragment">
+        <h3>Итог поколения</h3>
+        <p>МК чаще <b>укрепляет</b> существующие установки, чем меняет их. Революций в сознании от одной передачи не бывает.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Связать с двухступенчатой моделью (слайд 26): это то же исследование, увиденное со стороны эффектов. Ограниченность ≠ бессилие: укрепление установок — тоже сильный эффект.</aside>
+</section>
+
+<!-- 33 ПОКОЛЕНИЕ 3 -->
+<section class="slide" data-title="Поколение 3: повестка дня и фрейминг">
+  <div class="kicker">6. Эффекты · 1970–1990-е</div>
+  <h2>Поколение 3. Повестка дня и фрейминг</h2>
+  <p class="h2sub">МК не говорит людям, что думать, но говорит, о чём думать (МакКомбс, Шоу, 1972).</p>
+  <div class="content">
+    <div class="cols c2 fill">
+      <div class="card fragment">
+        <h3>Agenda-setting</h3>
+        <p>Корреляция между темами, которые активно освещают СМИ, и темами, которые аудитория считает важными. Повестка СМИ становится повесткой общества.</p>
+      </div>
+      <div class="card fragment">
+        <h3>Priming</h3>
+        <p>Активизация критериев оценки: акцент на экономике заставляет оценивать политика по экономическим показателям, акцент на скандалах — по скандалам.</p>
+      </div>
+      <div class="card fragment">
+        <h3>Framing (Гоффман, Энтман)</h3>
+        <p><b>Как</b> подан факт: какие аспекты выделены, какие опущены, какие метафоры выбраны — это и определяет интерпретацию.</p>
+      </div>
+      <div class="card yellow fragment">
+        <h3>+ Спираль молчания</h3>
+        <p>Эффект саморегуляции высказывания: МК задаёт не только темы, но и границу «говоримого» (см. слайд 28).</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Упражнение: одна новость в трёх рамках — «протест», «беспорядки», «народное движение». Факт тот же, фрейм разный, реакция противоположная.</aside>
+</section>
+
+<!-- 34 ПОКОЛЕНИЕ 4 -->
+<section class="slide" data-title="Поколение 4: алгоритмическая медиация">
+  <div class="kicker">6. Эффекты · 2000-е — наше время</div>
+  <h2>Поколение 4. Алгоритмическая медиация</h2>
+  <p class="h2sub">Новый посредник — алгоритм платформы — меняет сами условия возникновения эффектов.</p>
+  <div class="content">
+    <div class="cols c2 fill">
+      <div class="card fragment">
+        <h3>Фильтрующие пузыри (Э. Пайзер)</h3>
+        <p>Персонализированная выдача изолирует пользователя в информационном коконе: наружу не проникает то, что не совпадает с профилем.</p>
+      </div>
+      <div class="card fragment">
+        <h3>Эхо-камеры</h3>
+        <p>Внутри пузыря сообщения многократно усиливаются повтором: согласие кажется всеобщим, альтернатива маргинализируется.</p>
+      </div>
+      <div class="card fragment">
+        <h3>Вирусность вместо вещания</h3>
+        <p>Эффект определяет распространяемость (мем, репост, дуэт), а не авторитет источника: вещание уступает место пересылке.</p>
+      </div>
+      <div class="card red fragment">
+        <h3>Постправда</h3>
+        <p>Эмоция и идентичность значимее факта: МК становится полем конкуренции версий реальности, а не сообщений о ней.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Связать с gatekeeping: привратник стал алгоритмом, а алгоритм оптимизируется на вовлечённость, а не на истинность — отсюда системный перекос в сторону эмоций.</aside>
+</section>
+
+<!-- 35 РАЗДЕЛ 07 -->
+<section class="slide s-section" data-num="07" data-sec="07 · Вызовы" data-title="Раздел 07 — Вызовы цифровой эпохи">
+  <div class="ghost" aria-hidden="true">07</div>
+  <div class="content">
+    <div class="secnum">Раздел 07</div>
+    <h2>Массовая коммуникация сегодня: вызовы</h2>
+    <div class="secchips">
+      <span class="chip red">инфодемия</span>
+      <span class="chip yellow">экономика внимания</span>
+      <span class="chip blue">постправда</span>
+      <span class="chip mint">фактчекинг</span>
+    </div>
+  </div>
+  <aside class="notes">Финальный раздел: что происходит с системой МК, когда канал стал избыточным, а привратник — алгоритмом.</aside>
+</section>
+
+<!-- 36 ИНФОДЕМИЯ -->
+<section class="slide" data-title="Инфодемия">
+  <div class="kicker">7. Вызовы · перегрузка</div>
+  <h2>Инфодемия</h2>
+  <p class="h2sub">Термин, популяризованный ВОЗ в 2020 году: избыток информации, включая ложную, мешает находить достоверную.</p>
+  <div class="content">
+    <div class="cols c3 fill">
+      <div class="card fragment">
+        <h3>Информационная перегрузка</h3>
+        <p>Данных больше, чем человек способен обработать (Р. Вурман, 1989): тревожность, прокрастинация решений, усталость от новостей — news fatigue.</p>
+      </div>
+      <div class="card fragment">
+        <h3>Эпистемологический кризис</h3>
+        <p>Падает доверие к институциональным источникам; авторитет перераспределяется между экспертами, лидерами мнений и алгоритмами.</p>
+      </div>
+      <div class="card yellow fragment">
+        <h3>Экономика внимания</h3>
+        <p>Внимание — дефицитный ресурс; борьба за него определяет логику производства контента: заголовок важнее текста, эмоция важнее факта.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Связать с наркотизирующей дисфункцией: инфодемия — её массовая форма. Спросить: какие личные стратегии защиты от перегрузки есть у студентов?</aside>
+</section>
+
+<!-- 37 ПОСТПРАВДА -->
+<section class="slide" data-title="Постправда и дезинформация">
+  <div class="kicker">7. Вызовы · достоверность</div>
+  <h2>Постправда и дезинформация</h2>
+  <p class="h2sub">Post-truth — слово 2016 года по версии Oxford Dictionaries.</p>
+  <div class="content">
+    <div class="cols c3 fill">
+      <div class="card fragment">
+        <h3>Постправда</h3>
+        <p>Обстоятельства, при которых объективные факты менее значимы для формирования общественного мнения, чем эмоции и личные убеждения.</p>
+      </div>
+      <div class="card red fragment">
+        <h3>Типология лжи</h3>
+        <ul>
+          <li><b>misinformation</b> — ложь без умысла</li>
+          <li><b>disinformation</b> — ложь преднамеренная</li>
+          <li><b>malinformation</b> — правда, использованная во вред</li>
+        </ul>
+      </div>
+      <div class="card mint fragment">
+        <h3>Фактчекинг как ответ</h3>
+        <p>Новый институт внутри системы МК: профессиональные фактчекеры, алгоритмическая проверка, user-generated verification (Bellingcat).</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Разбор типологии на примерах: перепост фейка бабушкой — misinformation; заказная вброс-кампания — disinformation; слитая переписка — malinformation. Мост к L6 (пропаганда).</aside>
+</section>
+
+<!-- 38 РАЗДЕЛ 08 -->
+<section class="slide s-section" data-num="08" data-sec="08 · Итоги" data-title="Раздел 08 — Итоги">
+  <div class="ghost" aria-hidden="true">08</div>
+  <div class="content">
+    <div class="secnum">Раздел 08</div>
+    <h2>Итоги</h2>
+    <div class="secchips">
+      <span class="chip yellow">5 тезисов</span>
+      <span class="chip blue">словарь</span>
+      <span class="chip red">литература</span>
+      <span class="chip mint">хронометраж</span>
+    </div>
+  </div>
+  <aside class="notes">Переход к закреплению: тезисы, словарь для самопроверки, литература к семинару.</aside>
+</section>
+
+<!-- 39 ТЕЗИСЫ -->
+<section class="slide" data-title="Пять ключевых тезисов">
+  <div class="kicker">Резюме лекции</div>
+  <h2>Пять ключевых тезисов</h2>
+  <div class="content">
+    <ol class="biglist">
+      <li class="fragment"><b>Массовая коммуникация</b> — институциональный процесс производства и распространения информации через технические каналы к дисперсной аудитории; <b>массовая информация</b> — её содержание.</li>
+      <li class="fragment">МК отличают <b>пять признаков</b>: публичность, тиражирование, техническая опосредованность, дисперсность аудитории, однонаправленность.</li>
+      <li class="fragment">Массовая аудитория <b>раскидана в пространстве</b> (ареал обитания), анонимна, неустойчива и <b>сложно стимулируется к действию</b>; её портрет строится из пяти базовых параметров (пол, возраст, доходы, образование, место проживания) и пяти дополнительных (знания, интересы, культура, экспертиза, ожидания).</li>
+      <li class="fragment">МК выполняет <b>шесть функций журналистики</b> (информационная, образовательная, социализации, критики и контроля, формирования мнения, гедонистическая) и порождает <b>дисфункции</b>: наркотизацию, стереотипизацию, спираль молчания, инфотейнмент.</li>
+      <li class="fragment">Теории эффектов прошли <b>четыре поколения</b>: магическая пуля → ограниченные эффекты → повестка дня и фрейминг → алгоритмическая эпоха с пузырями, эхо-камерами и постправдой.</li>
+    </ol>
+  </div>
+  <aside class="notes">Проговорить тезисы медленно — это шпаргалка к зачёту. Тезис 3 — новый материал этой лекции, на нём стоит задержать внимание.</aside>
+</section>
+
+<!-- 40 СЛОВАРЬ И ЛИТЕРАТУРА -->
+<section class="slide" data-title="Словарь и литература">
+  <div class="kicker">Термины и чтение · клик раскрывает определение</div>
+  <h2>Словарь второй лекции · литература</h2>
+  <div class="content">
+    <div class="cols fill" style="grid-template-columns:1.15fr 1fr">
+      <div class="termgrid" style="grid-template-columns:1fr">
+        <div class="term fragment"><div class="term-t">Массовая коммуникация</div><div class="term-d">Институциональный процесс производства и распространения информации через технические каналы к дисперсной аудитории.</div></div>
+        <div class="term fragment"><div class="term-t">Массовая информация</div><div class="term-d">Содержание, рассчитанное на массу: смыслы, символы, нарративы, мифы — вне зависимости от канала.</div></div>
+        <div class="term fragment"><div class="term-t">Gatekeeping</div><div class="term-d">Отбор сообщений привратниками (редактор, цензор, модератор, алгоритм) до попадания в канал.</div></div>
+        <div class="term fragment"><div class="term-t">Лидер мнений</div><div class="term-d">Активный получатель, интерпретирующий сообщения СМИ для своего окружения: вторая ступень потока МК.</div></div>
+        <div class="term fragment"><div class="term-t">Agenda-setting</div><div class="term-d">Способность СМИ задавать повестку: о чём общество думает, даже если не то, что именно думает.</div></div>
+        <div class="term fragment"><div class="term-t">Спираль молчания</div><div class="term-d">Механизм, при котором меньшинство замолкает из страха изоляции, а «громкое» мнение воспринимается как всеобщее.</div></div>
+      </div>
+      <div class="card fragment">
+        <h3>Читать</h3>
+        <ul>
+          <li>Прохоров Е. П. Введение в теорию журналистики. М., любое издание.</li>
+          <li>Лассуэлл Г. Структура и функция коммуникации в обществе (1948).</li>
+          <li>Лазарсфельд П., Мертон Р. Массовая коммуникация, вкус и организованное социальное действие (1948).</li>
+          <li>МакКомбс М. Устанавливая повестку дня. СПб., 2006.</li>
+          <li>Ноэль-Нойман Э. Общественное мнение: открытие спирали молчания.</li>
+          <li>Маклюэн М. Понимание медиа (1964).</li>
+          <li>Почепцов Г. Г. Теория коммуникации. М., 2001.</li>
+          <li>Назаров М. М. Массовая коммуникация в современном мире. М., 2003.</li>
+          <li>Кастельс М. Информационная эпоха (2000).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Формат самопроверки: закрыть определения и назвать термин по описанию. Литература: базово — учебник по журналистике и классические статьи Лассуэлла и Лазарсфельда.</aside>
+</section>
+
+<!-- 41 ХРОНОМЕТРАЖ -->
+<section class="slide" data-title="Хронометраж и финал">
+  <div class="kicker">План двух пар</div>
+  <h2>Хронометраж · 2 × 90 минут</h2>
+  <div class="content">
+    <div class="cols c2">
+      <div class="card fragment">
+        <h3>Пара 1 — система</h3>
+        <ul>
+          <li>введение, связь с L1 — 5 мин</li>
+          <li>определение и пять признаков МК — 20 мин</li>
+          <li>массовая информация, сознание, культура — 15 мин</li>
+          <li>система: субъекты, каналы, СМИ — 15 мин</li>
+          <li>аудитория: признаки и параметры — 20 мин</li>
+          <li>обратная связь в МК — 10 мин</li>
+          <li>вопросы и перерыв — 5 мин</li>
+        </ul>
+      </div>
+      <div class="card fragment">
+        <h3>Пара 2 — функции, модели, эффекты</h3>
+        <ul>
+          <li>функции МК и журналистики — 20 мин</li>
+          <li>дисфункции — 10 мин</li>
+          <li>шесть моделей МК — 25 мин</li>
+          <li>четыре поколения эффектов — 20 мин</li>
+          <li>вызовы: инфодемия, постправда — 10 мин</li>
+          <li>тезисы, словарь, литература — 5 мин</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card yellow fragment" style="margin-top:16px">
+      <p class="quote" style="font-size:17px">«Масса охотно воспринимает — и неохотно действует». <span class="mono fs13" style="font-weight:400">· Спасибо за внимание. Заметки к каждому слайду — клавиша S ·</span></p>
+    </div>
+  </div>
+  <aside class="notes">Если группа активная, блок аудитории и модели растягиваются на обсуждения. Уплотнение: убрать кейсы поколения 1 и 3, оставить схемы. Следующая лекция курса — L3 «Журналистика как форма массовой коммуникации».</aside>
+</section>
+
+</div><!-- /stage -->
+</div><!-- /deckwrap -->
+
+<div id="topbar"><i id="topfill"></i></div>
+<div id="brand">Теория коммуникации · L2 · массовая коммуникация</div>
+
+<div id="hud" role="toolbar" aria-label="Управление слайдами">
+  <button id="bPrev" aria-label="Предыдущий слайд" title="Предыдущий (←)">‹</button>
+  <button id="bNext" aria-label="Следующий слайд" title="Следующий (→ / пробел)">›</button>
+  <div id="dots" aria-hidden="true"></div>
+  <div id="hudctr" aria-live="polite">01 / 41</div>
+  <button id="bOv" title="Обзор (O)" aria-label="Обзор слайдов">▦</button>
+  <button id="bNotes" title="Заметки докладчика (S)" aria-label="Заметки докладчика">¶</button>
+  <button id="bPause" title="Пауза анимаций (P)" aria-label="Пауза анимаций">❚❚</button>
+  <button id="bFs" title="Полный экран (F)" aria-label="Полный экран">⛶</button>
+  <button id="bHelp" title="Справка (H)" aria-label="Справка">?</button>
+</div>
+
+<div class="overlay" id="ov" role="dialog" aria-label="Обзор слайдов">
+  <div class="ov-inner">
+    <div class="ov-head"><h3>Обзор · <span id="ovCount">41</span> слайдов</h3><button class="ovclose" id="ovClose" aria-label="Закрыть обзор">✕</button></div>
+    <div class="ov-grid" id="ovgrid"></div>
+    <p class="ovhint">Клик — перейти · Esc или O — закрыть</p>
+  </div>
+</div>
+
+<div class="overlay" id="help" role="dialog" aria-label="Справка по управлению">
+  <div class="ov-inner">
+    <div class="ov-head"><h3>Управление</h3><button class="ovclose" id="helpClose" aria-label="Закрыть справку">✕</button></div>
+    <div class="helpcard">
+      <h4>Клавиатура</h4>
+      <ul>
+        <li><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>Space</kbd> навигация и фрагменты</li>
+        <li><kbd>O</kbd> / <kbd>Esc</kbd> обзор всех слайдов</li>
+        <li><kbd>S</kbd> заметки докладчика</li>
+        <li><kbd>P</kbd> пауза фоновых анимаций</li>
+        <li><kbd>F</kbd> полный экран</li>
+        <li><kbd>H</kbd> / <kbd>?</kbd> эта справка</li>
+        <li><kbd>Home</kbd> / <kbd>End</kbd> первый / последний слайд</li>
+      </ul>
+      <h4>Адресная строка и память</h4>
+      <p>Прямая ссылка <kbd>#7</kbd> открывает слайд 7. Позиция сохраняется в localStorage; если он заблокирован (приватный режим) — прогресс не сохранится, используйте ссылку #N.</p>
+      <h4>Мобильные</h4>
+      <p>На узких экранах и в портретной ориентации дека переключается в режим «лента»: обычная вертикальная прокрутка, все блоки видны сразу. В альбомной ориентации на широком экране работают свайпы.</p>
+      <h4>Офлайн</h4>
+      <p>Шрифты (Unbounded, Manrope, JetBrains Mono) загружаются с CDN fontsource. Без интернета включится системный фолбэк — вёрстка не сломается, появится уведомление.</p>
+    </div>
+  </div>
+</div>
+
+<div id="notes" role="complementary" aria-label="Заметки докладчика">
+  <header><span id="notesSlide">Заметки докладчика</span><button id="notesX" aria-label="Закрыть заметки">✕</button></header>
+  <div id="notesText"></div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+var stage=document.getElementById('stage');
+var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+var N=slides.length;
+var cur=0, paused=false, notesOpen=false, flow=false, io=null;
+var reducedOK=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var mqFlow=window.matchMedia('(max-width: 900px), (orientation: portrait)');
+var STORE_KEY='comm-deck-l2-v1';
+var storageOK=true;
+try{localStorage.setItem(STORE_KEY+'-t','1');localStorage.removeItem(STORE_KEY+'-t');}catch(err){storageOK=false;}
+
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function pad(n){return (n<10?'0':'')+n;}
+function frags(s){return Array.prototype.slice.call(s.querySelectorAll('.fragment'));}
+
+var toastT=null;
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove('show');},4500);
+}
+
+/* секции и рамы */
+var currentSec='СТАРТ';
+slides.forEach(function(s,i){
+  if(s.classList.contains('s-section')&&s.dataset.sec) currentSec=s.dataset.sec;
+  s._sec=currentSec;
+  var f=document.createElement('div');
+  f.className='sframe';
+  f.innerHTML='<span class="ssec"></span><span class="snum"><b>'+pad(i+1)+'</b> / '+N+'</span>';
+  s.appendChild(f);
+  f.querySelector('.ssec').textContent=s._sec;
+});
+
+/* HUD */
+var hudctr=document.getElementById('hudctr');
+var topfill=document.getElementById('topfill');
+var dotsBox=document.getElementById('dots');
+var dots=[];
+slides.forEach(function(s,i){
+  var d=document.createElement('button');
+  d.className='dot'+(s.classList.contains('s-section')?' secdot':'');
+  d.title=(i+1)+'. '+(s.dataset.title||'');
+  d.setAttribute('aria-label','Слайд '+(i+1));
+  d.addEventListener('click',function(){ if(flow){scrollToSlide(i);}else{go(i,{back:true});} });
+  dotsBox.appendChild(d); dots.push(d);
+});
+function updateHUD(){
+  hudctr.textContent=pad(cur+1)+' / '+N;
+  topfill.style.width=((cur+1)/N*100)+'%';
+  for(var i=0;i<dots.length;i++){ dots[i].classList.toggle('on',i===cur); }
+  document.getElementById('bPrev').disabled=(cur===0);
+  document.getElementById('bNext').disabled=(cur===N-1);
+}
+
+/* обзор */
+var ov=document.getElementById('ov'), ovgrid=document.getElementById('ovgrid');
+document.getElementById('ovCount').textContent=N;
+slides.forEach(function(s,i){
+  var b=document.createElement('button');
+  b.className='ovitem'; b.type='button';
+  b.innerHTML='<b>'+pad(i+1)+' · '+(s._sec||'')+'</b><span>'+(s.dataset.title||'')+'</span>';
+  b.addEventListener('click',function(){
+    toggleOverlay(ov,false);
+    if(flow){ scrollToSlide(i); } else { go(i,{back:true}); }
+  });
+  ovgrid.appendChild(b);
+});
+function markOvCurrent(){
+  var items=ovgrid.children;
+  for(var i=0;i<items.length;i++){ items[i].classList.toggle('cur',i===cur); }
+}
+function toggleOverlay(el,force){
+  var open=(force!==undefined)?force:!el.classList.contains('open');
+  el.classList.toggle('open',open);
+  document.getElementById('bOv').classList.toggle('on',open&&el===ov);
+  document.getElementById('bHelp').classList.toggle('on',open&&el===document.getElementById('help'));
+  if(open&&el===ov) markOvCurrent();
+}
+
+/* заметки */
+var notesEl=document.getElementById('notes');
+function renderNotes(){
+  var n=slides[cur].querySelector('aside.notes');
+  document.getElementById('notesSlide').textContent='Заметки · слайд '+(cur+1)+' — '+(slides[cur].dataset.title||'');
+  document.getElementById('notesText').textContent=n?n.textContent.trim():'Заметок нет.';
+}
+function toggleNotes(force){
+  notesOpen=(force!==undefined)?force:!notesOpen;
+  notesEl.classList.toggle('open',notesOpen);
+  document.getElementById('bNotes').classList.toggle('on',notesOpen);
+  if(notesOpen) renderNotes();
+}
+
+/* счётчики */
+function animateCounters(slide){
+  var els=slide.querySelectorAll('.stat b[data-count]');
+  Array.prototype.forEach.call(els,function(b){
+    if(b._done) return; b._done=true;
+    var target=parseInt(b.dataset.count,10)||0;
+    var suf=b.dataset.suffix||'';
+    if(reducedOK||paused){ b.textContent=target+suf; return; }
+    var t0=performance.now(), dur=950;
+    function step(t){
+      var p=clamp((t-t0)/dur,0,1);
+      b.textContent=Math.round(target*(1-Math.pow(1-p,3)))+suf;
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* навигация */
+function go(i,opt){
+  opt=opt||{};
+  i=clamp(i,0,N-1);
+  var back=!!opt.back;
+  if(!flow){ slides[cur].classList.remove('active'); }
+  cur=i;
+  var s=slides[cur];
+  if(!flow){ s.classList.add('active'); }
+  if(back||flow){ frags(s).forEach(function(f){f.classList.add('visible');}); }
+  animateCounters(s);
+  updateHUD();
+  if(notesOpen) renderNotes();
+  if(ov.classList.contains('open')) markOvCurrent();
+  try{ history.replaceState(null,'','#'+(cur+1)); }catch(e){}
+  if(storageOK){ try{ localStorage.setItem(STORE_KEY,String(cur)); }catch(e){} }
+}
+function scrollToSlide(i){
+  i=clamp(i,0,N-1);
+  cur=i; updateHUD(); if(notesOpen) renderNotes();
+  slides[i].scrollIntoView({behavior:reducedOK?'auto':'smooth',block:'start'});
+  try{ history.replaceState(null,'','#'+(cur+1)); }catch(e){}
+}
+function next(){
+  if(flow){ scrollToSlide(cur+1); return; }
+  var hidden=frags(slides[cur]).filter(function(f){return !f.classList.contains('visible');});
+  if(hidden.length){ hidden[0].classList.add('visible'); return; }
+  go(cur+1);
+}
+function prev(){
+  if(flow){ scrollToSlide(cur-1); return; }
+  var shown=frags(slides[cur]).filter(function(f){return f.classList.contains('visible');});
+  if(shown.length){ shown[shown.length-1].classList.remove('visible'); return; }
+  go(cur-1,{back:true});
+}
+
+/* масштаб холста */
+function fit(){
+  if(flow) return;
+  var s=clamp(Math.min(window.innerWidth/1280, window.innerHeight/720),0.1,2);
+  stage.style.transform='translate(-50%,-50%) scale('+s+')';
+}
+
+/* режим «лента» */
+function observeFlow(){
+  if(io) io.disconnect();
+  io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var idx=slides.indexOf(e.target);
+        if(idx>=0&&idx!==cur){
+          cur=idx; updateHUD(); if(notesOpen) renderNotes();
+          try{ history.replaceState(null,'','#'+(cur+1)); }catch(err){}
+        }
+      }
+    });
+  },{rootMargin:'-50% 0px -50% 0px',threshold:0});
+  slides.forEach(function(s){io.observe(s);});
+}
+function applyMode(){
+  var wasFlow=flow;
+  flow=mqFlow.matches;
+  document.documentElement.classList.toggle('mobile-flow',flow);
+  if(flow){
+    stage.style.transform='';
+    slides.forEach(function(s){s.classList.remove('active');});
+    slides.forEach(animateCounters);
+    observeFlow();
+    if(!wasFlow){ setTimeout(function(){ slides[cur].scrollIntoView(); },60); }
+  }else{
+    if(io){io.disconnect();io=null;}
+    slides.forEach(function(s,i){ s.classList.toggle('active',i===cur); });
+    fit();
+  }
+  initBG(); updateHUD();
+}
+if(mqFlow.addEventListener){ mqFlow.addEventListener('change',applyMode); } else { mqFlow.addListener(applyMode); }
+
+/* кнопки HUD */
+document.getElementById('bPrev').addEventListener('click',prev);
+document.getElementById('bNext').addEventListener('click',next);
+document.getElementById('bOv').addEventListener('click',function(){toggleOverlay(ov);});
+document.getElementById('ovClose').addEventListener('click',function(){toggleOverlay(ov,false);});
+document.getElementById('bNotes').addEventListener('click',function(){toggleNotes();});
+document.getElementById('notesX').addEventListener('click',function(){toggleNotes(false);});
+document.getElementById('bHelp').addEventListener('click',function(){toggleOverlay(document.getElementById('help'));});
+document.getElementById('helpClose').addEventListener('click',function(){toggleOverlay(document.getElementById('help'),false);});
+function togglePause(){
+  paused=!paused;
+  document.getElementById('bPause').classList.toggle('on',paused);
+  if(paused){ stopBG(); toast('Фоновые анимации на паузе (P)'); } else { startBG(); toast('Пауза снята'); }
+}
+document.getElementById('bPause').addEventListener('click',togglePause);
+function toggleFS(){
+  if(!document.fullscreenElement){
+    var p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+    if(p&&p.catch){ p.catch(function(){ toast('Полный экран недоступен в этом окружении'); }); }
+  }else if(document.exitFullscreen){ document.exitFullscreen(); }
+}
+document.getElementById('bFs').addEventListener('click',toggleFS);
+
+/* клавиатура */
+document.addEventListener('keydown',function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  var t=e.target;
+  if(t&&t.closest&&t.closest('.flip,.term')){
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); t.closest('.flip,.term').click(); }
+    return;
+  }
+  var k=e.key;
+  if(k==='Escape'){
+    if(ov.classList.contains('open')){toggleOverlay(ov,false);return;}
+    if(document.getElementById('help').classList.contains('open')){toggleOverlay(document.getElementById('help'),false);return;}
+    if(notesOpen){toggleNotes(false);return;}
+    toggleOverlay(ov,true); return;
+  }
+  if(ov.classList.contains('open')||document.getElementById('help').classList.contains('open')){
+    if(k==='o'||k==='O'||k==='щ'){toggleOverlay(ov,false);}
+    if(k==='h'||k==='H'||k==='?'||k==='р'){toggleOverlay(document.getElementById('help'),false);}
+    return;
+  }
+  switch(k){
+    case 'ArrowRight': case 'ArrowDown': case ' ': case 'PageDown': e.preventDefault(); next(); break;
+    case 'ArrowLeft': case 'ArrowUp': case 'PageUp': e.preventDefault(); prev(); break;
+    case 'Home': e.preventDefault(); if(flow){scrollToSlide(0);}else{go(0);} break;
+    case 'End': e.preventDefault(); if(flow){scrollToSlide(N-1);}else{go(N-1);} break;
+    case 'o': case 'O': case 'щ': toggleOverlay(ov); break;
+    case 's': case 'S': case 'ы': toggleNotes(); break;
+    case 'p': case 'P': case 'з': togglePause(); break;
+    case 'f': case 'F': case 'а': toggleFS(); break;
+    case 'h': case 'H': case '?': case 'р': toggleOverlay(document.getElementById('help')); break;
+  }
+});
+
+/* флипы и словарь */
+document.addEventListener('click',function(e){
+  var f=e.target.closest?e.target.closest('.flip'):null;
+  if(f){ f.classList.toggle('flipped'); return; }
+  var tm=e.target.closest?e.target.closest('.term'):null;
+  if(tm){ tm.classList.toggle('open'); }
+});
+
+/* свайпы */
+var tx=0,ty=0;
+stage.addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; ty=e.touches[0].clientY; },{passive:true});
+stage.addEventListener('touchend',function(e){
+  if(flow) return;
+  var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){ if(dx<0){next();}else{prev();} }
+},{passive:true});
+
+/* фоновая сеть */
+var cv=document.getElementById('bgnet'), ctx=cv.getContext('2d');
+var bgNodes=[], bgW=0, bgH=0, bgRaf=null;
+var RISO=['#FFE500','#FF3A22','#1E3BFF','#00D99A'];
+function initBG(){
+  var mobile=flow||window.innerWidth<900;
+  var dpr=Math.min(window.devicePixelRatio||1, mobile?1.5:2);
+  bgW=window.innerWidth; bgH=window.innerHeight;
+  cv.width=Math.round(bgW*dpr); cv.height=Math.round(bgH*dpr);
+  cv.style.width=bgW+'px'; cv.style.height=bgH+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  var count=mobile?24:58;
+  bgNodes=[];
+  for(var i=0;i<count;i++){
+    bgNodes.push({x:Math.random()*bgW,y:Math.random()*bgH,
+      vx:(Math.random()-0.5)*0.22,vy:(Math.random()-0.5)*0.22,c:RISO[i%4]});
+  }
+  drawBG();
+}
+function drawBG(){
+  ctx.clearRect(0,0,bgW,bgH);
+  var LINK=150;
+  for(var i=0;i<bgNodes.length;i++){
+    var a=bgNodes[i];
+    for(var j=i+1;j<bgNodes.length;j++){
+      var b=bgNodes[j], dx=a.x-b.x, dy=a.y-b.y, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<LINK){
+        ctx.strokeStyle='rgba(244,239,226,'+(0.11*(1-d/LINK)).toFixed(3)+')';
+        ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+      }
+    }
+  }
+  for(var k=0;k<bgNodes.length;k++){
+    var n=bgNodes[k];
+    ctx.globalAlpha=0.55; ctx.fillStyle=n.c;
+    ctx.beginPath(); ctx.arc(n.x,n.y,2.6,0,Math.PI*2); ctx.fill();
+    ctx.globalAlpha=1;
+  }
+}
+function tickBG(){
+  if(paused||document.hidden||reducedOK){ bgRaf=null; return; }
+  for(var i=0;i<bgNodes.length;i++){
+    var n=bgNodes[i];
+    n.x+=n.vx; n.y+=n.vy;
+    if(n.x<0||n.x>bgW) n.vx*=-1;
+    if(n.y<0||n.y>bgH) n.vy*=-1;
+  }
+  drawBG();
+  bgRaf=requestAnimationFrame(tickBG);
+}
+function startBG(){ if(bgRaf||reducedOK||paused||document.hidden) return; bgRaf=requestAnimationFrame(tickBG); }
+function stopBG(){ if(bgRaf){ cancelAnimationFrame(bgRaf); bgRaf=null; } }
+document.addEventListener('visibilitychange',function(){ if(document.hidden){stopBG();}else{startBG();} });
+var rzT=null;
+window.addEventListener('resize',function(){
+  clearTimeout(rzT);
+  rzT=setTimeout(function(){ initBG(); if(!flow) fit(); },140);
+});
+
+/* старт */
+var start=0;
+var hNum=parseInt((location.hash||'').replace('#',''),10);
+if(!isNaN(hNum)&&hNum>=1&&hNum<=N){ start=hNum-1; }
+else if(storageOK){
+  var v=parseInt(localStorage.getItem(STORE_KEY),10);
+  if(!isNaN(v)&&v>=0&&v<N) start=v;
+}
+applyMode();
+go(start,{back:true});
+if(!storageOK){ toast('localStorage недоступен (приватный режим?) — прогресс не сохранится. Для перехода используйте ссылку #N'); }
+if(document.fonts&&document.fonts.ready){
+  document.fonts.ready.then(function(){
+    setTimeout(function(){
+      try{
+        var ok=document.fonts.check('800 40px "Unbounded Variable"')||document.fonts.check('800 40px Unbounded');
+        if(!ok) toast('Шрифты с CDN не загрузились (нет сети?) — включён системный фолбэк, вёрстка сохранена');
+      }catch(e){}
+    },400);
+  });
+}
+startBG();
+
+})();
+</script>
+</body>
+</html>

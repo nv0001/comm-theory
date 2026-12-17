@@ -1,0 +1,51 @@
+{
+  "lecture": "L4 · PR",
+  "created": "2026-10-21T09:12:26.592Z",
+  "files": [
+    {
+      "file": "l4-01-tarbell.jpg",
+      "status": "exists",
+      "source": ""
+    },
+    {
+      "file": "l4-02-mcclures.jpg",
+      "status": "exists",
+      "source": ""
+    },
+    {
+      "file": "l4-03-keppler-next.jpg",
+      "status": "exists",
+      "source": ""
+    },
+    {
+      "file": "l4-04-ludlow.jpg",
+      "status": "exists",
+      "source": ""
+    },
+    {
+      "file": "l4-05-ivy-lee.jpg",
+      "status": "ok",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Ivy_Lee.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "file": "l4-07-rockefeller-jr.jpg",
+      "status": "exists",
+      "source": ""
+    },
+    {
+      "file": "l4-08-torches.jpg",
+      "status": "exists",
+      "source": ""
+    },
+    {
+      "file": "l4-09-press-conference.jpg",
+      "status": "exists",
+      "source": ""
+    },
+    {
+      "file": "l4-10-tylenol.jpg",
+      "status": "ok",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Extra_Strength_Tylenol_and_Tylenol_PM.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    }
+  ]
+}
